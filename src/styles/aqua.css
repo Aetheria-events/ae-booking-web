@@ -3225,22 +3225,14 @@ textarea:focus-visible {
     max-width: none;
   }
 
-  /* the invitation hero: the header band, the photograph and the four
-     countdown cells all fit a 360px screen without a sideways scroll */
-  .event-hero__copy {
-    padding: 0.95rem 0.5rem 0.8rem;
+  /* the invitation hero: the band, its monogram, date and RSVP, and the
+     four countdown cells all fit a 360px screen without a sideways scroll */
+  .event-hero__over {
+    padding: 0.9rem 0.75rem 1rem;
   }
 
-  .event-hero__copy .event-kicker,
-  .event-hero__kicker {
-    font-size: 0.52rem;
-    letter-spacing: 0.2em;
-  }
-
-  .event-hero__date {
-    gap: 0.25rem 0.55rem;
-    font-size: 0.52rem;
-    letter-spacing: 0.14em;
+  .event-hero__names {
+    font-size: clamp(1.8rem, 8.6vw, 2.3rem);
   }
 
   .event-hero__count .countdown__value {

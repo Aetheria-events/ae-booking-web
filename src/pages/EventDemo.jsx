@@ -14,7 +14,7 @@ import {
   Warning,
 } from '../components/Icons';
 import Logo from '../components/Logo';
-import benZaClose from '../assets/ben-za-close.webp';
+import intimateCouple from '../assets/intimate-couple.webp';
 import footerPaper from '../assets/footer-paper.webp';
 import benZaWide from '../assets/ben-za.webp';
 import gardenReception from '../assets/garden-reception.webp';
@@ -162,40 +162,47 @@ export default function EventDemo() {
               Sample event site
             </span>
 
-            <div className="event-hero__card">
-              <div className="event-hero__copy">
-                <p className="event-kicker">{event.type}</p>
-                <h1 className="event-title">
+            {/* One band, not a card of stacked parts: the couple close up,
+                the monogram on the glass above them, and the date and the
+                single way in underneath, over the photograph itself. This is
+                the owner's reference (image-66) followed in our own palette.
+                The photograph carries no tint; the only darkening is a soft
+                gradient in the lower third, where the words sit. */}
+            <div className="event-hero__band">
+              <img
+                className="event-hero__film"
+                src={intimateCouple}
+                alt={`${event.bride} and ${event.groom} standing close, forehead to forehead, in a glass-walled pavilion`}
+                width="2200"
+                height="1228"
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+              />
+
+              <div className="event-hero__over">
+                <p className="event-hero__monogram" aria-hidden="true">
+                  {event.monogram}
+                </p>
+                <h1 className="event-hero__names">
                   {event.bride} <span className="amp">&amp;</span> {event.groom}
                 </h1>
-                <p className="event-hero__kicker">{event.kicker}</p>
-                <p className="event-hero__date">
-                  <span>{event.dateLabel}</span>
-                  <span className="dot-sep" aria-hidden="true" />
-                  <span>{event.venue}</span>
+                <p className="event-hero__banddate">
+                  <span className="sr-only">The wedding of {event.bride} and {event.groom} · </span>
+                  {event.dateShort}
                 </p>
+                <a className="event-hero__rsvp" href="#rsvp">
+                  RSVP
+                  <ArrowRight aria-hidden="true" />
+                </a>
               </div>
+            </div>
 
-              <figure className="event-hero__photo">
-                <img
-                  src={benZaClose}
-                  alt={`${event.bride} and ${event.groom} laughing together inside a glass-walled pavilion`}
-                  width="1100"
-                  height="1100"
-                  loading="eager"
-                  decoding="async"
-                />
-                <span className="event-hero__badge" aria-hidden="true">
-                  {event.monogram}
-                </span>
-              </figure>
-
-              <div className="event-hero__count">
-                <Countdown
-                  target={event.isoDate}
-                  label={`Countdown to ${event.bride} and ${event.groom}'s wedding`}
-                />
-              </div>
+            <div className="event-hero__count">
+              <Countdown
+                target={event.isoDate}
+                label={`Countdown to ${event.bride} and ${event.groom}'s wedding`}
+              />
             </div>
 
             <div className="event-save event-save--hero">
