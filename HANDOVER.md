@@ -219,7 +219,10 @@ npm run build:single && node scripts/inline-single.mjs
 npm run build:md
 ```
 
-Then upload all three to folder `1jbaxhXwco_V9lNSQX74izf8qlFOWBJWk`, move the previous versions to the trash, and list the folder again. It must come back with exactly three files. Leaving the old ones alongside is how somebody eventually downloads the wrong one.
+Then upload all three to folder `1jbaxhXwco_V9lNSQX74izf8qlFOWBJWk`, move the previous versions to the trash, and list the folder again.
+
+**Uploads do not land in that folder on their own.** The connector's upload tool takes a `parents` list and, when it is omitted, writes to the root of My Drive. In round nineteen all four artifacts were uploaded without a parent, so the owner opened the project folder, saw only the source video, and asked where the files had gone. They were never lost, just one level up. The rule from now on: either pass `parents: ["1jbaxhXwco_V9lNSQX74izf8qlFOWBJWk"]` on the upload, or move each file in with `update_file` (`add_parents` the folder id, `remove_parents` `0AHvlPEnO96ZGUk9PVA`), then list the folder and confirm it holds the video plus the three backups and the current zip, and nothing else.
+ It must come back with exactly three files. Leaving the old ones alongside is how somebody eventually downloads the wrong one.
 
 Verify the upload rather than trusting it. The single-file HTML is deterministic for a given commit, so a rebuild should reproduce the same checksum Drive reports:
 
