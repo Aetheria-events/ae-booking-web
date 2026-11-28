@@ -15,6 +15,7 @@ import {
 } from '../components/Icons';
 import Logo from '../components/Logo';
 import benZaClose from '../assets/ben-za-close.webp';
+import footerPaper from '../assets/footer-paper.webp';
 import benZaWide from '../assets/ben-za.webp';
 import gardenReception from '../assets/garden-reception.webp';
 import glasshouseCouple from '../assets/glasshouse-couple.webp';
@@ -647,22 +648,32 @@ export default function EventDemo() {
 
       <footer className="event-footer">
         <div className="event-wrap--narrow">
-          <div className="event-footer__mono" aria-hidden="true">
-            <Logo as="span" showSub={false} />
-          </div>
-          <p>
+          {/* The credit is the printed wordmark now, not the drawn logo: the
+              owner supplied the photographed letterpress card for this spot. */}
+          <figure className="event-credit">
+            <img
+              src={footerPaper}
+              alt="Aetheria Events letterpress wordmark on textured paper"
+              width="1400"
+              height="788"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          {/* the photograph already says "Powered by Aetheria Events", so the
+              line under it only adds the way out, not the same words again */}
+          <p className="event-credit__line">
+            <span>A page like this</span>
+            <span aria-hidden="true">·</span>
+            <Link to="/packages">Create yours</Link>
+          </p>
+          <p className="event-footer__dates">
             {event.bride} &amp; {event.groom} · {event.dateLabel} · {event.venue}
           </p>
           <p style={{ fontSize: '0.72rem', opacity: 0.8 }}>
             Sample invitation designed by Aetheria Events. No real event, guest list or
             correspondence is associated with it.
           </p>
-          <div className="event-footer__powered">
-            <span>Powered by</span>
-            <Link to="/">Aetheria Events</Link>
-            <span aria-hidden="true">·</span>
-            <Link to="/packages">Create yours</Link>
-          </div>
         </div>
       </footer>
     </div>

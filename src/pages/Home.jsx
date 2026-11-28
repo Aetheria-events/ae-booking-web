@@ -35,8 +35,9 @@ const styles = [
     title: 'The Blush Hour',
     desc: 'Debuts, birthdays and anniversaries, as personal as the toast.',
     image: sampleBirthday,
-    alt: 'A birthday celebrant in a pink tulle dress holding a sparkler',
-    objectPosition: 'center 30%',
+    alt: 'A debut celebrant in a pink tulle dress and a birthday sash, in front of a pink eighteen balloon',
+    objectPosition: 'center 18%',
+    size: { width: 1440, height: 1800 },
     href: 'https://aetheriaevents-lilyquinzel-18.pages.dev/',
   },
   {
