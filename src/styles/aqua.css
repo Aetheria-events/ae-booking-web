@@ -3354,3 +3354,464 @@ textarea:focus-visible {
     height: 25px;
   }
 }
+
+/* ------------------------------------------------------------
+   32. The phone pass
+   The page keeps one long document for desktop. On a phone the
+   owner's problem was not that the page is long, but that each
+   block repeated four or five lines of prose, so the same three
+   ideas took three screenfuls. These are the compact views: rails
+   that show one card and a sliver of the next, rows that pair a
+   picture tile with one line of copy, and the numbers two by two.
+
+   Everything here is inside `@media (max-width: 760px)` or narrower
+   because the components only render on a phone, but the media
+   guard means a phone rotated to landscape does not get a desktop
+   card at desktop widths.
+   ------------------------------------------------------------ */
+
+/* --- the rail: one card, a sliver of the next, dots below --- */
+.rail {
+  display: flex;
+  gap: 12px;
+  margin: 0 calc(var(--gutter) * -1);
+  padding: 0 var(--gutter) 0.35rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+.rail__item {
+  flex: 0 0 min(84%, 340px);
+  scroll-snap-align: start;
+  list-style: none;
+}
+
+.rail-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 0.85rem;
+}
+
+.rail-dots__dot {
+  width: 22px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(11, 49, 69, 0.16);
+  transition: background 0.3s var(--ease), width 0.3s var(--ease);
+  /* the touch target stays finger-sized even though the dot is a sliver */
+  cursor: pointer;
+}
+
+.rail-dots__dot::before {
+  content: '';
+  display: block;
+  height: 34px;
+  margin-top: -14px;
+}
+
+.rail-dots__dot.is-active {
+  width: 34px;
+  background: var(--aq-600);
+}
+
+.rail-dots__dot:focus-visible {
+  outline: 2px solid var(--aq-600);
+  outline-offset: 3px;
+}
+
+/* --- a sample card: the photograph is the card, the words sit on it --- */
+.m-style {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 26px 50px -40px rgba(8, 40, 75, 0.7);
+}
+
+.m-style__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* the same single gradient the desktop card uses, so the words keep their
+   footing without touching the faces */
+.m-style::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(3, 26, 51, 0.34) 0%,
+    rgba(3, 26, 51, 0.04) 30%,
+    rgba(3, 26, 51, 0.58) 68%,
+    rgba(3, 26, 51, 0.94) 100%
+  );
+}
+
+.m-style__pill {
+  position: absolute;
+  z-index: 2;
+  top: 0.85rem;
+  left: 0.85rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--aq-700);
+}
+
+.m-style__foot {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0.6rem 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 0.75rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.94);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  text-align: left;
+}
+
+.m-style__num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: rgba(16, 119, 187, 0.1);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--aq-700);
+}
+
+.m-style__text {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.m-style__text strong {
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--aq-ink);
+  /* one line, then an ellipsis: the whole sentence is on the card's page */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.m-style__text span {
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.m-style__go {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--aq-600);
+  color: #fff;
+}
+
+.m-style__go svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* --- a package card: price, who it is for, one button --- */
+.m-plan {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.15rem 1.15rem 1.05rem;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 22px 46px -40px rgba(13, 60, 84, 0.55);
+}
+
+.m-plan--featured {
+  border-color: rgba(16, 119, 187, 0.4);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(226, 242, 255, 0.95));
+}
+
+.m-plan__name {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--aq-700);
+}
+
+.m-plan__badge {
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: var(--aq-600);
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+  color: #fff;
+}
+
+.m-plan__price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin: 0.1rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  color: var(--aq-ink);
+}
+
+.m-plan__price small {
+  font-family: var(--font-sans);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.m-plan__for {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-dim);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.m-plan__cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.55rem;
+  padding: 0.72rem 0.95rem;
+  border-radius: 12px;
+  background: var(--aq-700);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+}
+
+.m-plan--featured .m-plan__cta {
+  background: var(--aq-600);
+}
+
+.m-plan__cta svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* --- process: a numbered list, one line each --- */
+.m-steps {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.m-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 0.85rem 0.9rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.66);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.m-step__num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: rgba(16, 119, 187, 0.1);
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--aq-700);
+}
+
+.m-step__text {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.m-step__text strong {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--aq-ink);
+}
+
+.m-step__text span {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-dim);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* --- rows with an icon tile: the difference list and the assurances --- */
+.m-rows {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.m-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 0.9rem 0.95rem;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 40px -42px rgba(13, 60, 84, 0.5);
+}
+
+.m-row__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: rgba(16, 119, 187, 0.11);
+  color: var(--aq-700);
+}
+
+.m-row__icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.m-row__text {
+  display: grid;
+  gap: 0.18rem;
+  min-width: 0;
+}
+
+.m-row__text strong {
+  display: flex;
+  align-items: baseline;
+  gap: 0.42rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--aq-ink);
+}
+
+.m-row__num {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--aq-600);
+}
+
+.m-row__text span {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-dim);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* --- the four numbers, two by two --- */
+.m-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin: 0.9rem 0 0;
+}
+
+.m-stat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.1rem;
+  padding: 0.8rem 0.85rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.66);
+}
+
+.m-stat__value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  color: var(--aq-ink);
+}
+
+.m-stat__label {
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+/* a phone does not need the split column's sticky behaviour */
+@media (max-width: 760px) {
+  .split__sticky {
+    position: static;
+    top: auto;
+  }
+}

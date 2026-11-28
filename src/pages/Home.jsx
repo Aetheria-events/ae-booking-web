@@ -12,11 +12,20 @@ import samplePortrait from '../assets/sample-portrait.webp';
 import Logo from '../components/Logo';
 import Marquee from '../components/Marquee';
 import PlanCard from '../components/PlanCard';
+import {
+  AssuranceList,
+  DiffList,
+  PlanRail,
+  StatGrid,
+  StepList,
+  StyleRail,
+} from '../components/MobileCards';
 import Reveal from '../components/Reveal';
 import SectionHead from '../components/SectionHead';
 import { brand, event, homeFaqs, packages, processSteps } from '../data/site';
 import { downloadCalendar } from '../lib/files';
 import { usePageMeta } from '../lib/hooks';
+import { useIsPhone, useRail } from '../lib/mobile';
 import { useToast } from '../lib/toast';
 
 const styles = [
@@ -126,6 +135,13 @@ export default function Home() {
   );
 
   const { notify } = useToast();
+
+  /* The phone pass. `isPhone` is false during the first render, so the markup
+     a crawler or a desktop sees is the full page and the compact cards are an
+     enhancement that replaces it once the screen is known to be a phone. */
+  const isPhone = useIsPhone();
+  const styleRail = useRail(styles.length);
+  const planRail = useRail(packages.length);
   const { showHeroVideo, heroSrc } = useHeroVideo();
 
   const saveSampleDate = () => {
@@ -274,49 +290,63 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="diff-list">
-            <Reveal as="div" className="diff">
-              <span className="diff__num">01</span>
-              <div>
-                <h3 className="diff__title">Designed around your event</h3>
-                <p className="diff__body">
-                  Your palette, your venue, your story. We art-direct the page to match the room it
-                  is inviting people into, then test every link, form and screen before you ever
-                  see it.
-                </p>
-              </div>
-            </Reveal>
-            <Reveal as="div" className="diff" delay={80}>
-              <span className="diff__num">02</span>
-              <div>
-                <h3 className="diff__title">An RSVP you can actually manage</h3>
-                <p className="diff__body">
-                  Guests reply online; you accept, decline or seat them from a private dashboard.
-                  Confirmations send automatically in Standard and Premium, and the guest list is
-                  always exportable while the page is live.
-                </p>
-              </div>
-            </Reveal>
-            <Reveal as="div" className="diff" delay={160}>
-              <span className="diff__num">03</span>
-              <div>
-                <h3 className="diff__title">Privacy that is already handled</h3>
-                <p className="diff__body">
-                  A plain-language notice for guests, consent on every form, restricted access and a
-                  hard deletion date. You host the celebration; we look after the data behind it.
-                </p>
-              </div>
-            </Reveal>
-          </div>
+          {isPhone ? (
+            <DiffList
+              items={[
+                { icon: Sparkle, title: 'Designed around your event', body: 'Your palette, your venue, your story, art-directed and tested on every screen.' },
+                { icon: Users, title: 'An RSVP you can manage', body: 'Guests reply online; you accept, decline or seat them from a dashboard.' },
+                { icon: Shield, title: 'Privacy already handled', body: 'A plain notice, consent on every form, and a hard deletion on day 36.' },
+              ]}
+            />
+          ) : (
+            <div className="diff-list">
+              <Reveal as="div" className="diff">
+                <span className="diff__num">01</span>
+                <div>
+                  <h3 className="diff__title">Designed around your event</h3>
+                  <p className="diff__body">
+                    Your palette, your venue, your story. We art-direct the page to match the room it
+                    is inviting people into, then test every link, form and screen before you ever
+                    see it.
+                  </p>
+                </div>
+              </Reveal>
+              <Reveal as="div" className="diff" delay={80}>
+                <span className="diff__num">02</span>
+                <div>
+                  <h3 className="diff__title">An RSVP you can actually manage</h3>
+                  <p className="diff__body">
+                    Guests reply online; you accept, decline or seat them from a private dashboard.
+                    Confirmations send automatically in Standard and Premium, and the guest list is
+                    always exportable while the page is live.
+                  </p>
+                </div>
+              </Reveal>
+              <Reveal as="div" className="diff" delay={160}>
+                <span className="diff__num">03</span>
+                <div>
+                  <h3 className="diff__title">Privacy that is already handled</h3>
+                  <p className="diff__body">
+                    A plain-language notice for guests, consent on every form, restricted access and a
+                    hard deletion date. You host the celebration; we look after the data behind it.
+                  </p>
+                </div>
+              </Reveal>
+            </div>
+          )}
 
-          <Reveal className="stats" delay={200}>
-            {stats.map((stat) => (
-              <div className="stat" key={stat.label}>
-                <div className="stat__value">{stat.value}</div>
-                <div className="stat__label">{stat.label}</div>
-              </div>
-            ))}
-          </Reveal>
+          {isPhone ? (
+            <StatGrid stats={stats} />
+          ) : (
+            <Reveal className="stats" delay={200}>
+              {stats.map((stat) => (
+                <div className="stat" key={stat.label}>
+                  <div className="stat__value">{stat.value}</div>
+                  <div className="stat__label">{stat.label}</div>
+                </div>
+              ))}
+            </Reveal>
+          )}
         </div>
       </section>
 
@@ -350,42 +380,46 @@ export default function Home() {
             </a>
           </SectionHead>
 
-          <div className="style-grid">
-            {styles.map((style, index) => (
-              <Reveal as="article" className="style-card" key={style.title} delay={index * 90}>
-                <div className="style-card__media">
-                  <img
-                    className="style-card__photo"
-                    src={style.image}
-                    alt={style.alt}
-                    width={style.size?.width ?? 1100}
-                    height={style.size?.height ?? 614}
-                    loading="lazy"
-                    decoding="async"
-                    style={{ objectPosition: style.objectPosition }}
-                  />
-                  <div className="style-card__watermark" aria-hidden="true">
-                    <Logo as="span" />
+          {isPhone ? (
+            <StyleRail styles={styles} rail={styleRail} />
+          ) : (
+            <div className="style-grid">
+              {styles.map((style, index) => (
+                <Reveal as="article" className="style-card" key={style.title} delay={index * 90}>
+                  <div className="style-card__media">
+                    <img
+                      className="style-card__photo"
+                      src={style.image}
+                      alt={style.alt}
+                      width={style.size?.width ?? 1100}
+                      height={style.size?.height ?? 614}
+                      loading="lazy"
+                      decoding="async"
+                      style={{ objectPosition: style.objectPosition }}
+                    />
+                    <div className="style-card__watermark" aria-hidden="true">
+                      <Logo as="span" />
+                    </div>
+                    <div className="style-card__body">
+                      <span className="style-card__meta">{style.meta}</span>
+                      <h3 className="style-card__title">{style.title}</h3>
+                      <p className="style-card__desc">{style.desc}</p>
+                      <a
+                        href={style.href}
+                        className="style-card__cta"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        View the sample
+                        <ArrowRight style={{ width: 12, height: 12 }} aria-hidden="true" />
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    </div>
                   </div>
-                  <div className="style-card__body">
-                    <span className="style-card__meta">{style.meta}</span>
-                    <h3 className="style-card__title">{style.title}</h3>
-                    <p className="style-card__desc">{style.desc}</p>
-                    <a
-                      href={style.href}
-                      className="style-card__cta"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      View the sample
-                      <ArrowRight style={{ width: 12, height: 12 }} aria-hidden="true" />
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+                </Reveal>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -403,9 +437,9 @@ export default function Home() {
             </div>
             <div>
               <p className="lede" style={{ maxWidth: '46ch' }}>
-                One-time fees. No retainers, no surprise charges. Basic covers up to 100 guests,
-                Standard up to 300, Premium has no ceiling. Every package includes two rounds of
-                minor revisions and a page that stays live for six days after the event.
+                {isPhone
+                  ? 'One-time fees, no retainers. Basic covers up to 100 guests, Standard 300, Premium has no ceiling.'
+                  : 'One-time fees. No retainers, no surprise charges. Basic covers up to 100 guests, Standard up to 300, Premium has no ceiling. Every package includes two rounds of minor revisions and a page that stays live for six days after the event.'}
               </p>
               <Link to="/packages" className="text-link" style={{ marginTop: '1.2rem' }}>
                 Compare every inclusion
@@ -414,18 +448,22 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="plan-grid">
-            {packages.map((plan, index) => (
-              <Reveal className="plan-grid__cell" key={plan.id} delay={index * 80}>
-                <PlanCard plan={plan} compact ctaLabel="Book this plan" />
-              </Reveal>
-            ))}
-          </div>
+          {isPhone ? (
+            <PlanRail plans={packages} rail={planRail} />
+          ) : (
+            <div className="plan-grid">
+              {packages.map((plan, index) => (
+                <Reveal className="plan-grid__cell" key={plan.id} delay={index * 80}>
+                  <PlanCard plan={plan} compact ctaLabel="Book this plan" />
+                </Reveal>
+              ))}
+            </div>
+          )}
 
           <p className="plan-note">
-            Optional rush services: Express Rush ₱350 · Ultra-Express Same-Day ₱750 (Basic and
-            Standard only) · Re-Layout ₱500. All optional services are subject to availability and
-            approval by Aetheria Events.
+            {isPhone
+              ? 'Express rush ₱350 · Same-day ₱750 · Re-Layout ₱500, subject to availability.'
+              : 'Optional rush services: Express Rush ₱350 · Ultra-Express Same-Day ₱750 (Basic and Standard only) · Re-Layout ₱500. All optional services are subject to availability and approval by Aetheria Events.'}
           </p>
         </div>
       </section>
@@ -444,15 +482,19 @@ export default function Home() {
             </p>
           </SectionHead>
 
-          <div className="process">
-            {processSteps.map((step, index) => (
-              <Reveal as="div" className="step" key={step.step} delay={index * 90}>
-                <span className="step__num">{step.step}</span>
-                <h3 className="step__title">{step.title}</h3>
-                <p className="step__body">{step.body}</p>
-              </Reveal>
-            ))}
-          </div>
+          {isPhone ? (
+            <StepList steps={processSteps} />
+          ) : (
+            <div className="process">
+              {processSteps.map((step, index) => (
+                <Reveal as="div" className="step" key={step.step} delay={index * 90}>
+                  <span className="step__num">{step.step}</span>
+                  <h3 className="step__title">{step.title}</h3>
+                  <p className="step__body">{step.body}</p>
+                </Reveal>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -476,17 +518,21 @@ export default function Home() {
       {/* ---------------- assurance + faq ---------------- */}
       <section className="section section--flush-top">
         <div className="wrap">
-          <div className="assurance-grid">
-            {assurances.map(({ icon: Icon, title, body }) => (
-              <div className="assurance" key={title}>
-                <span className="assurance__icon" aria-hidden="true">
-                  <Icon />
-                </span>
-                <span className="assurance__title">{title}</span>
-                <p className="assurance__body">{body}</p>
-              </div>
-            ))}
-          </div>
+          {isPhone ? (
+            <AssuranceList items={assurances} />
+          ) : (
+            <div className="assurance-grid">
+              {assurances.map(({ icon: Icon, title, body }) => (
+                <div className="assurance" key={title}>
+                  <span className="assurance__icon" aria-hidden="true">
+                    <Icon />
+                  </span>
+                  <span className="assurance__title">{title}</span>
+                  <p className="assurance__body">{body}</p>
+                </div>
+              ))}
+            </div>
+          )}
 
           <div className="split" style={{ marginTop: 'clamp(3rem, 6vw, 5rem)' }}>
             <div className="split__sticky">
