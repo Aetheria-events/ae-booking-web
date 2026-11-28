@@ -4905,3 +4905,685 @@ body {
     font-size: 0.9rem;
   }
 }
+
+/* ------------------------------------------------------------
+   43. The card stack, round twenty-seven
+   The owner's reference (image-94) holds one card forward with its
+   neighbours stepped back at either side, a numbered pill on each and
+   dots underneath. Image-93 shows what they want the words to do: sit
+   half on the picture and half off the card's foot, on a white plate,
+   with the label as a bar above the title.
+
+   Implemented as one controlled index rather than a scroll rail: the
+   active card is in flow and sets the row's height, the others are
+   absolutely placed behind it, so nothing can ever push the page
+   sideways and the row cannot be shorter than the card in front.
+   ------------------------------------------------------------ */
+
+.stack {
+  position: relative;
+  margin-top: clamp(1.4rem, 3vw, 2.2rem);
+}
+
+.stack__row {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  /* the back cards hang past the card in front; on a narrow screen they are
+     hidden instead, so this only has to hold at the wide end */
+  min-height: clamp(300px, 34vw, 420px);
+}
+
+.stack__item {
+  --stack-shift: 0;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(100%, 460px);
+  translate: calc(-50% + var(--stack-shift) * 1%) 0;
+  transition:
+    translate 0.55s var(--ease-out),
+    scale 0.55s var(--ease-out),
+    opacity 0.4s var(--ease);
+  will-change: translate, scale;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* the card in front is in the flow: it is what decides the row's height */
+.stack__item.is-active {
+  position: relative;
+  left: auto;
+  translate: 0 0;
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 3;
+}
+
+/* one step back on each side */
+.stack__item[data-depth='1'] {
+  --stack-shift: 62;
+  opacity: 1;
+  scale: 0.88;
+  z-index: 2;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.stack__item[data-depth='1'][data-offset='-1'] {
+  --stack-shift: -62;
+}
+
+/* two steps back: only visible on a wide screen, faded further */
+.stack__item[data-depth='2'] {
+  --stack-shift: 104;
+  opacity: 0.45;
+  scale: 0.78;
+  z-index: 1;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.stack__item[data-depth='2'][data-offset='-2'] {
+  --stack-shift: -104;
+}
+
+.stack__item.is-far {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---- the card ---- */
+
+.stack-card {
+  position: relative;
+  border-radius: clamp(16px, 2vw, 22px);
+  /* the plate hangs below the picture, so the card reserves its own foot */
+  padding-bottom: 1.6rem;
+}
+
+.stack-card__surface {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  border-radius: clamp(16px, 2vw, 22px);
+  box-shadow: 0 26px 60px -40px rgba(6, 34, 62, 0.7);
+}
+
+.stack-card__photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+/* the numbered pill, high on the picture. Opaque white, never a wash over
+   the photograph: the owner's rule is that a photo they call out reads clear */
+.stack-card__tag {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.34rem 0.85rem 0.34rem 0.42rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 10px 24px -18px rgba(6, 34, 62, 0.9);
+}
+
+.stack-card__num {
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding-inline: 0.3rem;
+  border-radius: 999px;
+  background: var(--aq-600);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
+
+.stack-card__tag-name {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--aq-ink);
+}
+
+/* the full label sits over the picture's foot, on its own white bar, as in
+   the Blush Hour card the owner sent */
+.stack-card__meta {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 2.6rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.94);
+  font-size: 0.52rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--aq-700);
+}
+
+/* ---- the description, half on and half off the card ---- */
+
+.stack-card__panel {
+  position: relative;
+  z-index: 2;
+  width: calc(100% - 1.4rem);
+  margin: -1.9rem auto 0;
+  padding: 0.8rem 0.9rem 0.85rem;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 20px 42px -32px rgba(6, 34, 62, 0.9);
+  /* it starts hidden and comes up on hover, or on the active card on a
+     touch screen, where there is no hover to give */
+  opacity: 0;
+  translate: 0 10px;
+  transition:
+    opacity 0.4s var(--ease),
+    translate 0.45s var(--ease-out);
+}
+
+.stack-card__title {
+  margin: 0 0 0.2rem;
+  font-size: clamp(0.98rem, 1.3vw, 1.14rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--aq-ink);
+}
+
+.stack-card__desc {
+  margin: 0 0 0.55rem;
+  font-size: 0.79rem;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+
+.stack-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.73rem;
+  font-weight: 500;
+  color: var(--aq-600);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(16, 119, 187, 0.3);
+  padding-bottom: 0.1rem;
+}
+
+.stack-card__cta svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* the reveal: hover with a real cursor, focus from the keyboard, or the card
+   that already stands forward on a screen without hover */
+@media (hover: hover) {
+  .stack__item.is-active:hover .stack-card__panel,
+  .stack-card__surface:focus-visible ~ .stack-card__panel,
+  .stack-card:focus-within .stack-card__panel {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  /* hovering a back card brings it forward */
+  .stack__item[data-depth='1']:hover,
+  .stack__item[data-depth='2']:hover {
+    opacity: 1;
+    scale: 1;
+    z-index: 4;
+  }
+
+  .stack__item[data-depth='1']:hover {
+    --stack-shift: 50;
+  }
+
+  .stack__item[data-depth='1'][data-offset='-1']:hover {
+    --stack-shift: -50;
+  }
+}
+
+/* a phone taps instead, so the card standing forward always shows its words */
+@media (hover: none) {
+  .stack-card__panel {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* ---- dots and keyboard controls ---- */
+
+.stack__dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 0.2rem;
+}
+
+.stack__dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(11, 49, 69, 0.2);
+  cursor: pointer;
+  transition: width 0.35s var(--ease-out), background 0.35s var(--ease);
+}
+
+.stack__dot.is-active {
+  width: 22px;
+  background: var(--aq-600);
+}
+
+.stack__controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.stack__step {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(11, 49, 69, 0.14);
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--aq-700);
+  cursor: pointer;
+}
+
+.stack__step svg {
+  width: 14px;
+  height: 14px;
+}
+
+.stack__step:first-child svg {
+  rotate: 180deg;
+}
+
+/* ---- the samples: heading on the left, stack on the right ---- */
+
+.styles-head {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: end;
+  gap: clamp(1.2rem, 3vw, 3rem);
+}
+
+.styles-head__copy h2 {
+  margin: 0.5rem 0 0;
+}
+
+/* the link sits at the foot of the left column, directly under the words, so
+   the stack beside it is unobstructed */
+.styles-head__action {
+  display: flex;
+  justify-content: flex-start;
+  align-items: end;
+  padding-bottom: 0.4rem;
+}
+
+.stack--samples {
+  margin-top: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+.stack--samples .stack__item {
+  width: min(100%, 430px);
+}
+
+/* ---- phones: one card forward, the next one peeking, tap to move ---- */
+
+@media (max-width: 760px) {
+  .styles-head {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 0.9rem;
+  }
+
+  .styles-head__action {
+    padding-bottom: 0;
+  }
+
+  .stack__row {
+    min-height: 0;
+  }
+
+  .stack__item,
+  .stack--samples .stack__item {
+    width: min(78%, 320px);
+  }
+
+  /* only the immediate neighbour shows, and only as a sliver */
+  .stack__item[data-depth='1'] {
+    --stack-shift: 96;
+    scale: 0.9;
+    opacity: 1;
+  }
+
+  .stack__item[data-depth='1'][data-offset='-1'] {
+    --stack-shift: -96;
+  }
+
+  .stack__item[data-depth='2'] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .stack-card__tag {
+    top: 0.6rem;
+    left: 0.6rem;
+    padding: 0.28rem 0.7rem 0.28rem 0.34rem;
+  }
+
+  .stack-card__num {
+    min-width: 22px;
+    height: 22px;
+    font-size: 0.56rem;
+  }
+
+  .stack-card__tag-name {
+    font-size: 0.54rem;
+  }
+
+  .stack-card__meta {
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 2.2rem;
+    font-size: 0.48rem;
+  }
+
+  .stack-card__panel {
+    width: calc(100% - 1rem);
+    margin-top: -1.5rem;
+    padding: 0.7rem 0.75rem 0.75rem;
+  }
+
+  .stack-card__title {
+    font-size: 0.98rem;
+  }
+
+  .stack-card__desc {
+    font-size: 0.76rem;
+    margin-bottom: 0.45rem;
+  }
+
+  /* on a phone the arrows are redundant: the dots and a tap on the neighbour
+     do the same thing in less space */
+  .stack__controls {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack__item,
+  .stack-card__panel,
+  .stack__dot {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------
+   44. The geometry the arithmetic caught
+   Two faults in section 43, both found by measuring rather than by
+   eye: (a) the description panel hangs 1.9rem past the bottom of the
+   active card, and since the active card is the one in flow, the row's
+   height stopped short and the panel spilled over whatever followed;
+   (b) at 900 to 1024px the depth-2 cards ran past the right edge of
+   the viewport, because the card is capped at 430px while the viewport
+   is not. Both are fixed below. The 460px cap also goes: it was wider
+   than the 430 the cards actually use, so it did nothing.
+   ------------------------------------------------------------ */
+
+.stack__row {
+  /* the panel's overhang, so the row is at least as tall as the card + text */
+  padding-bottom: 2.2rem;
+}
+
+.stack--samples .stack__item {
+  width: min(100%, 430px);
+}
+
+/* only show the far pair where the viewport can actually hold them */
+.stack__item[data-depth='2'] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 1180px) {
+  .stack__item[data-depth='2'] {
+    opacity: 0.45;
+    pointer-events: auto;
+  }
+}
+
+/* rounds twenty-seven, images 5 and 6: the heading sits at the left end of its
+   own line, the sample link directly below it, and the stack takes the full
+   width underneath. It was a two-column split at first, but the arithmetic
+   killed it: a 380px card in a 700px column leaves no room for the neighbours
+   the reference shows, and the deck ended up overlapping the card in front
+   instead of standing beside it. Full width is what gives the stack its
+   showcase, and the heading still reads as the left end of the section. */
+.styles-layout {
+  display: block;
+}
+
+.styles-head {
+  display: block;
+  max-width: 34ch;
+}
+
+.styles-head__copy h2 {
+  margin: 0.55rem 0 0;
+}
+
+/* image 6: directly below the heading, at the foot of the left column */
+.styles-head__action {
+  margin-top: clamp(1rem, 2vw, 1.5rem);
+}
+
+.styles-layout .stack--samples {
+  margin-top: clamp(1.4rem, 2.6vw, 2rem);
+}
+
+.styles-layout .stack__item,
+.styles-layout .stack--samples .stack__item {
+  width: min(100%, 430px);
+}
+
+@media (max-width: 760px) {
+  .styles-layout .stack__item,
+  .styles-layout .stack--samples .stack__item {
+    width: min(78%, 320px);
+  }
+
+  .stack__row {
+    padding-bottom: 1.8rem;
+  }
+}
+
+/* ------------------------------------------------------------
+   45. The stack stands beside, not on top
+   Section 43 pushed the neighbours across the front card, so the
+   picture the reader is meant to see was covered by the card behind
+   it. Measured: a 62% shift on a 430px card moved each neighbour 267px,
+   while the front card is only 215px from its centre to its edge, so
+   52px of the front card was hidden. The reference (image-94) puts the
+   neighbours *beside* the front card with a small gap, each one peeking
+   past it, which needs a shift of roughly one card width. At 430px a
+   card + 20px gap is 105% of the card, and with a 0.9 scale the pair
+   spans 619px from the centre, which is inside the 620px half of the
+   1240px wrap. That is why this only works at full width, and why the
+   two-column attempt was abandoned.
+   ------------------------------------------------------------ */
+
+.stack__item[data-depth='1'] {
+  --stack-shift: 105;
+  scale: 0.9;
+}
+
+.stack__item[data-depth='1'][data-offset='-1'] {
+  --stack-shift: -105;
+}
+
+/* three cards in the row means the far pair never exists; if a fourth is
+   ever added, it fades in only where the wrap can hold it */
+.stack__item[data-depth='2'] {
+  --stack-shift: 210;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stack__item[data-depth='2'][data-offset='-2'] {
+  --stack-shift: -210;
+}
+
+@media (min-width: 1440px) {
+  .stack__item[data-depth='2'] {
+    opacity: 0.4;
+    pointer-events: auto;
+    scale: 0.8;
+  }
+}
+
+/* the phone keeps its tighter overlap on purpose: there is no room to stand
+   beside a card on a 390px screen, so the neighbour is a sliver and the dots
+   say where you are */
+@media (max-width: 760px) {
+  .stack__item[data-depth='1'] {
+    --stack-shift: 96;
+    scale: 0.9;
+  }
+
+  .stack__item[data-depth='1'][data-offset='-1'] {
+    --stack-shift: -96;
+  }
+}
+
+/* ------------------------------------------------------------
+   46. Sizing the stack from the space it actually has
+   Section 45's fixed 430px card held only above ~1300px: at 1180 the
+   right neighbour ran 55px past the viewport, because the card was
+   capped while the viewport kept shrinking. The card is now a share of
+   the wrap instead of a number, so the pair can never outgrow it:
+   three cards plus their gaps want about 2.8 card widths, so a card of
+   34.5% of the wrap leaves a little air at both ends by construction.
+   The stack also clips horizontally on its own, so a neighbour that
+   runs off never becomes a sideways scrollbar on any browser, whatever
+   the body is doing.
+   ------------------------------------------------------------ */
+
+.stack {
+  overflow-x: clip;
+}
+
+@media (min-width: 1001px) {
+  .stack__item,
+  .stack--samples .stack__item,
+  .styles-layout .stack__item,
+  .styles-layout .stack--samples .stack__item {
+    width: min(430px, 34.5%);
+  }
+}
+
+/* on a phone the neighbour was peeking by 2px, which is a line, not a card.
+   A shift of 112% puts its inner edge about 20px past the front card's, so
+   the reader sees a real sliver and understands there is another card there
+   without being told. */
+@media (max-width: 760px) {
+  .stack__item[data-depth='1'] {
+    --stack-shift: 112;
+  }
+
+  .stack__item[data-depth='1'][data-offset='-1'] {
+    --stack-shift: -112;
+  }
+}
+
+/* ------------------------------------------------------------
+   47. Two hover rules that outlived their geometry
+   Section 43 was written when the neighbours sat *on* the front card,
+   so its hover rule pulled them in to shift 50 to sit centred. They now
+   stand beside it, and that rule still has the higher specificity, so
+   hovering a neighbour would have thrown it back over the card the
+   reader is looking at. Restated here at the same specificity, later in
+   the file: hovering lifts a neighbour without moving it inward.
+   The second fault is the phone: `hover: none` was revealing every
+   card's plate, including the ones either side, which would have shown
+   as white slabs hanging off the edges. Only the card in front shows
+   its words on a touch screen; that is the card the reader chose.
+   ------------------------------------------------------------ */
+
+@media (hover: hover) {
+  .stack__item[data-depth='1']:hover {
+    --stack-shift: 105;
+    scale: 1;
+    z-index: 2;
+  }
+
+  .stack__item[data-depth='1'][data-offset='-1']:hover {
+    --stack-shift: -105;
+  }
+
+  .stack__item[data-depth='2']:hover {
+    --stack-shift: 210;
+    scale: 0.88;
+    z-index: 1;
+  }
+
+  .stack__item[data-depth='2'][data-offset='-2']:hover {
+    --stack-shift: -210;
+  }
+}
+
+@media (hover: none) {
+  .stack-card__panel {
+    opacity: 0;
+    translate: 0 10px;
+  }
+
+  .stack__item.is-active .stack-card__panel {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* the facts from the removed strip, as one quiet line under the hero lede */
+.about-hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  margin: 1rem 0 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  color: var(--text-dim);
+}
+
+@media (max-width: 600px) {
+  .about-hero__facts {
+    gap: 0.25rem 0.5rem;
+    font-size: 0.74rem;
+  }
+}

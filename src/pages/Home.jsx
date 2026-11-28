@@ -9,16 +9,15 @@ import manifestoWordmark from '../assets/manifesto-wordmark.webp';
 import sampleWedding from '../assets/sample-wedding.webp';
 import sampleBirthday from '../assets/sample-birthday.webp';
 import samplePortrait from '../assets/sample-portrait.webp';
-import Logo from '../components/Logo';
 import Marquee from '../components/Marquee';
 import PlanCard from '../components/PlanCard';
 import {
   AssuranceList,
   DiffList,
   PlanRail,
-  StyleRail,
 } from '../components/MobileCards';
 import ProcessFlow from '../components/ProcessFlow';
+import CardStack from '../components/CardStack';
 import Reveal from '../components/Reveal';
 import SectionHead from '../components/SectionHead';
 import { brand, event, homeFaqs, packages, processSteps } from '../data/site';
@@ -29,6 +28,8 @@ import { useToast } from '../lib/toast';
 
 const styles = [
   {
+    num: '01',
+    tag: 'Ivory Suite',
     meta: 'Weddings · Standard',
     title: 'The Ivory Suite',
     desc: 'Candlelight, garden aisles and a page that reads like letterpress.',
@@ -39,6 +40,8 @@ const styles = [
     href: 'https://sites.google.com/view/aetheriaevents/home?authuser=1',
   },
   {
+    num: '02',
+    tag: 'Blush Hour',
     meta: 'Milestones · Premium',
     title: 'The Blush Hour',
     desc: 'Debuts, birthdays and anniversaries, as personal as the toast.',
@@ -49,6 +52,8 @@ const styles = [
     href: 'https://aetheriaevents-lilyquinzel-18.pages.dev/',
   },
   {
+    num: '03',
+    tag: 'Garden Year',
     meta: 'Family · Basic',
     title: 'The Garden Year',
     desc: 'Christenings, reunions and the small days worth framing.',
@@ -58,6 +63,14 @@ const styles = [
     href: 'https://sites.google.com/view/baptismofhana/home',
   },
 ];
+
+// The stack wants a short name for its pill and its own CTA label alongside
+// the full sample entry, so the list is mapped once here.
+const styleCards = styles.map((style) => ({
+  ...style,
+  key: style.title,
+  cta: 'View the sample',
+}));
 
 const assurances = [
   {
@@ -132,7 +145,6 @@ export default function Home() {
      a crawler or a desktop sees is the full page and the compact cards are an
      enhancement that replaces it once the screen is known to be a phone. */
   const isPhone = useIsPhone();
-  const styleRail = useRail(styles.length);
   const planRail = useRail(packages.length);
   const { showHeroVideo, heroSrc } = useHeroVideo();
 
@@ -332,69 +344,35 @@ export default function Home() {
       {/* ---------------- selected expressions ---------------- */}
       <section className="section">
         <div className="wrap">
-          <SectionHead
-            eyebrow="Selected expressions"
-            title={
-              <>
-                Three atmospheres,
-                <br />
-                one signature.
-              </>
-            }
-          >
-            <a
-              href="https://sites.google.com/view/aetheriaevents/home?authuser=1"
-              className="text-link"
-              style={{ marginTop: '1.2rem' }}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Open a full sample page
-              <ArrowRight />
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </SectionHead>
-
-          {isPhone ? (
-            <StyleRail styles={styles} rail={styleRail} />
-          ) : (
-            <div className="style-grid">
-              {styles.map((style, index) => (
-                <Reveal as="article" className="style-card" key={style.title} delay={index * 90}>
-                  <div className="style-card__media">
-                    <img
-                      className="style-card__photo"
-                      src={style.image}
-                      alt={style.alt}
-                      width={style.size?.width ?? 1100}
-                      height={style.size?.height ?? 614}
-                      loading="lazy"
-                      decoding="async"
-                      style={{ objectPosition: style.objectPosition }}
-                    />
-                    <div className="style-card__watermark" aria-hidden="true">
-                      <Logo as="span" />
-                    </div>
-                    <div className="style-card__body">
-                      <span className="style-card__meta">{style.meta}</span>
-                      <h3 className="style-card__title">{style.title}</h3>
-                      <p className="style-card__desc">{style.desc}</p>
-                      <a
-                        href={style.href}
-                        className="style-card__cta"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        View the sample
-                        <ArrowRight style={{ width: 12, height: 12 }} aria-hidden="true" />
-                        <span className="sr-only"> (opens in a new tab)</span>
-                      </a>
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
+          {/* round twenty-seven, images 5 and 6: the heading holds the left
+              column with the sample link directly under it, and the stack of
+              cards takes the rest of the width so it can be showcased */}
+          <div className="styles-layout">
+            <div className="styles-head">
+              <div className="styles-head__copy">
+                <p className="eyebrow">Selected expressions</p>
+                <h2>
+                  Three atmospheres,
+                  <br />
+                  one signature.
+                </h2>
+              </div>
+              <div className="styles-head__action">
+                <a
+                  href="https://sites.google.com/view/aetheriaevents/home?authuser=1"
+                  className="text-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Open a full sample page
+                  <ArrowRight />
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </div>
             </div>
-          )}
+
+            <CardStack items={styleCards} label="Three sample pages" className="stack--samples" />
+          </div>
         </div>
       </section>
 

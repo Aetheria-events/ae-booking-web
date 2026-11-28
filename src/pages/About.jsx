@@ -1,10 +1,14 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Clock, Shield, Sparkle, Star, Users } from '../components/Icons';
+import { ArrowRight, Clock, Shield, Star } from '../components/Icons';
+import CardStack from '../components/CardStack';
 import Reveal from '../components/Reveal';
 import SectionHead from '../components/SectionHead';
 import { brand } from '../data/site';
 import { useToast } from '../lib/toast';
 import { usePageMeta } from '../lib/hooks';
+import teamBuild from '../assets/team-build.webp';
+import teamCare from '../assets/team-care.webp';
+import teamDesign from '../assets/team-design.webp';
 import team1 from '../assets/team-1-digital-fulfillment.webp';
 import team2 from '../assets/team-2-marketing.webp';
 import team3 from '../assets/team-3-guest-care.webp';
@@ -48,30 +52,44 @@ const team = [
 
 const disciplines = [
   {
-    icon: Sparkle,
+    num: '01',
+    tag: 'Design',
     title: 'Design & art direction',
     body: 'Palette, typography and layout are composed for one celebration. Nothing is lifted from a template gallery, and nothing is reused from the last client.',
     meta: 'Every page, drawn to order',
+    image: teamDesign,
+    alt: 'A designer at a wooden desk reviewing Aetheria Events colour swatches and printed page layouts',
+    size: { width: 1100, height: 1100 },
+    objectPosition: 'center 46%',
+    href: '/packages',
+    cta: 'See the packages',
   },
   {
-    icon: Users,
+    num: '02',
+    tag: 'Build',
     title: 'Build & RSVP',
     body: 'The page is tested on real phones before it is handed over, every link, every form, every screen. RSVPs land in a guest list you can read at a glance.',
     meta: 'Tested on real devices',
+    image: teamBuild,
+    alt: 'A developer holding a phone showing an event RSVP page beside a laptop of code',
+    size: { width: 1100, height: 1100 },
+    objectPosition: 'center 42%',
+    href: '/invitation',
+    cta: 'See a sample page',
   },
   {
-    icon: Shield,
+    num: '03',
+    tag: 'Care',
     title: 'Privacy & client care',
     body: 'A plain-language notice for guests, consent on every form, and a hard deletion date on day 36. One inbox answers every message, so nothing waits on an absent person.',
     meta: 'One inbox, one week, no chasing',
+    image: teamCare,
+    alt: 'A team member in a light blue blazer working through documents at a laptop in the office',
+    size: { width: 1100, height: 1100 },
+    objectPosition: 'center 34%',
+    href: '/privacy',
+    cta: 'Read the privacy notice',
   },
-];
-
-const facts = [
-  { label: 'Base', value: 'Bonifacio Global City, Taguig' },
-  { label: 'Hours', value: 'Mon–Fri, 8:00 AM – 5:00 PM (PHT)' },
-  { label: 'Replies within', value: 'One working day' },
-  { label: 'Delivery', value: '2–6 working days after Asset Freeze' },
 ];
 
 const principles = [
@@ -109,6 +127,11 @@ export default function About() {
             <span>About our Team</span>
           </nav>
 
+          {/* round twenty-seven, image 4: the four-fact strip below this hero is
+              gone, so the facts it held moved up here rather than being lost.
+              The base and the hours are the two a visitor actually needs before
+              writing to us; delivery and reply time are stated later in the
+              booking flow, where they apply. */}
           <div className="page-hero__inner">
             <div>
               <p className="eyebrow">About our Team</p>
@@ -118,37 +141,28 @@ export default function About() {
                 <span className="italic">done properly.</span>
               </h1>
             </div>
-            <p className="lede">
-              Aetheria Events designs and builds one thing well: the page that carries your
-              celebration from a link to a room full of people. We are a compact team in Bonifacio
-              Global City, designers and builders who take few enough dates to give each one a
-              proper look.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="section section--flush-top">
-        <div className="wrap">
-          <div className="about-strip">
-            {facts.map((fact) => (
-              <div className="about-fact" key={fact.label}>
-                <span>{fact.label}</span>
-                <strong>{fact.value}</strong>
-              </div>
-            ))}
+            <div>
+              <p className="lede">
+                Aetheria Events designs and builds one thing well: the page that carries your
+                celebration from a link to a room full of people. We are a compact team in Bonifacio
+                Global City, designers and builders who take few enough dates to give each one a
+                proper look.
+              </p>
+              <p className="about-hero__facts">
+                <span>{brand.serviceArea}</span>
+                <span aria-hidden="true">·</span>
+                <span>{brand.hours}</span>
+                <span aria-hidden="true">·</span>
+                <span>Replies within one working day</span>
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
       <section className="section">
         <div className="wrap">
-          <SectionHead eyebrow="Our team" title="The project coordination team.">
-            <p>
-              Five people, one calendar, no hand-offs. Whoever answers your first message is still
-              in the room when the page goes live.
-            </p>
-          </SectionHead>
+          <SectionHead eyebrow="Our team" title="The project coordination team." />
 
           <div className="team-grid">
             {team.map((member, index) => (
@@ -183,18 +197,7 @@ export default function About() {
             </p>
           </SectionHead>
 
-          <div className="about-grid">
-            {disciplines.map(({ icon: Icon, title, body, meta }, index) => (
-              <Reveal as="article" className="about-card" key={title} delay={index * 80}>
-                <span className="about-card__icon" aria-hidden="true">
-                  <Icon />
-                </span>
-                <h3 className="about-card__title">{title}</h3>
-                <p className="about-card__body">{body}</p>
-                <span className="about-card__meta">{meta}</span>
-              </Reveal>
-            ))}
-          </div>
+          <CardStack items={disciplines} label="Three disciplines" className="stack--disciplines" />
         </div>
       </section>
 
