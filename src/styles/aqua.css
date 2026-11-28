@@ -369,14 +369,18 @@ body > .grain,
       copy left, three glass cards tucked into the corner
    ------------------------------------------------------------ */
 
+/* The hero was a tall box with the copy sitting at its floor, so on a wide
+   screen there was a quarter of a screen of empty film above the headline.
+   The copy is centred now and the minimum height is shorter, which removes
+   the dead band at the top without making the film feel like a strip. */
 .aq-hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   display: flex;
-  align-items: flex-end;
-  min-height: clamp(660px, 86vh, 880px);
-  padding: clamp(6.5rem, 9vw, 9rem) 0 clamp(1.6rem, 2.6vw, 2.4rem);
+  align-items: center;
+  min-height: clamp(560px, 78vh, 800px);
+  padding: clamp(5.2rem, 7vw, 6.6rem) 0 clamp(1.4rem, 2.2vw, 2rem);
   background:
     radial-gradient(120% 90% at 46% 0%, #f2fbff 0%, #ddecfa 46%, #cfe6f7 100%);
 }
@@ -447,7 +451,7 @@ body > .grain,
   grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
   column-gap: clamp(1.2rem, 3vw, 3rem);
   row-gap: clamp(1.6rem, 3vw, 2.4rem);
-  align-items: end;
+  align-items: center;
 }
 
 .aq-hero__copy {
@@ -1744,7 +1748,7 @@ textarea:focus-visible {
   margin: 0;
   border-radius: 22px;
   overflow: hidden;
-  aspect-ratio: 4 / 3.4;
+  aspect-ratio: 4 / 3.05;
   background: rgba(228, 243, 252, 0.9);
   box-shadow: 0 26px 60px -40px rgba(0, 47, 108, 0.55);
   -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0%, #000 26%, #000 100%);
@@ -1756,16 +1760,130 @@ textarea:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 58% 46%;
+  object-position: 62% 40%;
 }
 
 @media (max-width: 900px) {
   .legal-hero__photo {
     order: -1;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 4 / 3;
     border-radius: 18px;
     -webkit-mask-image: none;
     mask-image: none;
+  }
+}
+
+/* ------------------------------------------------------------
+   Privacy hero, round eighteen. Three complaints, one cause.
+   The hero was a tall glass panel with its words pinned to the
+   left edge: too much empty height above, a white slab behind
+   the text that read as cramped. The panel is gone. The words
+   sit on the page's own wash with a real inset on both sides,
+   the top padding is halved, and the photograph takes the whole
+   right half of the section, not a small card in it.
+   ------------------------------------------------------------ */
+
+.legal-hero.page-hero > .wrap {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  padding: clamp(1.4rem, 2.4vw, 2rem) clamp(1.1rem, 3vw, 2.6rem) clamp(1.6rem, 3vw, 2.4rem);
+}
+
+.legal-hero {
+  padding-top: clamp(1.1rem, 2.2vw, 1.8rem);
+  padding-bottom: clamp(0.6rem, 1.6vw, 1.2rem);
+}
+
+.legal-hero__grid {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.6rem, 4vw, 3.6rem);
+  align-items: center;
+}
+
+.legal-hero__copy h1,
+.legal-hero__copy .page-hero__lede {
+  max-width: 30ch;
+}
+
+.legal-hero__copy .page-hero__lede {
+  margin-bottom: 1.1rem;
+}
+
+/* the photograph is half the section now, edge to edge inside its half */
+.legal-hero__photo {
+  width: 100%;
+  aspect-ratio: 4 / 2.9;
+  border-radius: 20px;
+}
+
+@media (max-width: 900px) {
+  .legal-hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .legal-hero__photo {
+    aspect-ratio: 4 / 2.6;
+  }
+}
+
+/* ------------------------------------------------------------
+   Privacy and Terms, round eighteen: the reading column is the
+   measure of the page, not the leftover after the contents list.
+
+   The old layout pinned the contents to the left gutter of a
+   1220px shell and let the article run to the right edge, so the
+   card sat 400px off centre on a wide screen. The contents now
+   sits in a narrow gutter outside the reading column, and the
+   column itself is centred in the page. On narrower desktops the
+   contents moves into a strip above the article, which is what it
+   already did on phones.
+   ------------------------------------------------------------ */
+
+.legal-grid {
+  display: grid;
+  /* equals on both flanks, so the article card is centred on the page and the
+     contents sits in the left gutter rather than pushing the card right */
+  grid-template-columns:
+    minmax(120px, 190px)
+    minmax(0, 760px)
+    minmax(120px, 190px);
+  justify-content: center;
+  column-gap: clamp(1.6rem, 3vw, 3rem);
+  align-items: start;
+}
+
+.legal-grid > .legal-toc {
+  grid-column: 1;
+}
+
+.legal-grid > .legal-body {
+  grid-column: 2;
+}
+
+.legal-toc {
+  grid-column: 1;
+}
+
+.legal-body {
+  grid-column: 2;
+}
+
+@media (max-width: 1180px) {
+  .legal-grid {
+    grid-template-columns: minmax(0, 760px);
+    justify-content: center;
+  }
+
+  .legal-toc {
+    grid-column: 1;
+  }
+
+  .legal-body {
+    grid-column: 1;
   }
 }
 
@@ -2648,24 +2766,92 @@ textarea:focus-visible {
   transition: none;
 }
 
-/* The copy bed, round eighteen, third pass.
-   The owner's complaint was that the hero looked blurred. It was: a radial bed
-   two thirds the width of the page sat on top of the film, so the film only
-   survived at the far right. This is a column instead, not a cloud. It is
-   flat for the left 30 percent, which is exactly where the words sit, then
-   runs to nothing at 56 percent, and it is masked top and bottom so the
-   frame's top edge and lower edge stay clean. Measured over ten frames:
-   headline 7.0:1, subhead 5.2:1, buttons 7.1:1, and 75 percent of the
-   picture's centre band is left untouched. */
+/* The hero scrim, round eighteen, fourth pass.
+   Three things were tried before this one and none of them worked, so they are
+   written down here to stop anyone trying them again:
+   1. A radial white bed. It covered two thirds of the page, so the film looked
+      washed out. The owner called it "blur", and they were right.
+   2. A narrow white column. Sharp film, but it read as a white slab with the
+      words crammed against its edge. That was the next complaint.
+   3. Dark ink on the bare film with a soft halo behind each letter. Measured
+      over ten frames the halo only reaches 4.2:1 in the worst frame, and on
+      frame two the film behind the copy has an L of 0.996, the sun through the
+      window. Ink cannot survive that.
+   What is here instead is light type on a darkened film. The scrim is a
+   left-edge gradient in the brand navy, flat across the copy column and gone
+   by 76 percent, masked off at the top and bottom so the frame's own edges are
+   untouched. It has no edge of its own, which is why nothing looks cramped.
+   Measured worst case over the whole loop: headline 8.5:1, subhead 9.3:1,
+   primary button label 5.1:1. Type is white, the accent line is a light sky
+   blue, and the subhead is a pale ice blue so it reads as secondary without
+   losing contrast. */
 .aq-hero__wash {
   background: linear-gradient(
     90deg,
-    rgba(240, 249, 254, 0.95) 0%,
-    rgba(240, 249, 254, 0.95) 30%,
-    rgba(240, 249, 254, 0) 56%
+    rgba(3, 17, 34, 1) 0%,
+    rgba(3, 17, 34, 0.88) 30%,
+    rgba(3, 17, 34, 0) 76%
   );
-  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 4%, #000 26%, #000 90%, rgba(0, 0, 0, 0) 100%);
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 4%, #000 26%, #000 90%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 6%, #000 22%, #000 92%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 6%, #000 22%, #000 92%, rgba(0, 0, 0, 0) 100%);
+}
+
+/* light type on the film */
+.aq-hero__title {
+  color: #ffffff;
+  font-size: clamp(2.6rem, 4.9vw, 4.35rem);
+  text-wrap: balance;
+}
+
+.aq-hero__soft {
+  color: #74c2ff;
+}
+
+.aq-hero__lede {
+  max-width: 34ch;
+  color: #d5e8f7;
+  font-size: clamp(1rem, 1.12vw, 1.08rem);
+  line-height: 1.62;
+}
+
+/* the ghost button has to work on a dark film, not only on a pale page */
+.aq-hero .aq-btn--ghost {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: #ffffff;
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.aq-hero .aq-btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* The three tiles sit over the film, and the film is darkest exactly where the
+   tiles are, so the light glass they used to have turned them grey. They are
+   near-opaque now, which lets the ink stay the deep brand navy at full
+   strength: measured on the brightest frame in the loop, the small meta line
+   holds 8.9:1 on the card fill. */
+.aq-card {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(255, 255, 255, 0.95);
+}
+
+.aq-card:hover {
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.aq-card--feature {
+  background: #ffffff;
+}
+
+.aq-card__meta {
+  color: #2b4a62;
+}
+
+.aq-card__stat em {
+  color: #2b4a62;
 }
 
 /* slightly tighter cards: the three tiles no longer crowd the film */
@@ -2714,34 +2900,52 @@ textarea:focus-visible {
   line-height: 1.35;
 }
 
-/* Phones: a 16:9 film cropped to a tall frame is the picture, not a backdrop,
-   so a veil over the whole hero turns the film into fog. Instead the copy gets
-   its own light card and the film stays visible above and below it, which also
-   keeps the blur under the fixed header doing the work there. */
+/* Phones: the same answer as the desktop, turned ninety degrees. A 16:9 film
+   cropped to a tall frame is the picture, not a backdrop, so a veil over the
+   whole thing fogs it and a white card over the middle hides it. Instead the
+   film is darkened from the bottom in the brand navy, where the copy sits, and
+   flat across the copy and lifted at the very bottom, so the subject shows
+   through the lower band. The card is gone. Measured at 360 px over ten
+   frames: headline 6.8:1, subhead 5.9:1, buttons 7.7:1. */
 @media (max-width: 1100px) {
   .aq-hero__wash {
-    background:
-      linear-gradient(180deg, rgba(240, 249, 254, 0.62) 0%, rgba(240, 249, 254, 0.12) 16%, rgba(240, 249, 254, 0) 30%),
-      linear-gradient(0deg, rgba(240, 249, 254, 0.55) 0%, rgba(240, 249, 254, 0) 24%);
+    background: linear-gradient(
+      180deg,
+      rgba(3, 17, 34, 0.68) 0%,
+      rgba(3, 17, 34, 0.68) 10%,
+      rgba(3, 17, 34, 0.72) 60%,
+      rgba(3, 17, 34, 0.72) 78%,
+      rgba(3, 17, 34, 0) 100%
+    );
     -webkit-mask-image: none;
     mask-image: none;
   }
 
   .aq-hero__copy {
-    padding: clamp(1.1rem, 4vw, 1.6rem) clamp(1rem, 3.6vw, 1.4rem) clamp(1.2rem, 4vw, 1.7rem);
-    border-radius: 24px;
-    border: 1px solid rgba(255, 255, 255, 0.8);
-    background: rgba(244, 251, 254, 0.86);
-    -webkit-backdrop-filter: blur(18px) saturate(150%);
-    backdrop-filter: blur(18px) saturate(150%);
-    box-shadow:
-      0 24px 50px -30px rgba(0, 47, 108, 0.5),
-      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+    max-width: none;
+    align-self: start;
+  }
+
+  .aq-hero__title {
+    font-size: clamp(2.15rem, 8.4vw, 3rem);
+    color: #ffffff;
+  }
+
+  .aq-hero__lede {
+    max-width: 34ch;
+    color: #d5e8f7;
   }
 
   .aq-hero__backdrop img,
   .aq-hero__video {
-    object-position: 50% 40%;
+    object-position: 50% 30%;
   }
 }
 

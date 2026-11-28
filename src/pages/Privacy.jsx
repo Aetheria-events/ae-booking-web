@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import glasshouse from '../assets/glasshouse-couple.webp';
+import privacyCare from '../assets/privacy-care.webp';
 import { ArrowRight, Lock, Mail, Shield } from '../components/Icons';
 import { brand } from '../data/site';
 import { useConsent } from '../lib/consent';
@@ -56,10 +56,10 @@ export default function Privacy() {
             </div>
             <figure className="legal-hero__photo">
               <img
-                src={glasshouse}
-                alt="A couple standing together in a glasshouse with flowers in the foreground"
-                width="1376"
-                height="768"
+                src={privacyCare}
+                alt="A member of the Aetheria Events guest care team wearing a headset at a desk"
+                width="1200"
+                height="703"
                 fetchPriority="high"
                 decoding="async"
               />
