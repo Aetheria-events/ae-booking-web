@@ -284,23 +284,6 @@
   margin-top: 0.2rem;
 }
 
-.about-stamp {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin-top: 1.6rem;
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--text-mute);
-}
-
-.about-stamp .logo__mark {
-  width: 20px;
-  height: 20px;
-  color: var(--blue-600);
-}
-
 .about-contact {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

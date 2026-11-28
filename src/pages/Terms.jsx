@@ -31,23 +31,27 @@ export default function Terms() {
   return (
     <>
       <section className="page-hero legal-hero">
-        <div className="wrap">
-          <div className="legal-hero__grid">
+        <div className="wrap legal-hero__shell">
           <div className="legal-hero__inner">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link to="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            <span>Service terms</span>
-          </nav>
-          <p className="eyebrow">Service terms</p>
-          <h1>
-            Clear terms,
-            <span className="italic gold"> no surprises.</span>
-          </h1>
-          <p className="page-hero__lede">
-            The summary of how a booking works: the dates we keep, the revisions included, and what
-            happens if plans change. The signed Service Level Agreement governs in every case.
-          </p>
+            <div className="legal-hero__card">
+              <div className="legal-hero__copy">
+                <nav className="breadcrumb" aria-label="Breadcrumb">
+                  <Link to="/">Home</Link>
+                  <span aria-hidden="true">/</span>
+                  <span>Service terms</span>
+                </nav>
+                <p className="eyebrow">Service terms</p>
+                <h1>
+                  Clear terms,
+                  <span className="italic gold"> no surprises.</span>
+                </h1>
+                <p className="page-hero__lede">
+                  The summary of how a booking works: the dates we keep, the revisions included, and
+                  what happens if plans change. The signed Service Level Agreement governs in every
+                  case.
+                </p>
+              </div>
+            </div>
           </div>
 
           <aside className="hero-panel hero-panel--doc">
@@ -81,12 +85,11 @@ export default function Terms() {
               </a>
             </div>
           </aside>
-          </div>
         </div>
       </section>
 
       <div className="theme-light leads-light">
-        <div className="wrap legal-grid">
+        <div className="wrap legal-grid" data-legal-grid>
           <nav className="legal-toc" aria-label="On this page">
             <span className="legal-toc__title">On this page</span>
             {toc.map(([id, label]) => (

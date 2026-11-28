@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Clock, Shield, Sparkle, Star, Users } from '../components/Icons';
-import LogoMark from '../components/Logo';
 import Reveal from '../components/Reveal';
 import SectionHead from '../components/SectionHead';
 import { brand } from '../data/site';
@@ -8,7 +7,7 @@ import { useToast } from '../lib/toast';
 import { usePageMeta } from '../lib/hooks';
 import team1 from '../assets/team-1-digital-fulfillment.webp';
 import team2 from '../assets/team-2-marketing.webp';
-import team3 from '../assets/team-woman-headset.webp';
+import team3 from '../assets/team-3-guest-care.webp';
 import team4 from '../assets/team-4-strategic-partner.webp';
 import team5 from '../assets/team-5-strategic-partner.webp';
 
@@ -158,8 +157,8 @@ export default function About() {
                   <img
                     src={member.photo}
                     alt={`${member.role}, ${member.focus}`}
-                    width="720"
-                    height="720"
+                    width="900"
+                    height="900"
                     loading="lazy"
                     decoding="async"
                   />
@@ -212,10 +211,6 @@ export default function About() {
               <p className="lede" style={{ marginTop: '1.2rem' }}>
                 The team runs on three habits that are easy to promise and hard to keep. We keep
                 them on every booking, from a ₱1,499 one-pager to a four-hundred-guest evening.
-              </p>
-              <p className="about-stamp">
-                <LogoMark variant="mono" />
-                Est. Manila · {brand.serviceArea}
               </p>
             </div>
 

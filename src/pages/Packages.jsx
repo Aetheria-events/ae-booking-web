@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import Accordion from '../components/Accordion';
-import { ArrowRight, Check, Clock, FileText, Shield, Sparkle, Users } from '../components/Icons';
+import { ArrowRight, Check, Clock, FileText, Shield, Users } from '../components/Icons';
 import PlanCard from '../components/PlanCard';
 import Reveal from '../components/Reveal';
 import SectionHead from '../components/SectionHead';
@@ -9,7 +9,6 @@ import {
   brand,
   comparisonRows,
   formatPeso,
-  guestCapacity,
   homeFaqs,
   packages,
 } from '../data/site';
@@ -31,7 +30,7 @@ export default function Packages() {
             <span>Packages</span>
           </nav>
 
-          <div className="page-hero__inner">
+          <div className="page-hero__inner page-hero__inner--stacked">
             <div>
               <p className="eyebrow">Packages &amp; pricing</p>
               <h1>
@@ -43,38 +42,6 @@ export default function Packages() {
                 300, and Premium has no ceiling. Choose the inclusions you need; we will tell you
                 honestly if a different tier suits your event better.
               </p>
-            </div>
-
-            <div className="page-hero__aside">
-              <div className="hero-panel">
-                <p className="hero-panel__label">At a glance</p>
-                <ul className="hero-panel__rows">
-                  {packages.map((plan) => (
-                    <li key={plan.id}>
-                      <span className="glance">
-                        <span className="glance__name">
-                          {plan.name}
-                          {plan.featured && <em>Most booked</em>}
-                        </span>
-                        <small className="glance__capacity">{guestCapacity(plan)}</small>
-                      </span>
-                      <strong>{formatPeso(plan.price)}</strong>
-                    </li>
-                  ))}
-                </ul>
-                <div className="pill-row">
-                  <span className="chip chip--gold">
-                    <Sparkle style={{ width: 12, height: 12 }} aria-hidden="true" />
-                    One-time fees
-                  </span>
-                  <span className="chip">No hidden charges</span>
-                  <span className="chip">2 revision rounds</span>
-                </div>
-                <p className="small">
-                  All prices are in Philippine pesos and inclusive of the package as described in
-                  the Service Level Agreement. Optional services are billed only after approval.
-                </p>
-              </div>
             </div>
           </div>
         </div>

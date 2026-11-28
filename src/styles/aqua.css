@@ -346,11 +346,6 @@ body > .grain,
   color: #8fd4ff;
 }
 
-/* the giant sample watermark keeps only its mark - no tiny type to misread */
-.event-stage__watermark .logo__sub {
-  display: none;
-}
-
 /* mark sized to sit level with the two lines of type, as in the artwork */
 .site-header .logo__mark {
   width: 42px;
@@ -822,8 +817,7 @@ h2 .italic,
 /* ampersands stay upright - no synthesised italics anywhere */
 .amp,
 .invite__names .amp,
-.event-title .amp,
-.event-card__names .amp {
+.event-title .amp {
   font-style: normal;
   font-weight: 300;
 }
@@ -1325,51 +1319,6 @@ textarea:focus-visible {
    12. Sample invitation - Ben & Za
    ------------------------------------------------------------ */
 
-.event-card__window::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(0, 47, 108, 0.24) 0%, rgba(0, 47, 108, 0.04) 36%, rgba(0, 47, 108, 0.5) 100%),
-    radial-gradient(120% 90% at 20% 0%, rgba(56, 182, 255, 0.28) 0%, rgba(0, 74, 173, 0) 60%);
-}
-
-.event-card__photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 52% 42%;
-}
-
-/* the monogram becomes a small badge in the corner, so it never covers the couple */
-.event-card__monogram {
-  position: absolute;
-  inset: auto auto 0.85rem 0.85rem;
-  display: block;
-  z-index: 3;
-}
-
-.event-card__monogram span {
-  width: 66px;
-  height: 66px;
-  font-size: 1.18rem;
-  background: rgba(0, 47, 108, 0.42);
-  border-color: rgba(255, 255, 255, 0.7);
-  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(10px);
-}
-
-.event-card__monogram span::after {
-  inset: -8px;
-  width: auto;
-  height: auto;
-  border-color: rgba(255, 255, 255, 0.42);
-}
-
 .event-photo {
   position: relative;
   margin: 0 0 1.5rem;
@@ -1740,64 +1689,24 @@ textarea:focus-visible {
   height: 13px;
 }
 
-/* legal hero: two balanced columns instead of one narrow column in a wide card */
-.legal-hero__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
-  gap: clamp(1.5rem, 4vw, 3rem);
-  align-items: center;
-}
-
-@media (min-width: 901px) {
-  .legal-hero__inner {
-    max-width: none;
-    margin-left: 0;
-  }
-}
-
-/* the right column that used to be empty now holds a photograph, so the
-   notice opens with a picture instead of a wide pale card. The image fades
-   towards the copy on its left, which is the same trick the hero uses. */
-.legal-hero__photo {
-  position: relative;
-  margin: 0;
-  border-radius: 22px;
-  overflow: hidden;
-  aspect-ratio: 4 / 3.05;
-  background: rgba(228, 243, 252, 0.9);
-  box-shadow: 0 26px 60px -40px rgba(0, 47, 108, 0.55);
-  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0%, #000 26%, #000 100%);
-  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0%, #000 26%, #000 100%);
-}
-
-.legal-hero__photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 62% 40%;
-}
-
-@media (max-width: 900px) {
-  .legal-hero__photo {
-    order: -1;
-    aspect-ratio: 4 / 3;
-    border-radius: 18px;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-}
-
 /* ------------------------------------------------------------
-   Privacy hero, round eighteen. Three complaints, one cause.
-   The hero was a tall glass panel with its words pinned to the
-   left edge: too much empty height above, a white slab behind
-   the text that read as cramped. The panel is gone. The words
-   sit on the page's own wash with a real inset on both sides,
-   the top padding is halved, and the photograph takes the whole
-   right half of the section, not a small card in it.
+   Privacy hero, round nineteen.
+
+   The owner asked for three things here: the words inside a card,
+   no card around the woman, and a fade between the two. So the
+   copy sits on a real card with its own fill and border, the
+   photograph has no frame at all, and the photograph's left edge
+   is masked into the page so the two meet in a soft transition
+   instead of a hard seam. Nothing overlaps the card, so no text
+   ever sits on the photograph.
    ------------------------------------------------------------ */
 
+.legal-hero {
+  padding-top: clamp(1rem, 2.2vw, 1.6rem);
+  padding-bottom: clamp(0.6rem, 1.6vw, 1.2rem);
+}
+
+/* the hero draws its own card, so the generic panel behind it goes */
 .legal-hero.page-hero > .wrap {
   background: none;
   border: 0;
@@ -1805,43 +1714,94 @@ textarea:focus-visible {
   box-shadow: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  padding: clamp(1.4rem, 2.4vw, 2rem) clamp(1.1rem, 3vw, 2.6rem) clamp(1.6rem, 3vw, 2.4rem);
+  padding: 0;
 }
 
-.legal-hero {
-  padding-top: clamp(1.1rem, 2.2vw, 1.8rem);
-  padding-bottom: clamp(0.6rem, 1.6vw, 1.2rem);
+.legal-hero__shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.84fr);
+  gap: clamp(1rem, 3vw, 2.4rem);
+  align-items: stretch;
 }
 
-.legal-hero__grid {
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: clamp(1.6rem, 4vw, 3.6rem);
+.legal-hero__inner {
+  display: flex;
   align-items: center;
+  min-width: 0;
 }
 
-.legal-hero__copy h1,
-.legal-hero__copy .page-hero__lede {
-  max-width: 30ch;
+.legal-hero__card {
+  width: 100%;
+  padding: clamp(1.5rem, 2.8vw, 2.4rem) clamp(1.4rem, 2.8vw, 2.6rem);
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.7);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+  backdrop-filter: blur(20px) saturate(130%);
+  box-shadow:
+    0 30px 70px -54px rgba(13, 60, 84, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.legal-hero__copy h1 {
+  max-width: 22ch;
 }
 
 .legal-hero__copy .page-hero__lede {
+  max-width: 42ch;
   margin-bottom: 1.1rem;
 }
 
-/* the photograph is half the section now, edge to edge inside its half */
-.legal-hero__photo {
-  width: 100%;
-  aspect-ratio: 4 / 2.9;
-  border-radius: 20px;
+.legal-hero__copy .legal-updated {
+  margin-bottom: 0;
 }
 
-@media (max-width: 900px) {
-  .legal-hero__grid {
+/* no frame, no fill: the photograph is just there, fading in from the left */
+.legal-hero__portrait {
+  position: relative;
+  margin: 0;
+  min-width: 0;
+  min-height: clamp(260px, 27vw, 380px);
+  border: 0;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 26%, #000 52%);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 26%, #000 52%);
+}
+
+.legal-hero__portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% 34%;
+}
+
+/* stacks before the tablet breakpoint: two columns on a 1000px laptop
+   already squeeze the h1 into five short lines */
+@media (max-width: 1060px) {
+  .legal-hero__shell {
     grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
   }
 
-  .legal-hero__photo {
-    aspect-ratio: 4 / 2.6;
+  .legal-hero__portrait {
+    order: -1;
+    min-height: 0;
+    aspect-ratio: 21 / 10;
+    border-radius: var(--radius-lg);
+    -webkit-mask-image: linear-gradient(180deg, #000 60%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(180deg, #000 60%, rgba(0, 0, 0, 0) 100%);
+  }
+
+  .legal-hero__portrait img {
+    object-position: 58% 30%;
+  }
+}
+
+@media (max-width: 620px) {
+  .legal-hero__portrait {
+    aspect-ratio: 4 / 3;
   }
 }
 
@@ -1953,12 +1913,6 @@ textarea:focus-visible {
    loses the line on the way back to the left */
 .legal-body .prose {
   max-width: 76ch;
-}
-
-@media (max-width: 900px) {
-  .legal-hero__grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 /* ------------------------------------------------------------
@@ -2396,15 +2350,6 @@ textarea:focus-visible {
   color: rgba(255, 255, 255, 0.82);
 }
 
-/* the B&Z badge needs an opaque enough plate to hold white type on a bright photo */
-.event-card__monogram span {
-  background: rgba(0, 38, 86, 0.78);
-  border-color: rgba(255, 255, 255, 0.78);
-  box-shadow:
-    0 0 0 6px rgba(255, 255, 255, 0.14),
-    0 10px 24px -14px rgba(0, 24, 58, 0.6);
-}
-
 /* ------------------------------------------------------------
    21. Breathing room: pills, chips and small cards
    ------------------------------------------------------------ */
@@ -2551,7 +2496,6 @@ textarea:focus-visible {
 @media (max-width: 620px) {
   .aq-card,
   .type-specimen,
-  .event-card,
   .event-save,
   .save-contact,
   .swatch__meta,
@@ -3126,3 +3070,245 @@ textarea:focus-visible {
   }
 }
 
+
+
+/* ------------------------------------------------------------
+   Privacy and Terms, round eighteen, third pass.
+
+   The owner wants the contents list to stay put while the article
+   scrolls, and the article card to be the only thing that
+   scrolls. Both are native except for one trap: `position: sticky`
+   stops working the moment any ancestor scrolls its own overflow,
+   and the page shell sets `overflow: hidden` on a few wrappers.
+   The rules below keep the shell from clipping the sticky column,
+   then give the article its own scroll box on desktop so the
+   contents never moves at all.
+   ------------------------------------------------------------ */
+
+.page-hero,
+.theme-light.leads-light {
+  overflow: visible;
+}
+
+@media (min-width: 1181px) {
+  .legal-grid {
+    align-items: start;
+  }
+
+  .legal-grid > .legal-toc {
+    position: sticky;
+    top: 108px;
+    align-self: start;
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 0.35rem;
+    scrollbar-width: thin;
+  }
+
+  /* the article is the only scrolling thing on the page */
+  .legal-grid > .legal-body {
+    position: sticky;
+    top: 108px;
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scroll-behavior: smooth;
+  }
+
+  .legal-grid > .legal-body::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .legal-grid > .legal-body::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(11, 49, 69, 0.22);
+  }
+}
+
+/* ------------------------------------------------------------
+   27. Heading cards: take the air out of the top and the bottom
+   The owner has now pointed at this same gap on five different
+   pages, so it is fixed once at the root instead of page by page.
+
+   Cause: every one of these heading blocks put a short title
+   column beside a taller one and aligned the pair to the bottom
+   (`.section-head`, `.pricing__head`) or let the taller column set
+   the card height (the sticky asides). Bottom alignment dropped the
+   eyebrow 100 to 190px below the card's top edge, which the eye
+   reads as a hole, not as space.
+
+   Fix: align to the top, trim the card inset, and pull the heading
+   rule in from the content below.
+   ------------------------------------------------------------ */
+
+.section > .wrap,
+.page-hero > .wrap {
+  padding: clamp(1.35rem, 2.6vw, 2.15rem) clamp(1.6rem, 3.4vw, 3.2rem);
+}
+
+.section-head,
+.section-head--center,
+.pricing__head {
+  margin-bottom: clamp(1.9rem, 3.4vw, 2.8rem);
+}
+
+.section-head .eyebrow,
+.pricing__head .eyebrow,
+.split__sticky .eyebrow {
+  margin-bottom: 1rem;
+}
+
+/* the last paragraph inside a heading block should not add its own
+   margin on top of the card inset */
+.split__sticky > :last-child,
+.pricing__head > div > :last-child,
+.section-head > div > :last-child {
+  margin-bottom: 0;
+}
+
+/* The sticky aside is shorter than the column beside it, so the card
+   closes a long way under the copy. Aligning the aside to the top keeps
+   the entry and the exit of the block the same distance from the text. */
+.split {
+  align-items: start;
+}
+
+@media (max-width: 720px) {
+  .section > .wrap,
+  .page-hero > .wrap {
+    padding: 1.1rem;
+  }
+}
+
+/* ------------------------------------------------------------
+   28. Packages hero: the price card is gone
+   With "At a glance" removed, the hero kept a two-column grid
+   whose right half was empty, which is the same defect as an
+   empty right column anywhere else on the site. The hero is a
+   single wide column now, and the lede gets a comfortable
+   measure instead of stopping two thirds across.
+   ------------------------------------------------------------ */
+
+.page-hero__inner--stacked {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+.page-hero__inner--stacked > div {
+  max-width: 46rem;
+}
+
+.page-hero__inner--stacked h1 {
+  max-width: 20ch;
+}
+
+.page-hero__inner--stacked .page-hero__lede {
+  max-width: 62ch;
+}
+
+@media (max-width: 900px) {
+  .page-hero__inner--stacked > div {
+    max-width: none;
+  }
+
+  .page-hero__inner--stacked .page-hero__lede {
+    max-width: 50ch;
+  }
+}
+
+/* ------------------------------------------------------------
+   29. Round nineteen: mobile sweep
+   The laptop layout was rebuilt first, so this block re-checks
+   every piece that moved against a 360, 390 and 430px screen.
+   ------------------------------------------------------------ */
+
+@media (max-width: 620px) {
+  /* the privacy hero: photograph on top, faded into the card below,
+     nothing overlapping, and no text narrower than a comfortable line */
+  .legal-hero__card {
+    padding: 1.15rem 1.1rem 1.35rem;
+  }
+
+  .legal-hero__copy h1 {
+    max-width: none;
+    font-size: clamp(1.95rem, 8.6vw, 2.5rem);
+  }
+
+  .legal-hero__copy .page-hero__lede {
+    max-width: none;
+    font-size: 0.98rem;
+  }
+
+  .legal-hero__copy .legal-updated {
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    padding-left: 0.7rem;
+  }
+
+  /* the packages hero, now one column */
+  .page-hero__inner--stacked .page-hero__lede {
+    max-width: none;
+  }
+
+  /* the invitation hero: the header band, the photograph and the four
+     countdown cells all fit a 360px screen without a sideways scroll */
+  .event-hero__copy {
+    padding: 0.95rem 0.5rem 0.8rem;
+  }
+
+  .event-hero__copy .event-kicker,
+  .event-hero__kicker {
+    font-size: 0.52rem;
+    letter-spacing: 0.2em;
+  }
+
+  .event-hero__date {
+    gap: 0.25rem 0.55rem;
+    font-size: 0.52rem;
+    letter-spacing: 0.14em;
+  }
+
+  .event-hero__count .countdown__value {
+    font-size: 1.35rem;
+  }
+
+  .event-hero__count .countdown__label {
+    font-size: 0.48rem;
+    letter-spacing: 0.14em;
+  }
+}
+
+@media (max-width: 400px) {
+  .event-hero__count .countdown {
+    padding-block: 0.8rem 0.5rem;
+  }
+
+  .event-hero__count .countdown__value {
+    font-size: 1.2rem;
+  }
+
+  .event-hero__count .countdown__label {
+    font-size: 0.44rem;
+    letter-spacing: 0.1em;
+  }
+}
+
+/* ------------------------------------------------------------
+   30. Team photographs, unfiltered
+   The five portraits used to get a sky wash and a navy footer so a
+   mixed set of studios read as one family. The owner asked for the
+   guest care portrait to read clear, and the same rule already
+   applies to every photograph they have called out: no tint, no
+   filter. The frames keep their rounding and their hairline only.
+   ------------------------------------------------------------ */
+
+.team-card__frame img {
+  filter: none;
+}
+
+.team-card__frame::after {
+  background: none;
+  box-shadow: inset 0 0 0 1px rgba(11, 49, 69, 0.06);
+}

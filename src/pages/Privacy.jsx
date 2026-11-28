@@ -32,44 +32,46 @@ export default function Privacy() {
   return (
     <>
       <section className="page-hero legal-hero">
-        <div className="wrap">
-          <div className="legal-hero__inner legal-hero__grid">
-            <div className="legal-hero__copy">
-              <nav className="breadcrumb" aria-label="Breadcrumb">
-                <Link to="/">Home</Link>
-                <span aria-hidden="true">/</span>
-                <span>Privacy notice</span>
-              </nav>
-              <p className="eyebrow">Privacy &amp; data</p>
-              <h1>
-                Your data, handled
-                <span className="italic gold"> with care.</span>
-              </h1>
-              <p className="page-hero__lede">
-                Aetheria Events collects very little, keeps it briefly, and tells you exactly what
-                happens to it. This is the plain-language notice behind that promise.
-              </p>
-              <p className="legal-updated">
-                <Shield style={{ width: 14, height: 14 }} aria-hidden="true" />
-                Version 1.0 · Last updated 30 October 2026 · Data Privacy Act of 2012 (RA 10173)
-              </p>
+        <div className="wrap legal-hero__shell">
+          <div className="legal-hero__inner">
+            <div className="legal-hero__card">
+              <div className="legal-hero__copy">
+                <nav className="breadcrumb" aria-label="Breadcrumb">
+                  <Link to="/">Home</Link>
+                  <span aria-hidden="true">/</span>
+                  <span>Privacy notice</span>
+                </nav>
+                <p className="eyebrow">Privacy &amp; data</p>
+                <h1>
+                  Your data, handled
+                  <span className="italic gold"> with care.</span>
+                </h1>
+                <p className="page-hero__lede">
+                  Aetheria Events collects very little, keeps it briefly, and tells you exactly what
+                  happens to it. This is the plain-language notice behind that promise.
+                </p>
+                <p className="legal-updated">
+                  <Shield style={{ width: 14, height: 14 }} aria-hidden="true" />
+                  Version 1.0 · Last updated 30 October 2026 · Data Privacy Act of 2012 (RA 10173)
+                </p>
+              </div>
             </div>
-            <figure className="legal-hero__photo">
-              <img
-                src={privacyCare}
-                alt="A member of the Aetheria Events guest care team wearing a headset at a desk"
-                width="1200"
-                height="703"
-                fetchPriority="high"
-                decoding="async"
-              />
-            </figure>
           </div>
+          <figure className="legal-hero__portrait">
+            <img
+              src={privacyCare}
+              alt="A member of the Aetheria Events guest care team wearing a headset at a desk"
+              width="1200"
+              height="703"
+              fetchPriority="high"
+              decoding="async"
+            />
+          </figure>
         </div>
       </section>
 
       <div className="theme-light leads-light">
-        <div className="wrap legal-grid">
+        <div className="wrap legal-grid" data-legal-grid>
           <nav className="legal-toc" aria-label="On this page">
             <span className="legal-toc__title">On this page</span>
             {toc.map(([id, label]) => (

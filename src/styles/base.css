@@ -388,7 +388,10 @@ figure {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
   gap: clamp(1.5rem, 5vw, 4rem);
-  align-items: end;
+  /* start, not end: with the taller lede column setting the row height,
+     bottom alignment dropped the eyebrow 100-150px below the card's top
+     edge and read as a hole above every heading. */
+  align-items: start;
   margin-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 

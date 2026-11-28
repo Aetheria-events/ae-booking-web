@@ -14,7 +14,7 @@ import {
   Warning,
 } from '../components/Icons';
 import Logo from '../components/Logo';
-import benZaHero from '../assets/ben-za-hero.webp';
+import benZaClose from '../assets/ben-za-close.webp';
 import benZaWide from '../assets/ben-za.webp';
 import gardenReception from '../assets/garden-reception.webp';
 import glasshouseCouple from '../assets/glasshouse-couple.webp';
@@ -155,76 +155,61 @@ export default function EventDemo() {
       <main id="main">
         {/* ---------------- invitation hero ---------------- */}
         <section className="event-hero">
-          <div className="event-wrap--narrow">
+          <div className="event-wrap">
             <span className="sample-flag">
               <span className="dot" aria-hidden="true" />
               Sample event site
             </span>
 
-            <p className="event-kicker">{event.kicker}</p>
-            <h1 className="event-title">
-              {event.bride} <span className="amp">&amp;</span> {event.groom}
-            </h1>
-            <p className="event-title__sub">
-              request the pleasure of your company at the celebration of their marriage
-            </p>
-            <p className="event-date">
-              <span>{event.dateLabel}</span>
-              <span className="dot-sep" aria-hidden="true" />
-              <span>{event.venue}</span>
-            </p>
-
-            <div className="event-stage">
-              <span className="event-stage__halo" aria-hidden="true" />
-              <div className="event-stage__watermark" aria-hidden="true">
-                <Logo as="span" />
+            <div className="event-hero__card">
+              <div className="event-hero__copy">
+                <p className="event-kicker">{event.type}</p>
+                <h1 className="event-title">
+                  {event.bride} <span className="amp">&amp;</span> {event.groom}
+                </h1>
+                <p className="event-hero__kicker">{event.kicker}</p>
+                <p className="event-hero__date">
+                  <span>{event.dateLabel}</span>
+                  <span className="dot-sep" aria-hidden="true" />
+                  <span>{event.venue}</span>
+                </p>
               </div>
 
-              <article className="event-card">
-                <div className="event-card__window">
-                  <img
-                    className="event-card__photo"
-                    src={benZaHero}
-                    alt={`${event.bride} and ${event.groom} walking hand in hand through a glass-walled hall`}
-                    width="1920"
-                    height="1080"
-                    loading="eager"
-                    decoding="async"
-                  />
-                  <span className="event-card__chip">{event.type}</span>
-                  <div className="event-card__monogram" aria-hidden="true">
-                    <span>{event.monogram}</span>
-                  </div>
-                </div>
-                <div className="event-card__plate">
-                  <p className="event-card__names">
-                    {event.bride} <span className="amp">&amp;</span> {event.groom}
-                  </p>
-                  <p className="event-card__meta">
-                    {event.dateShort} · Casa Lumen, Makati
-                  </p>
-                </div>
-              </article>
+              <figure className="event-hero__photo">
+                <img
+                  src={benZaClose}
+                  alt={`${event.bride} and ${event.groom} laughing together inside a glass-walled pavilion`}
+                  width="1100"
+                  height="1100"
+                  loading="eager"
+                  decoding="async"
+                />
+                <span className="event-hero__badge" aria-hidden="true">
+                  {event.monogram}
+                </span>
+              </figure>
 
-              <div className="event-save">
-                <span className="event-save__icon" aria-hidden="true">
-                  <Users style={{ width: 17, height: 17 }} />
-                </span>
-                <span className="event-save__text">
-                  <strong>Save contact</strong>
-                  <span>{brand.team}</span>
-                </span>
-                <button type="button" className="event-save__btn" onClick={saveContact}>
-                  <Download aria-hidden="true" />
-                  Save to phone
-                </button>
+              <div className="event-hero__count">
+                <Countdown
+                  target={event.isoDate}
+                  label={`Countdown to ${event.bride} and ${event.groom}'s wedding`}
+                />
               </div>
             </div>
 
-            <Countdown
-              target={event.isoDate}
-              label={`Countdown to ${event.bride} and ${event.groom}'s wedding`}
-            />
+            <div className="event-save event-save--hero">
+              <span className="event-save__icon" aria-hidden="true">
+                <Users style={{ width: 17, height: 17 }} />
+              </span>
+              <span className="event-save__text">
+                <strong>Save contact</strong>
+                <span>{brand.team}</span>
+              </span>
+              <button type="button" className="event-save__btn" onClick={saveContact}>
+                <Download aria-hidden="true" />
+                Save to phone
+              </button>
+            </div>
           </div>
         </section>
 
@@ -410,7 +395,7 @@ export default function EventDemo() {
 
         {/* ---------------- rsvp ---------------- */}
         <section className="event-section" id="rsvp" aria-labelledby="rsvp-title">
-          <div className="event-wrap--narrow">
+          <div className="event-wrap">
             <div className="event-section__head">
               <p className="eyebrow">Kindly reply</p>
               <h2 id="rsvp-title">Will you join us?</h2>
