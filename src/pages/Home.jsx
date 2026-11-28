@@ -5,7 +5,6 @@ import { ArrowRight, Calendar, Clock, Shield, Sparkle, Star, Users } from '../co
 import heroPoster from '../assets/hero-loop-poster.webp';
 import heroLoopSmall from '../assets/hero-loop-854.mp4';
 import heroLoopLarge from '../assets/hero-loop-1280.mp4';
-import manifestoWordmark from '../assets/manifesto-wordmark.webp';
 import sampleWedding from '../assets/sample-wedding.webp';
 import sampleBirthday from '../assets/sample-birthday.webp';
 import samplePortrait from '../assets/sample-portrait.webp';
@@ -18,6 +17,7 @@ import {
 } from '../components/MobileCards';
 import ProcessFlow from '../components/ProcessFlow';
 import CardStack from '../components/CardStack';
+import DeskScene from '../components/DeskScene';
 import Reveal from '../components/Reveal';
 import SectionHead from '../components/SectionHead';
 import { brand, event, homeFaqs, packages, processSteps } from '../data/site';
@@ -30,6 +30,7 @@ const styles = [
   {
     num: '01',
     tag: 'Ivory Suite',
+    label: 'View sample',
     meta: 'Weddings · Standard',
     title: 'The Ivory Suite',
     desc: 'Candlelight, garden aisles and a page that reads like letterpress.',
@@ -42,6 +43,7 @@ const styles = [
   {
     num: '02',
     tag: 'Blush Hour',
+    label: 'View sample',
     meta: 'Milestones · Premium',
     title: 'The Blush Hour',
     desc: 'Debuts, birthdays and anniversaries, as personal as the toast.',
@@ -54,6 +56,7 @@ const styles = [
   {
     num: '03',
     tag: 'Garden Year',
+    label: 'View sample',
     meta: 'Family · Basic',
     title: 'The Garden Year',
     desc: 'Christenings, reunions and the small days worth framing.',
@@ -451,22 +454,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------------- manifesto ---------------- */}
-      <section className="manifesto-band">
-        <div className="manifesto">
-          {/* the owner's own letterpress card, in the band where the guest's
-              phone used to be: the mark itself, on paper, nothing over it */}
-          <img
-            className="manifesto__photo"
-            src={manifestoWordmark}
-            alt="Aetheria Events letterpress wordmark on textured paper"
-            width="2000"
-            height="800"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-      </section>
+      {/* ---------------- the desk ---------------- */}
+      {/* round twenty-nine, image 5: the letterpress band gave way to a drawn
+          desk whose objects open cards about the work, and whose lamp is the
+          site's theme switch */}
+      <DeskScene />
 
       {/* ---------------- assurance + faq ---------------- */}
       <section className="section section--flush-top">

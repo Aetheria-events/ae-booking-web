@@ -6025,3 +6025,630 @@ body {
     padding-top: 1.6rem;
   }
 }
+
+/* ------------------------------------------------------------
+   52. The phone hero, unboxed
+   The copy sat inside a light card below 1100px, which was the right fix
+   when the alternative was white type over a bright film. But the owner's
+   reference (image 1) is a bare hero on a pale ground: the words straight
+   on the page, and two compact pills side by side underneath. On a phone
+   the film is cropped away above and below now, so the card is no longer
+   holding the type off a busy picture; it is just a box around the top of
+   the page.
+
+   So below 760px the card goes, the copy sits on the page ground, and the
+   two buttons share one row at their natural width instead of each
+   stretching the full column. The 760-to-1100px band keeps the card: a
+   tablet is wide enough for the film to sit behind the words, and there
+   the light bed is still doing a job.
+   ------------------------------------------------------------ */
+
+@media (max-width: 760px) {
+  .aq-hero__copy {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  /* the two pills sit side by side, sized to their words, as in the
+     reference. They wrap only if the pair genuinely cannot fit. */
+  .aq-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 0.35rem;
+  }
+
+  .aq-hero__actions .aq-btn,
+  .aq-hero__actions .aq-btn--ghost {
+    width: auto;
+    flex: 0 0 auto;
+    padding: 0.6rem 1.05rem;
+    min-height: 42px;
+    font-size: 0.82rem;
+    border-radius: 999px;
+  }
+
+  .aq-hero__actions .aq-btn--primary {
+    padding-right: 0.6rem;
+  }
+
+  .aq-hero__actions .aq-btn__arrow {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (max-width: 400px) {
+  .aq-hero__actions .aq-btn,
+  .aq-hero__actions .aq-btn--ghost {
+    padding: 0.56rem 0.9rem;
+    font-size: 0.78rem;
+    min-height: 40px;
+  }
+}
+
+/* ------------------------------------------------------------
+   53. The desk, and the lamp that turns the room down
+   Replaces the letterpress band. A drawn desk with six objects, each
+   carrying a plus, and a lamp that is the site's theme switch.
+
+   The objects are SVG, so their colours are custom properties here
+   rather than attributes in the markup: that is what lets the lamp dim
+   the drawing without re-rendering it. The plus buttons are positioned
+   as percentages of the same 800 by 480 box the drawing uses, so they
+   stay on their object at any width.
+   ------------------------------------------------------------ */
+
+.desk-band {
+  --desk-wall-a: #eef7fb;
+  --desk-wall-b: #dcedf6;
+  --desk-wood-a: #e4c8a4;
+  --desk-wood-b: #d3b087;
+  --desk-edge: #c49a6c;
+  --desk-metal: #9fb4c2;
+  --desk-metal-dark: #8299aa;
+  --desk-lamp-metal: #cbd9e2;
+  --desk-laptop: #4d6373;
+  --desk-laptop-light: #7d8f9c;
+  --desk-screen-a: #0d3a5c;
+  --desk-screen-b: #12557f;
+  --desk-type: #bfe1f5;
+  --desk-accent: #2f9be0;
+  --desk-note-a: #ffe9a8;
+  --desk-note-b: #ffd0d9;
+  --desk-paper: #fdfbf6;
+  --desk-print: #b8cdd9;
+  --desk-ink: #0b3145;
+  --desk-pen: #24313a;
+  --desk-mug: #cfe3ee;
+  --desk-mug-top: #eaf4fa;
+  --desk-steam: #b9d3e2;
+  --desk-glow: #ffd98a;
+
+  position: relative;
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.desk-head {
+  max-width: 46ch;
+  margin-bottom: clamp(1.2rem, 2.5vw, 2rem);
+}
+
+.desk-head h2 {
+  margin: 0.5rem 0 0;
+}
+
+.desk-head .lede {
+  margin-top: 0.9rem;
+}
+
+.desk {
+  position: relative;
+  border-radius: clamp(18px, 2.4vw, 26px);
+  overflow: hidden;
+  background: var(--desk-wall-b);
+  box-shadow: 0 40px 80px -60px rgba(6, 34, 62, 0.7);
+}
+
+.desk__scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* the drawing is the size of its own box; the buttons are placed as a
+     percentage of the same box, so nothing can drift */
+  aspect-ratio: 800 / 480;
+}
+
+.desk__caption {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  fill: var(--desk-ink);
+  opacity: 0.55;
+}
+
+/* ---- the drawing's own animation ---- */
+
+.desk__pool {
+  opacity: 0.9;
+  transition: opacity 0.6s var(--ease);
+}
+
+.desk__scene:not(.is-lit) .desk__pool {
+  opacity: 0.25;
+}
+
+.desk__bulb {
+  transition: fill 0.5s var(--ease), opacity 0.5s var(--ease);
+}
+
+.desk__scene:not(.is-lit) .desk__bulb {
+  opacity: 0.35;
+}
+
+.desk__screen-bar {
+  animation: desk-pulse 3.4s ease-in-out infinite;
+}
+
+.desk__steam {
+  animation: desk-steam 4.6s ease-in-out infinite;
+  opacity: 0.7;
+}
+
+.desk__steam--b {
+  animation-delay: 1.4s;
+}
+
+.desk__notes rect:nth-child(1) {
+  animation: desk-breathe 5.5s ease-in-out infinite;
+  transform-origin: 549px 267px;
+}
+
+.desk__notes rect:nth-child(2) {
+  animation: desk-breathe 6.4s ease-in-out infinite 0.8s;
+  transform-origin: 587px 289px;
+}
+
+@keyframes desk-pulse {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+
+@keyframes desk-steam {
+  0% { opacity: 0; transform: translateY(6px); }
+  30% { opacity: 0.7; }
+  100% { opacity: 0; transform: translateY(-16px); }
+}
+
+@keyframes desk-breathe {
+  0%, 100% { transform: rotate(-6deg) scale(1); }
+  50% { transform: rotate(-4deg) scale(1.02); }
+}
+
+/* ---- the plus buttons ---- */
+
+.desk__plus {
+  position: absolute;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 8px 18px -10px rgba(6, 34, 62, 0.8);
+  font-size: 1rem;
+  line-height: 1;
+  font-weight: 500;
+  color: var(--aq-700);
+  cursor: pointer;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease), scale 0.3s var(--ease-out);
+}
+
+.desk__plus:hover,
+.desk__plus:focus-visible {
+  scale: 1.12;
+}
+
+.desk__plus.is-open {
+  background: var(--aq-600);
+  border-color: var(--aq-600);
+  color: #ffffff;
+  rotate: 45deg;
+}
+
+.desk__plus span {
+  transition: rotate 0.3s var(--ease);
+}
+
+/* ---- the lamp switch ---- */
+
+.desk__switch {
+  position: absolute;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid rgba(11, 49, 69, 0.2);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  font-size: 0.9rem;
+  color: var(--aq-ink);
+  cursor: pointer;
+  box-shadow: 0 8px 18px -10px rgba(6, 34, 62, 0.7);
+}
+
+.desk__switch.is-on {
+  background: #ffe9a8;
+}
+
+/* ---- the card that opens ---- */
+
+.desk-card {
+  position: absolute;
+  left: var(--card-x, 4%);
+  top: var(--card-y, 6%);
+  z-index: 5;
+  width: min(360px, 62%);
+  padding: 1.1rem 1.15rem 1.15rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: #ffffff;
+  box-shadow: 0 30px 60px -36px rgba(6, 34, 62, 0.75);
+  animation: desk-card-in 0.35s var(--ease-out) both;
+}
+
+@keyframes desk-card-in {
+  from { opacity: 0; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+.desk-card__close {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.45rem;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(11, 49, 69, 0.07);
+  font-size: 0.95rem;
+  line-height: 1;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.desk-card__kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.3rem;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--aq-700);
+}
+
+.desk-card__kicker svg {
+  width: 13px;
+  height: 13px;
+}
+
+.desk-card__title {
+  margin: 0 0 0.4rem;
+  font-size: 1.02rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--aq-ink);
+}
+
+.desk-card__body {
+  margin: 0 0 0.6rem;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--text-dim);
+}
+
+.desk-card__facts {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0 0 0.8rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.76rem;
+  color: var(--aq-ink);
+}
+
+.desk-card__facts li {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.desk-card__facts li::before {
+  content: '';
+  flex: none;
+  width: 5px;
+  height: 5px;
+  margin-top: 0.42rem;
+  border-radius: 50%;
+  background: var(--aq-600);
+}
+
+.desk-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--aq-600);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(16, 119, 187, 0.3);
+  padding-bottom: 0.1rem;
+}
+
+.desk-card__cta svg {
+  width: 12px;
+  height: 12px;
+}
+
+.desk__hint {
+  margin: 0.9rem 0 0;
+  font-size: 0.74rem;
+  letter-spacing: 0.02em;
+  color: var(--text-mute);
+}
+
+/* ---- phones: the drawing keeps its shape, the card takes the width ---- */
+
+@media (max-width: 760px) {
+  .desk-card {
+    position: static;
+    width: auto;
+    margin-top: 0.9rem;
+  }
+
+  .desk {
+    overflow: visible;
+  }
+
+  .desk__plus {
+    width: 26px;
+    height: 26px;
+    font-size: 0.9rem;
+  }
+
+  .desk__caption {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desk__screen-bar,
+  .desk__steam,
+  .desk__notes rect {
+    animation: none;
+  }
+
+  .desk-card {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------
+   54. The dark room
+   The lamp writes `data-theme` onto <html>. These are the surfaces that
+   answer to it: the page ground, the light sections, the cards and the
+   type. Only colours move, and only where a light surface would glare
+   without them. The desktop layout is untouched, as it has been in
+   every round.
+   ------------------------------------------------------------ */
+
+html[data-theme='dark'] {
+  --desk-wall-a: #16283a;
+  --desk-wall-b: #0d1c29;
+  --desk-wood-a: #6b4a31;
+  --desk-wood-b: #4c3524;
+  --desk-edge: #3a2819;
+  --desk-metal: #5f7484;
+  --desk-metal-dark: #46596a;
+  --desk-laptop: #2a3a47;
+  --desk-laptop-light: #44596b;
+  --desk-type: #9dc8e4;
+  --desk-note-a: #d8b96a;
+  --desk-note-b: #c98d97;
+  --desk-paper: #d9d2c4;
+  --desk-print: #71899a;
+  --desk-ink: #e7f2f9;
+  --desk-pen: #101820;
+  --desk-mug: #4a6577;
+  --desk-mug-top: #63808f;
+  --desk-steam: #56707f;
+  --desk-glow: #ffce6b;
+
+  color-scheme: dark;
+}
+
+html[data-theme='dark'] body {
+  background: #0a1721;
+  color: #d6e6ef;
+}
+
+html[data-theme='dark'] .aq-hero {
+  background: #0a1721;
+}
+
+html[data-theme='dark'] .theme-light,
+html[data-theme='dark'] .leads-light,
+html[data-theme='dark'] .section {
+  background: transparent;
+}
+
+html[data-theme='dark'] h1,
+html[data-theme='dark'] h2,
+html[data-theme='dark'] h3,
+html[data-theme='dark'] .aq-hero__title,
+html[data-theme='dark'] .aq-card__stat,
+html[data-theme='dark'] .stack-card__title,
+html[data-theme='dark'] .plan__name {
+  color: #eaf4fa;
+}
+
+html[data-theme='dark'] p,
+html[data-theme='dark'] .lede,
+html[data-theme='dark'] .aq-hero__lede,
+html[data-theme='dark'] .stack-card__desc {
+  color: #a9c3d3;
+}
+
+html[data-theme='dark'] .plan,
+html[data-theme='dark'] .assurance,
+html[data-theme='dark'] .stack-card__panel,
+html[data-theme='dark'] .aq-card,
+html[data-theme='dark'] .desk-card,
+html[data-theme='dark'] .hero-panel,
+html[data-theme='dark'] .about-contact__card {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(21, 38, 52, 0.92);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-theme='dark'] .plan__limit,
+html[data-theme='dark'] .plan__turnaround,
+html[data-theme='dark'] .faq__btn,
+html[data-theme='dark'] .flow__step-title,
+html[data-theme='dark'] .desk-card__title,
+html[data-theme='dark'] .desk-card__facts {
+  color: #dceaf3;
+}
+
+html[data-theme='dark'] .desk-card__body,
+html[data-theme='dark'] .desk-card__facts {
+  color: #a9c3d3;
+}
+
+html[data-theme='dark'] .desk {
+  background: #0d1c29;
+  box-shadow: 0 40px 80px -60px rgba(0, 0, 0, 0.9);
+}
+
+html[data-theme='dark'] .desk__plus,
+html[data-theme='dark'] .desk__switch {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(24, 44, 60, 0.96);
+  color: #dceaf3;
+}
+
+html[data-theme='dark'] .desk__plus.is-open {
+  background: var(--aq-600);
+  color: #ffffff;
+}
+
+html[data-theme='dark'] .footer,
+html[data-theme='dark'] .site-footer {
+  background: #071119;
+}
+
+/* the cycling message sits below the drawing, not in it: inside the SVG it read
+   as part of the illustration and landed on the desk edge */
+.desk__ticker {
+  position: absolute;
+  left: 50%;
+  bottom: 0.7rem;
+  translate: -50% 0;
+  margin: 0;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  font-size: 0.72rem;
+  letter-spacing: 0.01em;
+  color: var(--aq-ink);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .desk__ticker {
+    bottom: 0.5rem;
+    font-size: 0.66rem;
+  }
+}
+
+/* ------------------------------------------------------------
+   55. Taller cards, and a label with room
+   The owner asked for more height on the stack cards and for the label to
+   become a button. A 1:1 photo with a label over its foot left the label
+   sitting on the picture's edge; the card is 4:4.5 now, which is a taller
+   frame on every width while keeping the photograph's own centre.
+   ------------------------------------------------------------ */
+
+.stack-card__photo {
+  aspect-ratio: 4 / 4.5;
+}
+
+/* the label: an opaque bar over the foot of the picture, with an arrow, so it
+   reads as something to press rather than a caption */
+.stack-card__label {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: calc(100% - 1.5rem);
+  padding: 0.38rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--aq-700);
+  text-decoration: none;
+  box-shadow: 0 10px 22px -16px rgba(6, 34, 62, 0.9);
+  transition: background 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.stack-card__label svg {
+  width: 11px;
+  height: 11px;
+  transition: translate 0.3s var(--ease-out);
+}
+
+.stack-card__label:hover,
+.stack-card__label:focus-visible {
+  background: var(--aq-600);
+  color: #ffffff;
+}
+
+.stack-card__label:hover svg,
+.stack-card__label:focus-visible svg {
+  translate: 2px 0;
+}
+
+@media (max-width: 760px) {
+  .stack-card__label {
+    left: 0.6rem;
+    bottom: 0.6rem;
+    padding: 0.34rem 0.6rem;
+    font-size: 0.56rem;
+  }
+}
+
+html[data-theme='dark'] .stack-card__label {
+  background: rgba(24, 44, 60, 0.96);
+  color: #dceaf3;
+}

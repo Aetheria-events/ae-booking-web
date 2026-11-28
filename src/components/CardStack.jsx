@@ -82,9 +82,23 @@ export default function CardStack({ items, className = '', label = 'Cards' }) {
                     <span className="stack-card__num">{item.num}</span>
                     <span className="stack-card__tag-name">{item.tag ?? item.title}</span>
                   </span>
-
-                  {item.meta && <span className="stack-card__meta">{item.meta}</span>}
                 </button>
+
+                {/* the label, over the foot of the picture. It is a link, so it
+                    sits *beside* the button rather than inside it: an anchor in
+                    a button is invalid, and every card here ends in a link. */}
+                <a
+                  className="stack-card__label"
+                  href={item.href}
+                  target={item.href?.startsWith('http') ? '_blank' : undefined}
+                  rel={item.href?.startsWith('http') ? 'noopener noreferrer' : undefined}
+                >
+                  {item.label ?? item.meta}
+                  <ArrowRight aria-hidden="true" />
+                  {item.href?.startsWith('http') && (
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  )}
+                </a>
 
                 {/* the description, half on the picture and half off the card's
                     foot, as in image-93 */}
