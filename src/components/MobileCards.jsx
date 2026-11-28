@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { ArrowRight } from './Icons';
 
 /**
@@ -91,39 +90,12 @@ export function StyleRail({ styles, rail }) {
   );
 }
 
-/** the packages: price, who it is for, and the one button that books it */
-export function PlanRail({ plans, rail }) {
-  return (
-    <Rail rail={rail} count={plans.length} label="Packages" className="rail--plans">
-      {plans.map((plan) => (
-        <li className="rail__item" key={plan.id}>
-          <article className={`m-plan${plan.featured ? ' m-plan--featured' : ''}`}>
-            <p className="m-plan__name">
-              {plan.name}
-              {plan.badge && <span className="m-plan__badge">{plan.badge}</span>}
-            </p>
-            <p className="m-plan__price">
-              {new Intl.NumberFormat('en-PH', {
-                style: 'currency',
-                currency: 'PHP',
-                maximumFractionDigits: 0,
-              }).format(plan.price)}
-              <small>one-time</small>
-            </p>
-            {/* the card is shorter than the desktop table, so the capacity
-                line carries the facts instead of the marketing sentence */}
-            <p className="m-plan__for">{plan.short ?? plan.summary}</p>
-            <Link to={`/booking?package=${plan.id}`} className="m-plan__cta">
-              Book this plan
-              <ArrowRight aria-hidden="true" />
-            </Link>
-          </article>
-        </li>
-      ))}
-    </Rail>
-  );
-}
-
+/* Round thirty-two: `PlanRail` stood here — a cut-down price card for a phone
+   (four features, no guest limits) so three full cards would not take three
+   screens. The owner saw it as the same package looking smaller on the home
+   page than on /packages, and asked for one card in both places. It is
+   `PlanRow` now, the full `PlanCard` in a scroll-snap track, so there is no
+   second, smaller price card left to drift back. */
 
 /** the three reasons, as tinted rows with an icon tile */
 export function DiffList({ items }) {

@@ -1,180 +1,208 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from './Icons';
 
 /**
- * A row of cards that holds one card forward at a time.
+ * A row of cards, side by side, that the reader scrolls.
  *
- * Round twenty-seven. The owner sent a reference (image-94) of a carousel where
- * one card stands forward and its neighbours are stacked back at either side,
- * each with a pill holding a number and a name, and dots underneath. They asked
- * for two things on top of that shape:
+ * Round thirty-two. Rounds twenty-seven to thirty-one built this as a
+ * "deck": one card in front with its neighbours stepped back and out of line,
+ * positioned with `translate`, `scale` and `z-index`. The owner's screenshots
+ * of the result show why that had to go — a card sitting alone in the middle of
+ * the band with the next one sliding off the right edge, and a third card
+ * half-hidden behind it. Their words: "make it a normal card, what it looks on
+ * the laptop should also look like what's in the phone, just put these 3 cards
+ * comfortably on the section occupying from left to right."
  *
- * - a hover should bring a card forward and lift its description up over the
- *   picture, half on and half off the card, so the words are readable without
- *   the picture disappearing (image-93 is the card treatment they pointed at);
- * - on a phone, where there is no cursor, a tap should do the same, so the
- *   reader chooses which card to look at.
+ * So this is one scroll-snap track, the same at every width:
  *
- * So this is a controlled stack rather than a scroll rail. One index is active;
- * the active card sits front and centre, the ones before and after step back
- * and out to the sides. Hover on a pointer, tap on a touch screen, and the dots
- * underneath always say where you are. The arrows inside each card still do the
- * real navigation, so nothing depends on the stack being understood.
+ * - a desktop shows all three cards side by side, filling the section;
+ * - a narrower screen shows one card and a half, which is the cue that the row
+ *   moves, and it moves by touch, trackpad, shift-wheel, keyboard or the two
+ *   arrows;
+ * - the dots and the arrows are driven by the track's own scroll position, so
+ *   they can never disagree with what is on screen, and the first or last
+ *   arrow is disabled rather than looping somewhere the reader did not expect.
  *
- * Cards are buttons only for the purpose of bringing themselves forward, which
- * is why the stack wrapper is not one giant link: a link inside a button is
- * invalid, and every card here already ends in one.
+ * Nothing is absolutely positioned any more, so the height bug that came with
+ * it cannot come back: the track is as tall as the tallest card.
  */
+
+const GAP = 18; // px, matches `--stack-gap` in section 64
+
 export default function CardStack({ items, className = '', label = 'Cards' }) {
-  const [active, setActive] = useState(0);
+  const trackRef = useRef(null);
+  const [index, setIndex] = useState(0);
+  const [edges, setEdges] = useState({ start: true, end: false });
+  // whether the row is actually shorter than its cards. On a desktop all three
+  // fit, and a dot selector for a row that cannot move is a control that does
+  // nothing — the owner's second screenshot had exactly that cluster.
+  const [scrollable, setScrollable] = useState(false);
   const count = items.length;
 
-  // Where a card sits relative to the front one, wrapped so the row always has
-  // a neighbour on both sides, however many cards there are.
-  const offsetOf = (index) => {
-    const raw = index - active;
-    if (raw > count / 2) return raw - count;
-    if (raw < -count / 2) return raw + count;
-    return raw;
-  };
+  /** the card's own width including the gap, measured rather than assumed */
+  const stride = useCallback(() => {
+    const track = trackRef.current;
+    const first = track?.querySelector('.stack__item');
+    if (!track || !first) return 0;
+    const gap = parseFloat(getComputedStyle(track).columnGap || `${GAP}`) || GAP;
+    return first.getBoundingClientRect().width + gap;
+  }, []);
 
-  const step = (delta) => setActive((current) => (current + delta + count) % count);
+  const measure = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const step = stride();
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    const next = step > 0 ? Math.round(track.scrollLeft / step) : 0;
+    setIndex(Math.max(0, Math.min(count - 1, next)));
+    setEdges({
+      start: track.scrollLeft <= 2,
+      // 2px of rounding is enough; some browsers report 0.5px short of the end
+      end: maxScroll <= 2 || track.scrollLeft >= maxScroll - 2,
+    });
+    setScrollable(maxScroll > 2);
+  }, [count, stride]);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return undefined;
+    measure();
+    track.addEventListener('scroll', measure, { passive: true });
+    window.addEventListener('resize', measure);
+    // a webfont landing or a scrollbar appearing changes the track's width
+    // after mount; without this the dots can outlive the overflow they describe
+    let observer;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(measure);
+      observer.observe(track);
+      if (track.firstElementChild) observer.observe(track.firstElementChild);
+    }
+    return () => {
+      track.removeEventListener('scroll', measure);
+      window.removeEventListener('resize', measure);
+      observer?.disconnect();
+    };
+  }, [measure]);
+
+  const goTo = (target) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const clamped = Math.max(0, Math.min(count - 1, target));
+    track.scrollTo({ left: clamped * stride(), behavior: 'smooth' });
+    // the scroll event will settle the dots; this keeps them responsive even
+    // where `scrollTo` with behaviour is not implemented
+    setIndex(clamped);
+  };
 
   return (
     <div className={`stack ${className}`.trim()}>
-      <ul className="stack__row" aria-label={label}>
-        {items.map((item, index) => {
-          const offset = offsetOf(index);
-          const depth = Math.abs(offset);
-          const isActive = offset === 0;
-          return (
-            <li
-              key={item.key ?? item.title}
-              className={`stack__item${isActive ? ' is-active' : ''}${depth > 2 ? ' is-far' : ''}`}
-              data-depth={depth}
-              data-offset={offset}
-              style={{ '--stack-offset': offset, '--stack-depth': depth }}
-            >
-              <article className="stack-card">
-                {/* the picture, its pill and its label share one box. The label
-                    used to sit against the whole card, whose flow also holds the
-                    hidden description panel, so it was measured to the card's
-                    foot and hung in the empty band below the picture. */}
-                <div className="stack-card__media">
-                  <button
-                    type="button"
-                    className="stack-card__surface"
-                    onClick={() => (isActive ? undefined : setActive(index))}
-                    aria-current={isActive ? 'true' : undefined}
-                    aria-label={isActive ? item.title : `Bring ${item.title} to the front`}
-                  >
-                    <img
-                      className="stack-card__photo"
-                      src={item.image}
-                      alt={item.alt ?? ''}
-                      width={item.size?.width ?? 1100}
-                      height={item.size?.height ?? 1100}
-                      loading="lazy"
-                      decoding="async"
-                      style={
-                        item.objectPosition ? { objectPosition: item.objectPosition } : undefined
-                      }
-                    />
+      <ul className="stack__row" ref={trackRef} aria-label={label} tabIndex={0} role="group">
+        {items.map((item) => (
+          <li key={item.key ?? item.title} className="stack__item">
+            <article className="stack-card">
+              {/* the picture, its pill and its label share one box, so the label
+                  sits on the picture's foot and not on the card's */}
+              <div className="stack-card__media">
+                <img
+                  className="stack-card__photo"
+                  src={item.image}
+                  alt={item.alt ?? ''}
+                  width={item.size?.width ?? 1100}
+                  height={item.size?.height ?? 1100}
+                  loading="lazy"
+                  decoding="async"
+                  style={item.objectPosition ? { objectPosition: item.objectPosition } : undefined}
+                />
 
-                    {/* the number and the short name, in the pill from the
-                      reference. It sits high on the card so the description
-                      has the foot of the picture to itself. */}
-                    <span className="stack-card__tag" aria-hidden="true">
-                      <span className="stack-card__num">{item.num}</span>
-                      <span className="stack-card__tag-name">{item.tag ?? item.title}</span>
-                    </span>
-                  </button>
+                {/* the number and the short name */}
+                <span className="stack-card__tag" aria-hidden="true">
+                  <span className="stack-card__num">{item.num}</span>
+                  <span className="stack-card__tag-name">{item.tag ?? item.title}</span>
+                </span>
 
-                  {/* the label, over the foot of the picture. It is a link, so it
-                    sits *beside* the button rather than inside it: an anchor in
-                    a button is invalid, and every card here ends in a link. */}
-                  <a
-                    className="stack-card__label"
-                    href={item.href}
-                    target={item.href?.startsWith('http') ? '_blank' : undefined}
-                    rel={item.href?.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  >
-                    {item.label ?? item.meta}
-                    <ArrowRight aria-hidden="true" />
-                    {item.href?.startsWith('http') && (
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    )}
-                  </a>
-                </div>
+                {/* the label, over the foot of the picture. It is a link, so it
+                    cannot live inside a button: an anchor in a button is
+                    invalid. The picture had a button wrapper until this round,
+                    which existed only to bring a card to the front of the deck;
+                    with no deck, the card needs no surface button at all. */}
+                <a
+                  className="stack-card__label"
+                  href={item.href}
+                  target={item.href?.startsWith('http') ? '_blank' : undefined}
+                  rel={item.href?.startsWith('http') ? 'noopener noreferrer' : undefined}
+                >
+                  {item.label ?? item.meta}
+                  <ArrowRight aria-hidden="true" />
+                  {item.href?.startsWith('http') && (
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  )}
+                </a>
+              </div>
 
-                {/* the description, half on the picture and half off the card's
-                    foot, as in image-93 */}
-                <div className="stack-card__panel">
-                  <h3 className="stack-card__title">{item.title}</h3>
-                  <p className="stack-card__desc">{item.desc}</p>
-                  {/* an address inside this site is a router link: a plain
-                      <a> would reload the whole app and lose the stack */}
-                  {(() => {
-                    const external = item.href?.startsWith('http');
-                    const Cta = external ? 'a' : Link;
-                    const extra = external
-                      ? { href: item.href, target: '_blank', rel: 'noopener noreferrer' }
-                      : { to: item.href };
-                    return (
-                      <Cta
-                        className={`stack-card__cta${item.arrowOnly ? ' stack-card__cta--arrow' : ''}`}
-                        {...extra}
-                        aria-label={item.arrowOnly ? (item.cta ?? 'View the sample') : undefined}
-                      >
-                        <span className="stack-card__cta-label">
-                          {item.cta ?? 'View the sample'}
-                        </span>
-                        <ArrowRight />
-                        {external && <span className="sr-only"> (opens in a new tab)</span>}
-                      </Cta>
-                    );
-                  })()}
-                </div>
-              </article>
-            </li>
-          );
-        })}
+              {/* the description, half on the picture and half off the card's
+                  foot, as in the reference the owner sent in round twenty-seven */}
+              <div className="stack-card__panel">
+                <h3 className="stack-card__title">{item.title}</h3>
+                <p className="stack-card__desc">{item.desc}</p>
+                {(() => {
+                  const external = item.href?.startsWith('http');
+                  const Cta = external ? 'a' : Link;
+                  const extra = external
+                    ? { href: item.href, target: '_blank', rel: 'noopener noreferrer' }
+                    : { to: item.href };
+                  return (
+                    <Cta className="stack-card__cta" {...extra}>
+                      <span className="stack-card__cta-label">{item.cta ?? 'View the sample'}</span>
+                      <ArrowRight />
+                      {external && <span className="sr-only"> (opens in a new tab)</span>}
+                    </Cta>
+                  );
+                })()}
+              </div>
+            </article>
+          </li>
+        ))}
       </ul>
 
-      <div className="stack__dots" role="tablist" aria-label={`${label}: choose one`}>
-        {items.map((item, index) => (
-          <button
-            key={`dot-${item.key ?? item.title}`}
-            type="button"
-            role="tab"
-            className={`stack__dot${index === active ? ' is-active' : ''}`}
-            aria-selected={index === active}
-            aria-label={item.title}
-            onClick={() => setActive(index)}
-          />
-        ))}
-      </div>
+      {scrollable && (
+        <div className="stack__foot">
+          <div className="stack__dots" role="tablist" aria-label={`${label}: choose one`}>
+            {items.map((item, i) => (
+              <button
+                key={`dot-${item.key ?? item.title}`}
+                type="button"
+                role="tab"
+                className={`stack__dot${i === index ? ' is-active' : ''}`}
+                aria-selected={i === index}
+                aria-label={item.title}
+                onClick={() => goTo(i)}
+              />
+            ))}
+          </div>
 
-      {/* a keyboard cannot hover, so give it the same two moves the pointer has */}
-      <div className="stack__controls">
-        <button
-          type="button"
-          className="stack__step"
-          onClick={() => step(-1)}
-          aria-label="Previous card"
-        >
-          <ArrowRight />
-        </button>
-        <button
-          type="button"
-          className="stack__step"
-          onClick={() => step(1)}
-          aria-label="Next card"
-        >
-          <ArrowRight />
-        </button>
-      </div>
+          <div className="stack__controls">
+            <button
+              type="button"
+              className="stack__step"
+              onClick={() => goTo(index - 1)}
+              aria-label="Previous card"
+              disabled={edges.start}
+            >
+              <ArrowRight />
+            </button>
+            <button
+              type="button"
+              className="stack__step"
+              onClick={() => goTo(index + 1)}
+              aria-label="Next card"
+              disabled={edges.end}
+            >
+              <ArrowRight />
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

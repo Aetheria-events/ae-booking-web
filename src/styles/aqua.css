@@ -6995,44 +6995,11 @@ body {
   position: relative;
 }
 
-@media (min-width: 1001px) {
-  .stack--samples .stack__row,
-  .styles-layout .stack--samples .stack__row {
-    position: relative;
-    min-height: 0;
-    height: auto;
-    /* the front card sets the height; the lowest card drops this far below it,
-       plus a hand's width so the dots never touch its foot */
-    padding-top: 0;
-    padding-bottom: calc(clamp(4.6rem, 10vw, 9.8rem) + 1rem);
-  }
-
-  /* the cluster sits left of the section's centre, as in the reference, so the
-     space on the right reads as a margin and the heading is not stranded above
-     a centred island of cards. Relative, so the dots travel with the deck. */
-  .styles-layout .stack--samples {
-    position: relative;
-    left: -9%;
-  }
-
-  /* the sketch, in height as well as width: the raised card at the top, the
-     front card a step down, the last card at the foot */
-  .styles-layout .stack--samples .stack__item[data-offset='1'] {
-    translate: calc(-50% + 5%) 0;
-  }
-
-  .styles-layout .stack--samples .stack__item.is-active {
-    translate: -87% clamp(2rem, 4vw, 3.6rem);
-  }
-
-  .styles-layout .stack--samples .stack__item[data-offset='-1'] {
-    translate: calc(-50% + 51%) clamp(4.6rem, 10vw, 9.8rem);
-  }
-
-  .styles-layout .stack--samples .stack__dots {
-    margin-top: clamp(0.4rem, 0.9vw, 0.8rem);
-  }
-}
+/* (round thirty-two: this block held the deck's row padding, its left shift and
+   its three slot offsets. All of it went with the deck. What it was for — a
+   label that sits on the picture's foot, and a heading whose left edge is flush
+   with the cards — is now the two-column shape in section 61 and the track in
+   section 64.) */
 
 /* the label's arrow needs a little more air on a wide card */
 @media (min-width: 1001px) {
@@ -7478,57 +7445,13 @@ html.is-blackout .site-footer > .wrap {
     max-width: 920px;
   }
 
-  /* one card, one cluster: 2.24 cards wide, so the stage has no slack */
-  .styles-layout .stack--samples .stack__item,
-  .stack--disciplines .stack__item {
-    width: min(430px, 39.5%);
-    /* the raised card is the tallest in the cluster; the card box itself has a
-       picture, a pill and a label, so its height is its own business */
-    top: 0;
-  }
+  /* Round thirty-two: the card width was solved against the deck's slot
+     offsets (2.24 cards across a stage). A row has no slots to solve for, so
+     the card is a share of the track and comes from section 64. */
 
-  /* the slots, in card widths from the stage's centre: the front card on the
-     centre line, the next 0.95 of a card to its right, the last the same again.
-     Measured, the three edges fall on -0.5 and +2.4 cards, so the cluster is
-     2.9 cards wide and the stage is sized to it. */
-  .styles-layout .stack--samples .stack__item.is-active,
-  .stack--disciplines .stack__item.is-active {
-    translate: -50% 0;
-  }
-
-  .styles-layout .stack--samples .stack__item[data-offset='1'],
-  .stack--disciplines .stack__item[data-offset='1'] {
-    translate: calc(-50% + 72.5%) clamp(1.1rem, 2vw, 1.8rem);
-  }
-
-  .styles-layout .stack--samples .stack__item[data-offset='-1'],
-  .stack--disciplines .stack__item[data-offset='-1'] {
-    translate: calc(-50% + 145%) clamp(2.3rem, 4vw, 3.6rem);
-  }
-
-  /* the row's stage is the cluster's own height, not a reserved 470px */
-  .styles-layout .stack--samples .stack__row,
-  .stack--disciplines .stack__row {
-    height: auto;
-    min-height: 0;
-    padding-top: 0;
-    padding-bottom: calc(clamp(3.4rem, 6.4vw, 5.9rem) + 1rem);
-  }
-
-  .styles-layout .stack--samples .stack__dots,
-  .stack--disciplines .stack__dots {
-    margin-top: clamp(0.5rem, 1vw, 0.9rem);
-  }
-
-  /* the two cards two steps back only exist if a stack grows; keep them off
-     the stage rather than floating to its left */
-  .stack--disciplines .stack__item[data-offset='2'],
-  .stack--disciplines .stack__item[data-offset='-2'],
-  .styles-layout .stack--samples .stack__item[data-offset='2'],
-  .styles-layout .stack--samples .stack__item[data-offset='-2'] {
-    opacity: 0;
-    pointer-events: none;
-  }
+  /* (round thirty-two: the three slot offsets that stood here belonged to the
+     deck, which is gone. The row is a scroll-snap track now — see section 64.
+     Only the two-column shape around it survives from this block.) */
 
   /* --- the disciplines band on /about: the same two columns --- */
   .about-stack-head {
@@ -7771,11 +7694,6 @@ html.is-blackout .site-footer > .wrap {
    ------------------------------------------------------------ */
 
 @media (max-width: 760px) {
-  .styles-layout .stack--samples .stack__row,
-  .stack--disciplines .stack__row {
-    padding-bottom: 0.4rem;
-  }
-
   .styles-layout .stack__samples .stack__dots,
   .stack--samples .stack__dots,
   .stack--disciplines .stack__dots {
@@ -7798,5 +7716,338 @@ html.is-blackout .site-footer > .wrap {
   .stack--disciplines .stack__row {
     height: auto;
     min-height: 0;
+  }
+}
+
+/* ------------------------------------------------------------
+   64. The cards are a row again
+   Rounds twenty-seven to thirty-one built the sample and discipline cards as a
+   deck: one card in front with the others absolutely placed behind it, moved
+   with `translate` and `scale`. By round thirty-one the owner's screenshots
+   showed what that had become — a card alone in the middle of the band with the
+   second one running off the right edge and the third hidden behind it, and the
+   dots and arrows sitting in a pool of empty page below.
+
+   Their instruction was blunt and it is the brief for this section: "make it a
+   normal card, what it looks on the laptop should also look like what's in the
+   phone, just put these 3 cards comfortably on the section occupying from left
+   to right", and "make sure that cards are swipable, also in mobile view".
+
+   So there is one layout at every width: a horizontal scroll-snap track, three
+   cards in a row, the card width a share of the track. A desktop gets all three
+   across the section; a phone gets one and a bit, which is the invitation to
+   swipe. Everything that positioned a card absolutely is switched off here with
+   `position: static` and `translate: none`, because the older rules in sections
+   43, 47, 48, 50 and 51 still exist and would otherwise win on specificity and
+   put the cards back in a deck.
+   ------------------------------------------------------------ */
+
+.stack {
+  --stack-gap: 18px;
+  /* A card grows to share the track, but never below this floor. The floor is
+     what makes the row scroll when three cards cannot fit: browsers do not
+     shrink a flex item past its minimum, so the track simply overflows and
+     becomes the swipeable thing it is meant to be. No breakpoint decides
+     between "row" and "carousel" — the arithmetic does, at every width. */
+  --stack-min: min(262px, 78%);
+  margin-top: clamp(1.2rem, 2.4vw, 1.8rem);
+}
+
+.stack__row {
+  position: relative;
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: flex-start;
+  gap: var(--stack-gap);
+  margin: 0;
+  padding: 0.15rem 0.15rem 2.2rem;
+  list-style: none;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 0.15rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(11, 49, 69, 0.25) transparent;
+  /* the row may not push the page sideways; it scrolls inside itself */
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+.stack__row::-webkit-scrollbar {
+  height: 6px;
+}
+
+.stack__row::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(11, 49, 69, 0.22);
+}
+
+.stack__row:focus-visible {
+  outline: 2px solid var(--aq-500);
+  outline-offset: 4px;
+  border-radius: 14px;
+}
+
+/* every card is an ordinary item in that row. This block exists to undo the
+   deck: it must stay after the sections that built it. */
+.stack__item,
+.stack--samples .stack__item,
+.styles-layout .stack__item,
+.styles-layout .stack--samples .stack__item,
+.stack--disciplines .stack__item {
+  position: static;
+  flex: 1 1 0;
+  min-width: var(--stack-min);
+  width: auto;
+  max-width: 430px;
+  box-sizing: border-box;
+  left: auto;
+  top: auto;
+  margin: 0;
+  translate: none;
+  scale: 1;
+  rotate: none;
+  opacity: 1;
+  z-index: auto;
+  pointer-events: auto;
+  scroll-snap-align: start;
+  scroll-margin-left: 0.15rem;
+}
+
+/* the two "far" cards and the depth-based fades have no meaning in a row */
+.stack__item.is-far,
+.stack__item[data-depth='2'],
+.stack__item[data-depth='1'] {
+  opacity: 1;
+  pointer-events: auto;
+  scale: 1;
+}
+
+/* the card fills its item; the picture keeps a portrait frame, and the panel
+   now sits below it in flow rather than over it */
+.stack-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-bottom: 0;
+}
+
+.stack-card__media {
+  display: block;
+}
+
+.stack-card__photo,
+.stack-card__media .stack-card__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 4.5;
+  object-fit: cover;
+  border-radius: clamp(16px, 2vw, 20px);
+}
+
+/* The description: visible on every card now, because there is no front card
+   to distinguish, and *below* the picture rather than riding on it. In the deck
+   the plate overlapped the photograph so the words belonged to the card in
+   front; with three cards side by side the same overlap reads as three plates
+   covering three pictures — the owner's "stray description plate" over card 03.
+   Nothing covers a photo any more. */
+.stack-card__panel {
+  /* a plate that floats over the picture becomes plain type under it: no white
+     box, no shadow, no gap where the overlap used to be */
+  position: static;
+  opacity: 1;
+  translate: none;
+  width: 100%;
+  margin: 1rem 0 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  transition: none;
+}
+
+/* no hover reveal is left to do: every card shows its words already */
+@media (hover: hover) {
+  .stack__item[data-depth='1']:hover,
+  .stack__item[data-depth='2']:hover,
+  .stack__item.is-active:hover {
+    opacity: 1;
+    scale: 1;
+    z-index: auto;
+    translate: none;
+  }
+}
+
+.stack-card__media {
+  /* the label is measured to the picture's box, which is what keeps it on the
+     photo's foot; the padding that used to make room for the overlapping panel
+     is gone */
+  padding-bottom: 0;
+}
+
+/* the dots and the arrows share one foot, under the track */
+.stack__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.9rem;
+}
+
+.stack__dots {
+  margin-top: 0;
+}
+
+.stack__controls {
+  margin-top: 0;
+}
+
+.stack__step:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ---- one card and a bit on a phone, which is the cue to swipe ---- */
+
+@media (max-width: 760px) {
+  .stack {
+    --stack-gap: 14px;
+  }
+
+  .stack__row {
+    /* bleed to the page gutters so the row reads as a track rather than a box */
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    scroll-padding-left: var(--gutter);
+    scroll-margin-left: var(--gutter);
+  }
+
+  .stack-card__panel {
+    margin-top: 0.8rem;
+    padding: 0;
+  }
+
+  .stack__foot {
+    margin-top: 0.7rem;
+  }
+
+  .stack__step {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* The two columns from section 61 stay: the heading sits beside the row, left
+   edges flush. Only the deck inside them is gone. */
+@media (min-width: 1001px) {
+  .styles-layout .stack--samples,
+  .stack--disciplines {
+    max-width: none;
+    margin-top: 0;
+  }
+
+  .styles-layout .stack--samples .stack__row,
+  .stack--disciplines .stack__row,
+  .styles-layout .stack--samples .stack__row {
+    padding-bottom: 2.2rem;
+  }
+}
+
+/* ------------------------------------------------------------
+   65. The packages: one card, two arrangements
+   See `PlanRow`. Three columns when there is room, a scroll-snap track when
+   there is not, and the dots only exist where the track can actually scroll —
+   on a desktop three cards fit and the dots would be a control that does
+   nothing.
+
+   The card is `.plan` from `PlanCard`, unchanged, so it carries the same
+   features, limits and turnaround as `/packages`. That is the point of the
+   round: the owner saw a smaller product on the home page than on the packages
+   page, and it was a different component, not a styling difference.
+   ------------------------------------------------------------ */
+
+.plan-row__track {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.8rem, 1.6vw, 1.2rem);
+  align-items: stretch;
+  margin: 0;
+  padding: 0.85rem 0 0;
+  list-style: none;
+  /* grid items stretch to equal height; the card inside does the same */
+}
+
+.plan-row__item {
+  display: flex;
+  min-width: 0;
+}
+
+.plan-row__item > .plan {
+  width: 100%;
+}
+
+/* The dots are for the track below the breakpoint; a grid does not move. The
+   selector is `.plan-row > .dots` so the rule that brings them back inside the
+   media query is not overridden by source order. */
+.plan-row > .plan-row__dots {
+  display: none;
+}
+
+@media (max-width: 1000px) {
+  /* the track: the cards keep a readable width rather than shrinking to a
+     third of a phone, and scroll side by side so the band's height is one card */
+  .plan-row__track {
+    display: flex;
+    flex-flow: row nowrap;
+    gap: 14px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 0.85rem var(--gutter) 0.4rem;
+  }
+
+  .plan-row__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .plan-row__item {
+    flex: 0 0 min(340px, 82%);
+    scroll-snap-align: start;
+  }
+
+  /* the featured card first, as the packages page does, so the recommendation
+     is the card a phone lands on */
+  .plan-row__item:has(.plan--featured) {
+    order: -1;
+  }
+
+  .plan-row > .plan-row__dots {
+    display: flex;
+  }
+}
+
+@media (max-width: 760px) {
+  .plan-row__item {
+    flex: 0 0 min(316px, 84%);
+  }
+
+  /* the card's own type is set for a full-width card; on a narrower one the
+     price and the name come down a step so nothing wraps awkwardly */
+  .plan-row__item .plan__price {
+    font-size: 1.85rem;
+  }
+
+  .plan-row__item .plan__name {
+    font-size: 1.12rem;
+  }
+
+  .plan-row__item .plan__summary {
+    font-size: 0.82rem;
   }
 }

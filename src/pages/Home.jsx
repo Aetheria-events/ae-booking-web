@@ -9,8 +9,8 @@ import sampleWedding from '../assets/sample-wedding.webp';
 import sampleBirthday from '../assets/sample-birthday.webp';
 import samplePortrait from '../assets/sample-portrait.webp';
 import Marquee from '../components/Marquee';
-import PlanCard from '../components/PlanCard';
-import { AssuranceList, DiffList, PlanRail } from '../components/MobileCards';
+import PlanRow from '../components/PlanRow';
+import { AssuranceList, DiffList } from '../components/MobileCards';
 import ProcessFlow from '../components/ProcessFlow';
 import CardStack from '../components/CardStack';
 import DeskScene from '../components/DeskScene';
@@ -19,7 +19,7 @@ import SectionHead from '../components/SectionHead';
 import { brand, event, homeFaqs, packages, processSteps } from '../data/site';
 import { downloadCalendar } from '../lib/files';
 import { usePageMeta } from '../lib/hooks';
-import { useIsPhone, useRail } from '../lib/mobile';
+import { useIsPhone } from '../lib/mobile';
 import { useToast } from '../lib/toast';
 
 const styles = [
@@ -147,7 +147,6 @@ export default function Home() {
      a crawler or a desktop sees is the full page and the compact cards are an
      enhancement that replaces it once the screen is known to be a phone. */
   const isPhone = useIsPhone();
-  const planRail = useRail(packages.length);
   const { showHeroVideo, heroSrc } = useHeroVideo();
 
   const saveSampleDate = () => {
@@ -437,22 +436,18 @@ export default function Home() {
             </div>
           </div>
 
-          {isPhone ? (
-            <PlanRail plans={packages} rail={planRail} />
-          ) : (
-            <div className="plan-grid">
-              {packages.map((plan, index) => (
-                <Reveal className="plan-grid__cell" key={plan.id} delay={index * 80}>
-                  <PlanCard plan={plan} compact ctaLabel="Book this plan" />
-                </Reveal>
-              ))}
-            </div>
-          )}
+          {/* Round thirty-two: the home page used to give a phone a cut-down
+              rail (`PlanRail`, four features, no limits), so the same package
+              looked like a smaller product here than on /packages. It is the
+              same card at every width now: a row of three on a desktop, and the
+              same cards side by side in a scroll-snap track on a phone, so the
+              band keeps its height and nothing is dropped. */}
+          <PlanRow plans={packages} />
 
           <p className="plan-note">
-            {isPhone
-              ? 'Express rush ₱350 · Same-day ₱750 · Re-Layout ₱500, subject to availability.'
-              : 'Optional rush services: Express Rush ₱350 · Ultra-Express Same-Day ₱750 (Basic and Standard only) · Re-Layout ₱500. All optional services are subject to availability and approval by Aetheria Events.'}
+            Optional rush services: Express Rush ₱350 · Ultra-Express Same-Day ₱750 (Basic and
+            Standard only) · Re-Layout ₱500. All optional services are subject to availability and
+            approval by Aetheria Events.
           </p>
         </div>
       </section>
