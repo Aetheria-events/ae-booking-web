@@ -2607,7 +2607,7 @@ textarea:focus-visible {
 .aq-hero__video {
   position: absolute;
   inset: 0;
-  object-position: 62% 42%;
+  object-position: 50% 42%;
 }
 
 .aq-hero__video {
@@ -2669,18 +2669,32 @@ textarea:focus-visible {
   line-height: 1.35;
 }
 
-/* phones keep the film readable: the bed covers the whole frame there,
-   because the copy sits over the middle of the picture */
+/* Phones: a 16:9 film cropped to a tall frame is the picture, not a backdrop,
+   so a veil over the whole hero turns the film into fog. Instead the copy gets
+   its own light card and the film stays visible above and below it, which also
+   keeps the blur under the fixed header doing the work there. */
 @media (max-width: 1100px) {
   .aq-hero__wash {
     background:
-      linear-gradient(180deg, rgba(240, 249, 254, 0.9) 0%, rgba(240, 249, 254, 0.72) 38%, rgba(240, 249, 254, 0.9) 88%),
-      linear-gradient(90deg, rgba(240, 249, 254, 0.88) 0%, rgba(240, 249, 254, 0.3) 62%, rgba(240, 249, 254, 0) 88%);
+      linear-gradient(180deg, rgba(240, 249, 254, 0.62) 0%, rgba(240, 249, 254, 0.12) 16%, rgba(240, 249, 254, 0) 30%),
+      linear-gradient(0deg, rgba(240, 249, 254, 0.55) 0%, rgba(240, 249, 254, 0) 24%);
+  }
+
+  .aq-hero__copy {
+    padding: clamp(1.1rem, 4vw, 1.6rem) clamp(1rem, 3.6vw, 1.4rem) clamp(1.2rem, 4vw, 1.7rem);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    background: rgba(244, 251, 254, 0.86);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+    box-shadow:
+      0 24px 50px -30px rgba(0, 47, 108, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
   }
 
   .aq-hero__backdrop img,
   .aq-hero__video {
-    object-position: 60% 38%;
+    object-position: 50% 40%;
   }
 }
 
