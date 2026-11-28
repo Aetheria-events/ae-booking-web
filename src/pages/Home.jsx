@@ -5,6 +5,7 @@ import { ArrowRight, Calendar, Clock, Shield, Sparkle, Star, Users } from '../co
 import heroPoster from '../assets/hero-loop-poster.webp';
 import heroLoopSmall from '../assets/hero-loop-854.mp4';
 import heroLoopLarge from '../assets/hero-loop-1280.mp4';
+import manifestoPhoto from '../assets/manifesto-hands.webp';
 import sampleWedding from '../assets/sample-wedding.webp';
 import sampleBirthday from '../assets/sample-birthday.webp';
 import samplePortrait from '../assets/sample-portrait.webp';
@@ -88,7 +89,6 @@ const SMALL_LOOP_MAX_WIDTH = 900;
 
 function useHeroVideo() {
   const [enabled, setEnabled] = useState(false);
-  const [ready, setReady] = useState(false);
   const [src, setSrc] = useState(heroLoopLarge);
 
   useEffect(() => {
@@ -115,12 +115,7 @@ function useHeroVideo() {
     };
   }, []);
 
-  return {
-    showHeroVideo: enabled,
-    heroSrc: src,
-    heroReady: ready,
-    onHeroPlaying: () => setReady(true),
-  };
+  return { showHeroVideo: enabled, heroSrc: src };
 }
 
 export default function Home() {
@@ -130,7 +125,7 @@ export default function Home() {
   );
 
   const { notify } = useToast();
-  const { showHeroVideo, heroSrc, heroReady, onHeroPlaying } = useHeroVideo();
+  const { showHeroVideo, heroSrc } = useHeroVideo();
 
   const saveSampleDate = () => {
     downloadCalendar({
@@ -148,18 +143,9 @@ export default function Home() {
       {/* ---------------- hero ---------------- */}
       <section className="aq-hero">
         <div className="aq-hero__backdrop" aria-hidden="true">
-          {/* the backdrop is the poster frame; the video fades over it once playing */}
-          <img
-            src={heroPoster}
-            alt=""
-            width="1280"
-            height="720"
-            fetchPriority="high"
-            decoding="async"
-          />
-          {showHeroVideo && (
+          {showHeroVideo ? (
             <video
-              className={`aq-hero__video${heroReady ? ' is-ready' : ''}`}
+              className="aq-hero__video"
               src={heroSrc}
               poster={heroPoster}
               autoPlay
@@ -169,10 +155,19 @@ export default function Home() {
               disablePictureInPicture
               preload="auto"
               tabIndex={-1}
-              onPlaying={onHeroPlaying}
+            />
+          ) : (
+            <img
+              src={heroPoster}
+              alt=""
+              width="1280"
+              height="720"
+              fetchPriority="high"
+              decoding="async"
             />
           )}
         </div>
+        {/* the veil sits behind the copy only, so the film stays clean elsewhere */}
         <div className="aq-hero__wash" aria-hidden="true" />
 
         <div className="wrap aq-hero__inner">
@@ -463,6 +458,15 @@ export default function Home() {
 
       {/* ---------------- manifesto ---------------- */}
       <section className="manifesto">
+        <img
+          className="manifesto__photo"
+          src={manifestoPhoto}
+          alt="A guest holding a phone open on a wedding invitation page, confirmation and entry QR code on screen"
+          width="1400"
+          height="788"
+          loading="lazy"
+          decoding="async"
+        />
         <div className="wrap">
           <LogoMark className="manifesto__mark" />
           <p>
