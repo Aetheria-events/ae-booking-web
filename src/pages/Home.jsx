@@ -121,7 +121,7 @@ function useHeroVideo() {
 export default function Home() {
   usePageMeta(
     'Aetheria Events · Digital invitations for unforgettable celebrations',
-    'Aetheria Events designs bespoke digital event pages with online RSVP for weddings, debuts, corporate gatherings and milestones. Live in 2–6 working days. Based in Bonifacio Global City, Taguig.',
+    'Aetheria Events designs custom digital event pages with online RSVP for weddings, debuts, corporate gatherings and milestones. Live in 2–6 working days. Based in Bonifacio Global City, Taguig.',
   );
 
   const { notify } = useToast();
@@ -468,9 +468,6 @@ export default function Home() {
         />
         <div className="wrap">
           <LogoMark className="manifesto__mark" />
-          <p>
-            We design for the hush <em>before</em> the link opens, and the joy after.
-          </p>
           <cite>Aetheria Events · Bonifacio Global City</cite>
         </div>
       </section>

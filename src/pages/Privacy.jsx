@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import glasshouse from '../assets/glasshouse-couple.webp';
 import { ArrowRight, Lock, Mail, Shield } from '../components/Icons';
 import { brand } from '../data/site';
 import { useConsent } from '../lib/consent';
@@ -32,25 +33,37 @@ export default function Privacy() {
     <>
       <section className="page-hero legal-hero">
         <div className="wrap">
-          <div className="legal-hero__inner">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link to="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            <span>Privacy notice</span>
-          </nav>
-          <p className="eyebrow">Privacy &amp; data</p>
-          <h1>
-            Your data, handled
-            <span className="italic gold"> with care.</span>
-          </h1>
-          <p className="page-hero__lede">
-            Aetheria Events collects very little, keeps it briefly, and tells you exactly what
-            happens to it. This is the plain-language notice behind that promise.
-          </p>
-          <p className="legal-updated">
-            <Shield style={{ width: 14, height: 14 }} aria-hidden="true" />
-            Version 1.0 · Last updated 30 October 2026 · Data Privacy Act of 2012 (RA 10173)
-          </p>
+          <div className="legal-hero__inner legal-hero__grid">
+            <div className="legal-hero__copy">
+              <nav className="breadcrumb" aria-label="Breadcrumb">
+                <Link to="/">Home</Link>
+                <span aria-hidden="true">/</span>
+                <span>Privacy notice</span>
+              </nav>
+              <p className="eyebrow">Privacy &amp; data</p>
+              <h1>
+                Your data, handled
+                <span className="italic gold"> with care.</span>
+              </h1>
+              <p className="page-hero__lede">
+                Aetheria Events collects very little, keeps it briefly, and tells you exactly what
+                happens to it. This is the plain-language notice behind that promise.
+              </p>
+              <p className="legal-updated">
+                <Shield style={{ width: 14, height: 14 }} aria-hidden="true" />
+                Version 1.0 · Last updated 30 October 2026 · Data Privacy Act of 2012 (RA 10173)
+              </p>
+            </div>
+            <figure className="legal-hero__photo">
+              <img
+                src={glasshouse}
+                alt="A couple standing together in a glasshouse with flowers in the foreground"
+                width="1376"
+                height="768"
+                fetchPriority="high"
+                decoding="async"
+              />
+            </figure>
           </div>
         </div>
       </section>

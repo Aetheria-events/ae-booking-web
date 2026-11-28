@@ -110,7 +110,7 @@ export const packages = [
     guestLimit: null,
     turnaround: '4–6 working days',
     leadTime: 14,
-    summary: 'For gated celebrations and ambitious ideas: custom design, QR invitations and a bespoke domain.',
+    summary: 'For gated celebrations and ambitious ideas: custom design, QR invitations and your own domain.',
     features: [
       'Everything in the Standard package',
       'Email invitation with QR code for secured events',

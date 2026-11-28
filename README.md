@@ -1,6 +1,6 @@
 # Aetheria Events, website
 
-A bespoke marketing site, booking flow and sample digital invitation for **Aetheria Events**
+A custom marketing site, booking flow and sample digital invitation for **Aetheria Events**
 (Bonifacio Global City, Taguig). Built with React 19 + Vite as a static single-page app.
 
 > **Taking this project over, or handing it to another agent?** Read [`HANDOVER.md`](./HANDOVER.md)

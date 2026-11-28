@@ -8,7 +8,7 @@ import { useToast } from '../lib/toast';
 import { usePageMeta } from '../lib/hooks';
 import team1 from '../assets/team-1-digital-fulfillment.webp';
 import team2 from '../assets/team-2-marketing.webp';
-import team3 from '../assets/team-3-digital-fulfillment.webp';
+import team3 from '../assets/team-woman-headset.webp';
 import team4 from '../assets/team-4-strategic-partner.webp';
 import team5 from '../assets/team-5-strategic-partner.webp';
 
@@ -29,7 +29,7 @@ const team = [
   },
   {
     photo: team3,
-    role: 'Digital Fulfillment',
+    role: 'Guest Care',
     focus: 'RSVP and guest care',
     body: 'Builds the forms, watches the guest list and answers the replies that arrive before the day.',
   },
@@ -97,7 +97,7 @@ export default function About() {
   const { notify } = useToast();
   usePageMeta(
     'About our team · Aetheria Events',
-    'Aetheria Events is a digital fulfillment team in Bonifacio Global City building bespoke digital invitations, RSVP pages and private guest dashboards for celebrations across the Philippines.',
+    'Aetheria Events is a digital fulfillment team in Bonifacio Global City building custom digital invitations, RSVP pages and private guest dashboards for celebrations across the Philippines.',
   );
 
   return (

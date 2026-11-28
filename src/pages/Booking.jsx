@@ -1223,7 +1223,7 @@ export default function Booking() {
                   Need a custom scope?
                 </h3>
                 <p style={{ marginBottom: 0 }}>
-                  Multi-day events, gated venues and bespoke features fit the Premium package. Write
+                  Multi-day events, gated venues and custom features fit the Premium package. Write
                   to{' '}
                   <a href={`mailto:${brand.email}`}>{brand.email}</a> and we will draft the scope.
                 </p>
