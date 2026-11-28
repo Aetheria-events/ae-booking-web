@@ -267,11 +267,15 @@
   margin-top: 1.4rem;
 }
 
+/* The hero image is wide now, not a near-square poster. The card fills the
+   shared 760px column at every width, and the photo runs 16:9 on desktop and
+   4:3 on a phone so it keeps the couple in frame rather than cropping them to
+   a strip. */
 .event-card__window {
   position: relative;
   overflow: hidden;
   border-radius: 26px 26px 20px 20px;
-  aspect-ratio: 1 / 0.94;
+  aspect-ratio: 16 / 9;
   border: 1px solid rgba(0, 74, 173, 0.08);
 }
 
@@ -282,13 +286,15 @@
   z-index: 4;
   padding: 0.38rem 0.72rem;
   border-radius: 999px;
-  border: 1px solid rgba(20, 98, 196, 0.45);
-  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: rgba(4, 30, 60, 0.62);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   font-size: 0.55rem;
+  font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--e-gold-soft);
+  color: #ffffff;
 }
 
 .event-card__monogram {
@@ -329,6 +335,47 @@
 
 .event-card__plate {
   padding: 1.15rem 0.8rem 0.6rem;
+}
+
+.event-card__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 34%;
+}
+
+/* the monogram moves to the right so it never sits on the couple */
+.event-card__monogram {
+  align-items: flex-end;
+  justify-items: end;
+  padding: 0 1.6rem 1.5rem 0;
+}
+
+.event-card__monogram span {
+  position: relative;
+}
+
+@media (max-width: 700px) {
+  .event-card__window {
+    aspect-ratio: 4 / 3;
+  }
+
+  .event-card__monogram {
+    padding: 0 1rem 1rem 0;
+  }
+
+  .event-card__monogram span {
+    width: 78px;
+    height: 78px;
+    font-size: 1.5rem;
+  }
+
+  .event-card__monogram span::after {
+    width: 92px;
+    height: 92px;
+  }
 }
 
 .event-card__names {

@@ -14,7 +14,7 @@ import {
   Warning,
 } from '../components/Icons';
 import Logo from '../components/Logo';
-import benZaPortrait from '../assets/ben-za-portrait.webp';
+import benZaHero from '../assets/ben-za-hero.webp';
 import benZaWide from '../assets/ben-za.webp';
 import gardenReception from '../assets/garden-reception.webp';
 import glasshouseCouple from '../assets/glasshouse-couple.webp';
@@ -184,10 +184,10 @@ export default function EventDemo() {
                 <div className="event-card__window">
                   <img
                     className="event-card__photo"
-                    src={benZaPortrait}
+                    src={benZaHero}
                     alt={`${event.bride} and ${event.groom} walking hand in hand through a glass-walled hall`}
-                    width="1100"
-                    height="1034"
+                    width="1920"
+                    height="1080"
                     loading="eager"
                     decoding="async"
                   />
