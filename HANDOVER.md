@@ -349,6 +349,19 @@ Each of these cost real time. None is hypothetical.
 
   **Files:** new `src/lib/mobile.js` (`useIsPhone`, `useRail`), new `src/components/MobileCards.jsx` (six compact views plus the dots), `Home.jsx` switches per section, and section 32 of `aqua.css` holds the styles. A `@media (max-width: 760px)` rule stops `.split__sticky` sticking on a phone, which was pinning the difference column while the rows scrolled past it.
 
+- Round twenty-four, the outer panels are gone.
+
+  The owner marked two screenshots and wrote "remove the big card, leave those cards inside" and "remove the big card that covers these sample cards", then added "if you see big cards all throughout the webpage and tabs, remove it".
+
+  **Every section-level panel is gone.** `.section > .wrap` and `.page-hero > .wrap` no longer carry a fill, a border, a radius or a backdrop blur, on any page: the rules in `round-two.css` and `aqua.css` now set spacing only, so the page reads as one surface with sections on it rather than a stack of panels. The privacy and terms heroes lost their glass card the same way (`.legal-hero__card` is a plain wrapper), and the page heroes now own the top of their pages with real space instead of a box.
+
+  **The cards inside are real cards now.** With the panel gone, the numbered "difference" items would have been pale rectangles on a pale page, so they are white, hairline-bordered, softly shadowed cards with the number set in the margin beside the title, which is how the owner's reference lays out the same three items. The four statistics, the reassurance row and the process steps got the same treatment.
+
+  **The sample cards are pictures again.** Their full-height navy gradient was the "big card" over the photographs. The gradient now only shades the foot of the frame, where the words sit; the top of each picture is untouched, which also satisfies the standing rule that a called-out photograph is never washed. The meta line became a small white label at the top left of each picture, and the title, description and link moved onto one white plate at the foot, the way the owner's reference presents its work cards. The large centred watermark logo is hidden: the label carries the wording and two marks on one picture read as clutter.
+
+  Deliberately not touched: the dark CTA band on the home page and the deep contact panel on `/about`, which are single full-width surfaces, not boxes-with-boxes; the closed-state FAQ rows and form fields, which are single lines of hover. If the owner wants those flattened too, they are separate, deliberate surfaces and should be asked about rather than assumed.
+
+
 
 - Wording sweep, same round: the owner's rule is "custom", never "bespoke", and it had drifted back into five places (`index.html` description, `README.md` line one, `site.js` Premium summary, `About.jsx` page description, `Booking.jsx` Premium note, `Home.jsx` meta description). All five now read "custom" or "your own". `grep -rn bespoke src/ index.html README.md` returns nothing and should stay that way.
 - The manifesto band no longer carries the tagline. At the owner's instruction it is now the photograph alone, with the mark and `Aetheria Events · Bonifacio Global City` in the lower left. The band grew to `clamp(360px, 46vw, 540px)` and the veil is a corner bed plus a bottom fade, measured at 5.6:1 for the white address. The photograph itself is untouched across the phone and the whole right side. The tagline still lives in the page's own copy elsewhere if it is needed again.
