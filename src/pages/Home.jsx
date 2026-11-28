@@ -70,6 +70,9 @@ const styleCards = styles.map((style) => ({
   ...style,
   key: style.title,
   cta: 'View the sample',
+  // on a phone the caption plate gives way to a thin arrow, so the label is
+  // still there for a screen reader but not crowding the picture
+  arrowOnly: true,
 }));
 
 const assurances = [
@@ -218,7 +221,12 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="aq-hero__stack">
+          {/* round twenty-eight, image 2: on a phone the three tiles covered the
+              film they sit over, so they step aside there and the two buttons
+              above carry the calls to action. The tiles stay in the document,
+              hidden visually and from the pointer, so nothing is lost to a
+              screen reader and the desktop layout is untouched. */}
+          <div className={`aq-hero__stack${isPhone ? ' aq-hero__stack--hidden' : ''}`}>
             <Link to="/invitation" className="aq-card">
               <span className="aq-card__top">
                 <span className="aq-card__icon" aria-hidden="true">

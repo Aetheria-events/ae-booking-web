@@ -63,6 +63,7 @@ const disciplines = [
     objectPosition: 'center 46%',
     href: '/packages',
     cta: 'See the packages',
+    arrowOnly: true,
   },
   {
     num: '02',
@@ -76,6 +77,7 @@ const disciplines = [
     objectPosition: 'center 42%',
     href: '/invitation',
     cta: 'See a sample page',
+    arrowOnly: true,
   },
   {
     num: '03',
@@ -89,6 +91,7 @@ const disciplines = [
     objectPosition: 'center 34%',
     href: '/privacy',
     cta: 'Read the privacy notice',
+    arrowOnly: true,
   },
 ];
 

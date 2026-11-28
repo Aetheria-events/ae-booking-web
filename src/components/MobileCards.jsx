@@ -39,10 +39,10 @@ function Dots({ count, index, onPick, label }) {
 }
 
 /** swipeable rail shell: the track, the peek, the dots */
-function Rail({ rail, count, children, label }) {
+function Rail({ rail, count, children, label, className = '' }) {
   return (
     <>
-      <ul className="rail" ref={rail.trackRef} aria-label={label}>
+      <ul className={`rail ${className}`.trim()} ref={rail.trackRef} aria-label={label}>
         {children}
       </ul>
       <Dots count={count} index={rail.index} onPick={rail.goTo} label={label} />
@@ -94,7 +94,7 @@ export function StyleRail({ styles, rail }) {
 /** the packages: price, who it is for, and the one button that books it */
 export function PlanRail({ plans, rail }) {
   return (
-    <Rail rail={rail} count={plans.length} label="Packages">
+    <Rail rail={rail} count={plans.length} label="Packages" className="rail--plans">
       {plans.map((plan) => (
         <li className="rail__item" key={plan.id}>
           <article className={`m-plan${plan.featured ? ' m-plan--featured' : ''}`}>

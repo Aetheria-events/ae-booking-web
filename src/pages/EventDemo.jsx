@@ -204,19 +204,10 @@ export default function EventDemo() {
               />
             </div>
 
-            <div className="event-save event-save--hero">
-              <span className="event-save__icon" aria-hidden="true">
-                <Users style={{ width: 17, height: 17 }} />
-              </span>
-              <span className="event-save__text">
-                <strong>Save contact</strong>
-                <span>{brand.team}</span>
-              </span>
-              <button type="button" className="event-save__btn" onClick={saveContact}>
-                <Download aria-hidden="true" />
-                Save to phone
-              </button>
-            </div>
+            {/* round twenty-eight, image 1: this bar sat directly under the
+                countdown and crowded it, which is the one thing on a sample
+                invitation a guest actually looks at. Its job is still done, by
+                the same button in the support block further down the page. */}
           </div>
         </section>
 
@@ -648,6 +639,22 @@ export default function EventDemo() {
             <p className="meta" style={{ color: 'var(--e-dim)', marginBottom: 0 }}>
               {event.bride} &amp; {event.groom}
             </p>
+
+            {/* the save-contact action, moved out of the hero where it crowded
+                the countdown, to the quiet note at the end of the page */}
+            <div className="event-save event-save--note">
+              <span className="event-save__icon" aria-hidden="true">
+                <Users style={{ width: 17, height: 17 }} />
+              </span>
+              <span className="event-save__text">
+                <strong>Save contact</strong>
+                <span>{brand.team}</span>
+              </span>
+              <button type="button" className="event-save__btn" onClick={saveContact}>
+                <Download aria-hidden="true" />
+                Save to phone
+              </button>
+            </div>
           </div>
         </section>
       </main>

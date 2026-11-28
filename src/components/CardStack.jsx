@@ -60,9 +60,9 @@ export default function CardStack({ items, className = '', label = 'Cards' }) {
                 <button
                   type="button"
                   className="stack-card__surface"
-                  onClick={() => setActive(index)}
+                  onClick={() => (isActive ? undefined : setActive(index))}
                   aria-current={isActive ? 'true' : undefined}
-                  aria-label={`Show ${item.title}`}
+                  aria-label={isActive ? item.title : `Bring ${item.title} to the front`}
                 >
                   <img
                     className="stack-card__photo"
@@ -100,8 +100,12 @@ export default function CardStack({ items, className = '', label = 'Cards' }) {
                       ? { href: item.href, target: '_blank', rel: 'noopener noreferrer' }
                       : { to: item.href };
                     return (
-                      <Cta className="stack-card__cta" {...extra}>
-                        {item.cta ?? 'View the sample'}
+                      <Cta
+                        className={`stack-card__cta${item.arrowOnly ? ' stack-card__cta--arrow' : ''}`}
+                        {...extra}
+                        aria-label={item.arrowOnly ? item.cta ?? 'View the sample' : undefined}
+                      >
+                        <span className="stack-card__cta-label">{item.cta ?? 'View the sample'}</span>
                         <ArrowRight />
                         {external && <span className="sr-only"> (opens in a new tab)</span>}
                       </Cta>
