@@ -99,10 +99,16 @@ Photography now leads. `src/assets/` holds the supplied photographs, compressed 
 
 | File | Used on |
 | --- | --- |
-| `hero-photo.webp` | Home hero, right half |
+| `hero-loop-1280.mp4`, `hero-loop-854.mp4` | Home hero backdrop film, 10s silent loop, 1.3 MB and 666 KB |
+| `hero-loop-poster.webp` | Home hero poster frame, also the reduced-motion and slow-network fallback |
 | `ben-za.webp` | Sample invitation, “the evening” section |
 | `ben-za-portrait.webp` | Sample invitation, hero card window |
 | `sample-wedding.webp`, `sample-birthday.webp`, `sample-portrait.webp` | Home sample cards |
+
+The hero film only loads when the visitor has not asked for reduced motion and is
+not on a metered or 2G connection; otherwise the poster frame stands in and the hero
+costs the same as a still photograph. The audio track is stripped at encode time, so
+the loop is silent by construction rather than muted at play time.
 
 `src/components/Artwork.jsx` still draws the original decorative SVGs (draped silk, arches,
 orbiting moons) and remains available for anywhere a photograph is not supplied. To swap a photo,

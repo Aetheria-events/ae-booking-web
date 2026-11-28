@@ -1,7 +1,10 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Accordion from '../components/Accordion';
 import { ArrowRight, Calendar, Clock, Shield, Sparkle, Star, Users } from '../components/Icons';
-import heroPhoto from '../assets/hero-photo.webp';
+import heroPoster from '../assets/hero-loop-poster.webp';
+import heroLoopSmall from '../assets/hero-loop-854.mp4';
+import heroLoopLarge from '../assets/hero-loop-1280.mp4';
 import sampleWedding from '../assets/sample-wedding.webp';
 import sampleBirthday from '../assets/sample-birthday.webp';
 import samplePortrait from '../assets/sample-portrait.webp';
@@ -33,7 +36,7 @@ const styles = [
     image: sampleBirthday,
     alt: 'A birthday celebrant in a pink tulle dress holding a sparkler',
     objectPosition: 'center 30%',
-    href: 'https://aetheria-events.github.io/Ae-rsvp/',
+    href: 'https://aetheriaevents-lilyquinzel-18.pages.dev/',
   },
   {
     meta: 'Family · Basic',
@@ -76,6 +79,50 @@ const assurances = [
   },
 ];
 
+/**
+ * The hero backdrop is a looping film. Two guards decide whether it loads at
+ * all: the visitor's motion preference and the connection quality. If either
+ * says no, the poster frame stays and the page costs the same as a still photo.
+ */
+const SMALL_LOOP_MAX_WIDTH = 900;
+
+function useHeroVideo() {
+  const [enabled, setEnabled] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [src, setSrc] = useState(heroLoopLarge);
+
+  useEffect(() => {
+    if (!window.matchMedia) return undefined;
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const narrow = window.matchMedia(`(max-width: ${SMALL_LOOP_MAX_WIDTH}px)`);
+    const connection = navigator.connection || {};
+    const saveData = connection.saveData === true;
+    const slowNetwork = /(^|-)2g$/.test(connection.effectiveType || '');
+
+    const settle = () => {
+      setEnabled(!reduced.matches && !saveData && !slowNetwork);
+      setSrc(narrow.matches ? heroLoopSmall : heroLoopLarge);
+    };
+
+    settle();
+    // a visitor who turns reduced motion on mid-visit loses the film at once
+    reduced.addEventListener('change', settle);
+    narrow.addEventListener('change', settle);
+    return () => {
+      reduced.removeEventListener('change', settle);
+      narrow.removeEventListener('change', settle);
+    };
+  }, []);
+
+  return {
+    showHeroVideo: enabled,
+    heroSrc: src,
+    heroReady: ready,
+    onHeroCanPlay: () => setReady(true),
+  };
+}
+
 export default function Home() {
   usePageMeta(
     'Aetheria Events · Digital invitations for unforgettable celebrations',
@@ -83,6 +130,7 @@ export default function Home() {
   );
 
   const { notify } = useToast();
+  const { showHeroVideo, heroSrc, heroReady, onHeroCanPlay } = useHeroVideo();
 
   const saveSampleDate = () => {
     downloadCalendar({
@@ -100,14 +148,30 @@ export default function Home() {
       {/* ---------------- hero ---------------- */}
       <section className="aq-hero">
         <div className="aq-hero__backdrop" aria-hidden="true">
+          {/* the backdrop is the poster frame; the video fades over it once playing */}
           <img
-            src={heroPhoto}
+            src={heroPoster}
             alt=""
-            width="1500"
-            height="837"
+            width="1280"
+            height="720"
             fetchPriority="high"
             decoding="async"
           />
+          {showHeroVideo && (
+            <video
+              className={`aq-hero__video${heroReady ? ' is-ready' : ''}`}
+              src={heroSrc}
+              poster={heroPoster}
+              autoPlay
+              muted
+              loop
+              playsInline
+              disablePictureInPicture
+              preload="auto"
+              tabIndex={-1}
+              onCanPlay={onHeroCanPlay}
+            />
+          )}
         </div>
         <div className="aq-hero__wash" aria-hidden="true" />
 
