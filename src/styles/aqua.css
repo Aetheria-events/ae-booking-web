@@ -5587,3 +5587,206 @@ body {
     font-size: 0.74rem;
   }
 }
+
+/* ------------------------------------------------------------
+   48. The two faults the owner's screenshots exposed
+   Round twenty-seven's stack shipped with two visible bugs, both
+   predictable from the CSS and neither caught by the smoke check,
+   which can prove a page mounts but not how tall a photograph is.
+
+   (a) THE PHOTOGRAPHS WERE 430 BY 1100. `.stack-card__photo` carried
+   `aspect-ratio: 1`, but aspect-ratio only governs a box when at least
+   one axis is auto. The markup passes `height="1100"` for the layout
+   shift, and that attribute is a presentational hint: CSS `width: 100%`
+   overrode the width, the hint kept the height, so the ratio had
+   nothing to decide and every picture was stretched to 2.5 times its
+   width. `height: auto` puts the height back under the ratio's
+   control. Any card photo that relies on aspect-ratio must say this.
+
+   (b) THE FRONT CARD SAT AT THE LEFT EDGE. The active item is the only
+   one in flow, and it carried `left: auto` from the base rule, so it
+   stayed wherever a block box starts: the left of the row. The
+   neighbours were positioned from `left: 50%` and stayed centred, so
+   the row read as lopsided. `margin-inline: auto` centres the front
+   card in the row, which is the point the neighbours are measured
+   from.
+
+   The card also steps down on the tablet band, which had no width rule
+   at all and so let a card fill the whole wrap.
+   ------------------------------------------------------------ */
+
+.stack-card__photo {
+  height: auto;
+}
+
+.stack__item.is-active {
+  margin-inline: auto;
+}
+
+/* the base width, for every band that is not the wide desktop */
+.stack__item,
+.stack--samples .stack__item,
+.styles-layout .stack__item,
+.styles-layout .stack--samples .stack__item {
+  width: min(430px, 74%);
+}
+
+@media (min-width: 1001px) {
+  .stack__item,
+  .stack--samples .stack__item,
+  .styles-layout .stack__item,
+  .styles-layout .stack--samples .stack__item {
+    width: min(430px, 34.5%);
+  }
+}
+
+@media (max-width: 760px) {
+  .stack__item,
+  .stack--samples .stack__item,
+  .styles-layout .stack__item,
+  .styles-layout .stack--samples .stack__item {
+    width: min(320px, 78%);
+  }
+}
+
+/* ------------------------------------------------------------
+   49. The flow, made to move
+   The rail existed but barely animated: the fill jumped a third of the
+   width at a time and the words faded from 0.42 to 1, which at a glance
+   reads as four columns sitting there. What the owner asked for is a
+   graphic that shows the process, so now:
+
+   - the line draws along the rail between two steps, continuously,
+     because the transition is on the width and the steps are closer
+     together in time;
+   - a light travels with it, from marker to marker, so the eye follows
+     the work rather than counting nodes;
+   - the marker it reaches lifts, and its number inverts;
+   - the copy for that step rises into place instead of just brightening;
+   - on a phone, where the rail is hidden, the same beat runs down the
+     left edge: the step's number fills and its rule draws.
+
+   Everything here is CSS transitions driven by one number from the
+   component, so it stays in step and costs no animation frame budget.
+   The whole graphic is still four real `<li>`s, and reduced motion
+   still gets the finished state with nothing moving.
+   ------------------------------------------------------------ */
+
+.flow__fill {
+  transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* the light that travels with the fill */
+.flow__pulse {
+  position: absolute;
+  top: 13px;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 3px rgba(56, 182, 255, 0.55),
+    0 0 18px 4px rgba(56, 182, 255, 0.45);
+  transition: left 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.flow__node {
+  transition:
+    border-color 0.45s var(--ease),
+    color 0.35s var(--ease),
+    background 0.45s var(--ease),
+    box-shadow 0.45s var(--ease),
+    scale 0.45s var(--ease-out);
+}
+
+.flow__node.is-lit {
+  border-color: var(--aq-600);
+  color: var(--aq-700);
+  box-shadow: 0 0 0 5px rgba(16, 119, 187, 0.12);
+}
+
+/* the step the light is on is the loudest thing on the rail */
+.flow__node.is-current {
+  background: var(--aq-600);
+  border-color: var(--aq-600);
+  color: #ffffff;
+  scale: 1.14;
+  box-shadow:
+    0 0 0 6px rgba(16, 119, 187, 0.16),
+    0 8px 20px -10px rgba(16, 119, 187, 0.8);
+}
+
+/* the words arrive rather than brighten */
+.flow__step {
+  opacity: 0.4;
+  translate: 0 8px;
+  transition:
+    opacity 0.5s var(--ease),
+    translate 0.5s var(--ease-out);
+}
+
+.flow__step.is-lit {
+  opacity: 0.68;
+  translate: 0 0;
+}
+
+.flow__step.is-current {
+  opacity: 1;
+}
+
+.flow__step.is-current .flow__step-title {
+  color: var(--aq-700);
+}
+
+/* phones: the vertical rail, with the same beat */
+@media (max-width: 900px) {
+  .flow__step {
+    translate: 0 6px;
+  }
+
+  .flow__step.is-current .flow__step-num {
+    background: var(--aq-600);
+    border-color: var(--aq-600);
+    color: #ffffff;
+    box-shadow: 0 0 0 5px rgba(16, 119, 187, 0.14);
+    scale: 1.06;
+  }
+
+  .flow__step-num {
+    transition:
+      background 0.4s var(--ease),
+      border-color 0.4s var(--ease),
+      color 0.4s var(--ease),
+      box-shadow 0.4s var(--ease),
+      scale 0.4s var(--ease-out);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow__pulse {
+    display: none;
+  }
+
+  .flow__step {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+
+/* the phone's neighbour shift, settled by measurement. What matters is not how
+   far the neighbour clears the front card but how much of it lands *inside*
+   the viewport, since that is what the reader can see. At 112% the card sits
+   mostly off-screen and only 16px shows at 390px wide. At 96% its inner edge
+   is 331px into a 390px screen, so about 56px of it is visible and it still
+   reads as a card behind the one in front. */
+@media (max-width: 760px) {
+  .stack__item[data-depth='1'] {
+    --stack-shift: 96;
+  }
+
+  .stack__item[data-depth='1'][data-offset='-1'] {
+    --stack-shift: -96;
+  }
+}
