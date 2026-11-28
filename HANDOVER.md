@@ -361,6 +361,20 @@ Each of these cost real time. None is hypothetical.
 
   Deliberately not touched: the dark CTA band on the home page and the deep contact panel on `/about`, which are single full-width surfaces, not boxes-with-boxes; the closed-state FAQ rows and form fields, which are single lines of hover. If the owner wants those flattened too, they are separate, deliberate surfaces and should be asked about rather than assumed.
 
+- Round twenty-five, the phone audit.
+
+  The owner sent two phone screenshots of the live site: the hero card filled most of the screen, the film was a sliver behind it, and the three hero tiles ran past the fold. Then the full brief: fix the hero and header on mobile, cut oversized cards and type, kill horizontal scrolling at 320/375/390/414/430, and leave the desktop design alone.
+
+  **Header.** Padding halved, the mark is 30px instead of 36-42, the wordmark step down one notch, and the `Book your date` button is hidden at phone widths because the drawer already carries it as a full-width link. The drawer itself is now scrollable, its links step from 2.3rem to 1.35-1.8rem, and it starts under a 64px header rather than an 84px one, so a 320 by 568 screen shows the whole menu.
+
+  **Hero.** Clearance under the sticky header is 4.3rem instead of 5.2rem; the copy card's padding and radius shrink; the title is `clamp(1.85rem, 7.6vw, 2.35rem)`; the paragraph is clamped to three lines; both buttons are 0.8rem with smaller arrows. The three tiles stop being three stacked cards and become one horizontal rail: 72% of the measure each, scroll-snapped, the featured card's desktop negative margins removed. The film covers the frame with `object-position: 62% 32%`, which keeps the couple's faces above the card.
+
+  **The rest of the page.** Body sections lose a third of their vertical padding; the marquee's type drops to 0.74rem with 0.1em tracking so whole words pass the fade instead of fragments; the sample grid is one column with a real gap; the CTA band, plan cards, legal heroes, page heroes, form rows and footer columns all get phone rules. `html, body { overflow-x: hidden }` guarantees no sideways scroll.
+
+  **The sample cards.** Round twenty-four's floating meta pill collided with the caption plate at the smaller desktop size, which is what the owner's third image showed. The pill is now the first line inside the plate, the plate is opaque white and 0.5rem inside the picture, the title is single-line with an ellipsis, and the description is clamped to two lines. Nothing overlaps at any width.
+
+  Every rule is inside a `max-width` query (760, 600, 400, 380, 360) or applies to components that only render on phones, so the desktop composition is untouched.
+
 
 
 - Wording sweep, same round: the owner's rule is "custom", never "bespoke", and it had drifted back into five places (`index.html` description, `README.md` line one, `site.js` Premium summary, `About.jsx` page description, `Booking.jsx` Premium note, `Home.jsx` meta description). All five now read "custom" or "your own". `grep -rn bespoke src/ index.html README.md` returns nothing and should stay that way.

@@ -3988,3 +3988,499 @@ textarea:focus-visible {
 .style-card__watermark {
   display: none;
 }
+
+/* ------------------------------------------------------------
+   35. Phones: the page, sized for a hand
+   The owner sent two phone screenshots of the live site and the
+   complaint was one thing: everything is oversized and the header,
+   the copy card and the film all fight for the same space. The
+   card was pushing the film out of the frame and the three hero
+   tiles ran under the fold before the page had started.
+
+   Nothing here touches the desktop rules. Every block is inside a
+   phone media query, and each one either shrinks a fixed size that
+   was tuned for a 1240px canvas or removes space that a phone does
+   not need.
+   ------------------------------------------------------------ */
+
+/* --- the header: shorter, smaller mark, no stray book button --- */
+@media (max-width: 760px) {
+  .site-header .header-inner {
+    padding-block: 0.5rem;
+    gap: 0.75rem;
+  }
+
+  .site-header .logo {
+    gap: 0.5rem;
+  }
+
+  .site-header .logo__mark {
+    width: 30px;
+    height: 30px;
+  }
+
+  .site-header .logo__name {
+    font-size: 1rem;
+    line-height: 1.1;
+  }
+
+  .site-header .logo__sub {
+    font-size: 0.66rem;
+    line-height: 1.1;
+  }
+
+  /* the booking button lives in the drawer on a phone, where it has room */
+  .site-header .btn--header {
+    display: none;
+  }
+
+  .site-header .menu-btn {
+    width: 42px;
+    height: 42px;
+    flex: none;
+  }
+}
+
+/* --- the hero: one screen, the film still visible above the card --- */
+@media (max-width: 760px) {
+  .aq-hero {
+    min-height: 0;
+    /* 3.7rem clears the sticky header; the bottom inset is the film's
+       breathing room under the card */
+    padding: 4.3rem 0 1rem;
+    align-items: flex-start;
+  }
+
+  .aq-hero__inner {
+    row-gap: 0.75rem;
+  }
+
+  .aq-hero__copy {
+    padding: 1.05rem 1rem 1.1rem;
+    border-radius: 20px;
+  }
+
+  .aq-hero__title {
+    font-size: clamp(1.85rem, 7.6vw, 2.35rem);
+    line-height: 1.06;
+    margin-bottom: 0.6rem;
+  }
+
+  .aq-hero__lede {
+    margin-bottom: 0.9rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    /* three lines, not five: the rest of the sentence is on /booking */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .aq-hero__actions {
+    gap: 0.45rem;
+  }
+
+  .aq-hero__actions .aq-btn {
+    padding: 0.68rem 0.7rem 0.68rem 1.1rem;
+    font-size: 0.8rem;
+  }
+
+  .aq-hero__actions .aq-btn--ghost {
+    padding: 0.68rem 1.1rem;
+  }
+
+  .aq-hero__actions .aq-btn__arrow {
+    width: 25px;
+    height: 25px;
+  }
+
+  /* the three tiles: a horizontal rail, one and a half in view, so they
+     cost one thumb swipe instead of three screenfuls of scroll */
+  .aq-hero__stack {
+    display: flex;
+    gap: 0.6rem;
+    max-width: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 0.15rem var(--gutter) 0.35rem;
+  }
+
+  .aq-hero__stack::-webkit-scrollbar {
+    display: none;
+  }
+
+  .aq-hero__stack > .aq-card {
+    flex: 0 0 min(72%, 250px);
+    scroll-snap-align: start;
+    /* the featured card's negative margins are a desktop stagger and read
+       as a broken card in a rail */
+    margin: 0;
+  }
+
+  .aq-card {
+    padding: 0.7rem 0.8rem 0.75rem;
+    border-radius: 16px;
+    gap: 0.3rem;
+  }
+
+  .aq-card--feature {
+    padding: 0.7rem 0.8rem 0.75rem;
+    border-radius: 16px;
+  }
+
+  .aq-card__stat {
+    font-size: 1.12rem;
+  }
+
+  .aq-card__meta {
+    font-size: 0.7rem;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* the film stays a film: it covers the frame and its subject sits high */
+  .aq-hero__backdrop img,
+  .aq-hero__video {
+    object-fit: cover;
+    object-position: 62% 32%;
+  }
+}
+
+@media (max-width: 400px) {
+  .aq-hero__title {
+    font-size: clamp(1.7rem, 8vw, 2.1rem);
+  }
+
+  .aq-hero__stack > .aq-card {
+    flex-basis: min(78%, 240px);
+  }
+}
+
+/* ------------------------------------------------------------
+   36. The sample cards, corrected against the owner's screenshot
+   Round twenty-four stacked a meta pill and a caption plate over the
+   same photograph. On a wide card the two sat apart; at the smaller
+   desktop size they collided, and image 3 shows the pill cut into the
+   plate and the title half hidden behind the picture's own edge.
+
+   The reference in image 4 does not do that, and it is simpler than
+   what I built: the picture, and one white plate across the foot of
+   it holding everything. So the pill goes back to being the first
+   line inside the plate, the plate is taller and always opaque, and
+   the card reserves a floor for it so nothing can overlap.
+   ------------------------------------------------------------ */
+
+.style-card {
+  /* the picture's frame, then the plate: the plate is positioned against
+     this, and the card never lets it climb past the foot of the picture */
+  display: flex;
+  flex-direction: column;
+}
+
+.style-card__media {
+  border-radius: inherit;
+}
+
+.style-card__body {
+  inset: auto 0.5rem 0.5rem;
+  padding: 0.7rem 0.85rem 0.8rem;
+  border-radius: 14px;
+  background: #ffffff;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 18px 38px -30px rgba(6, 34, 62, 0.85);
+}
+
+/* the label is the first line of the plate, not a floating pill */
+.style-card__meta {
+  position: static;
+  order: -1;
+  align-self: flex-start;
+  margin-bottom: 0.15rem;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(16, 119, 187, 0.1);
+  font-size: 0.52rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--aq-700);
+}
+
+.style-card__title {
+  display: block;
+  font-size: clamp(1rem, 1.35vw, 1.22rem);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.style-card__desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.style-card__cta {
+  margin-top: 0.1rem;
+  align-self: flex-start;
+  font-size: 0.72rem;
+}
+
+/* the watermark stays hidden: the plate carries the words now */
+.style-card__watermark {
+  display: none;
+}
+
+/* the section is short of width on a phone, so one card at a time */
+@media (max-width: 600px) {
+  .style-card__media {
+    aspect-ratio: 4 / 4.4;
+  }
+
+  .style-card__body {
+    inset: auto 0.45rem 0.45rem;
+    padding: 0.6rem 0.7rem 0.7rem;
+  }
+
+  .style-card__title {
+    font-size: 1rem;
+  }
+
+  .style-card__desc {
+    font-size: 0.74rem;
+    -webkit-line-clamp: 2;
+  }
+}
+
+/* ------------------------------------------------------------
+   37. The last of the oversized mobile pieces
+   Three things still took more room than a phone has: the running
+   band of event types (image 2 shows it as fragments of words, cut by
+   the fade at both edges), the vertical rhythm between sections, and
+   the CTA and footer furniture.
+   ------------------------------------------------------------ */
+
+@media (max-width: 760px) {
+  /* the band: smaller type, tighter tracking, so whole words pass the
+     fade instead of slivers of them */
+  .marquee {
+    padding-block: 0.7rem;
+  }
+
+  .marquee__item,
+  .marquee__item--accent {
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+  }
+
+  .marquee__group {
+    gap: 1rem;
+    padding-right: 1rem;
+  }
+
+  .marquee::before,
+  .marquee::after {
+    width: 28px;
+  }
+
+  /* sections: less air between them, which a phone reads as one scroll */
+  .section {
+    padding-block: clamp(2.2rem, 7vw, 3rem);
+  }
+
+  .section-head,
+  .pricing__head {
+    margin-bottom: clamp(1.3rem, 4vw, 1.8rem);
+  }
+
+  /* all three sample cards land as one column, with a real gap */
+  .style-grid {
+    gap: 0.8rem;
+  }
+
+  /* the CTA band and the closing panels */
+  .cta-band {
+    padding: 1.5rem 1.25rem 1.6rem;
+    border-radius: 22px;
+  }
+
+  .cta-band h2 {
+    font-size: clamp(1.5rem, 6.6vw, 2rem);
+  }
+
+  .cta-band .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* footer: two columns of links, then the rest stacked */
+  .site-footer {
+    padding-block: 2rem 1.6rem;
+  }
+}
+
+/* no horizontal scroll anywhere: anything that escapes is clipped by the
+   page, not by the reader's thumb */
+html,
+body {
+  overflow-x: hidden;
+}
+
+/* phones in landscape keep the same compact sizes rather than snapping
+   back to the desktop hero */
+@media (max-height: 500px) and (orientation: landscape) {
+  .aq-hero {
+    padding-top: 3.6rem;
+  }
+
+  .aq-hero__title {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+  }
+}
+
+/* ------------------------------------------------------------
+   38. Inner pages on a phone
+   The home page was the one the owner photographed, but the same
+   fixed sizes existed on packages, about, privacy, terms and
+   booking. These are the shared shrinks: page heroes, the legal
+   heroes, plan cards, the booking form and the footer columns.
+   ------------------------------------------------------------ */
+
+@media (max-width: 760px) {
+  .page-hero h1 {
+    font-size: clamp(1.9rem, 7.6vw, 2.5rem);
+  }
+
+  .page-hero__lede {
+    margin-top: 0.9rem;
+    font-size: 0.95rem;
+  }
+
+  .section-head h2,
+  .pricing__head h2,
+  .split__sticky h2 {
+    font-size: clamp(1.55rem, 6.4vw, 2.05rem);
+  }
+
+  .legal-hero__copy h1 {
+    font-size: clamp(1.9rem, 7.4vw, 2.4rem);
+  }
+
+  /* the two-column heads become one column, copy under heading */
+  .section-head,
+  .pricing__head,
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+  }
+
+  /* plans: one per row, tighter inside */
+  .plan {
+    padding: 1.15rem 1.1rem 1.2rem;
+    gap: 0.9rem;
+  }
+
+  .plan__price {
+    font-size: 1.9rem;
+  }
+
+  /* forms: every field full width, no side-by-side that cannot fit */
+  .field-row,
+  .form-row,
+  .booking-grid,
+  .booking-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .booking-card {
+    padding: 1.2rem 1.1rem 1.3rem;
+  }
+
+  /* footer: one column of link groups, then the legal line */
+  .footer-grid,
+  .footer-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.4rem 1rem;
+  }
+
+  /* the invitation page's hero band: the words fit inside the frame at
+     this width, and the countdown cells stay on one line */
+  .event-hero__band {
+    margin-top: 0.8rem;
+  }
+
+  .event-hero__count .countdown__value {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .footer-grid,
+  .footer-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ------------------------------------------------------------
+   39. The drawer and the very small phones
+   The drawer's links are 2.3rem on a desktop-class height, which is
+   fine on a tall phone and overflows a 320 by 568 one. It scrolls now,
+   and the six links step down one notch so the whole menu, the booking
+   link and the footer note land inside the first screen.
+   ------------------------------------------------------------ */
+
+.mobile-nav {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 760px) {
+  .mobile-nav {
+    gap: 1.4rem;
+    padding-top: calc(64px + env(safe-area-inset-top));
+    padding-bottom: 1.6rem;
+  }
+
+  .mobile-nav__link {
+    font-size: clamp(1.35rem, 6vw, 1.8rem);
+    padding: 0.7rem 0;
+  }
+
+  .mobile-nav__foot {
+    font-size: 0.8rem;
+    gap: 0.7rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .aq-hero {
+    padding-top: 3.9rem;
+  }
+
+  .aq-hero__copy {
+    padding: 0.9rem 0.85rem 0.95rem;
+  }
+
+  .aq-hero__title {
+    font-size: 1.6rem;
+  }
+
+  .aq-hero__lede {
+    font-size: 0.86rem;
+  }
+
+  .aq-hero__stack > .aq-card {
+    flex-basis: 84%;
+  }
+}
