@@ -57,48 +57,56 @@ export default function CardStack({ items, className = '', label = 'Cards' }) {
               style={{ '--stack-offset': offset, '--stack-depth': depth }}
             >
               <article className="stack-card">
-                <button
-                  type="button"
-                  className="stack-card__surface"
-                  onClick={() => (isActive ? undefined : setActive(index))}
-                  aria-current={isActive ? 'true' : undefined}
-                  aria-label={isActive ? item.title : `Bring ${item.title} to the front`}
-                >
-                  <img
-                    className="stack-card__photo"
-                    src={item.image}
-                    alt={item.alt ?? ''}
-                    width={item.size?.width ?? 1100}
-                    height={item.size?.height ?? 1100}
-                    loading="lazy"
-                    decoding="async"
-                    style={item.objectPosition ? { objectPosition: item.objectPosition } : undefined}
-                  />
+                {/* the picture, its pill and its label share one box. The label
+                    used to sit against the whole card, whose flow also holds the
+                    hidden description panel, so it was measured to the card's
+                    foot and hung in the empty band below the picture. */}
+                <div className="stack-card__media">
+                  <button
+                    type="button"
+                    className="stack-card__surface"
+                    onClick={() => (isActive ? undefined : setActive(index))}
+                    aria-current={isActive ? 'true' : undefined}
+                    aria-label={isActive ? item.title : `Bring ${item.title} to the front`}
+                  >
+                    <img
+                      className="stack-card__photo"
+                      src={item.image}
+                      alt={item.alt ?? ''}
+                      width={item.size?.width ?? 1100}
+                      height={item.size?.height ?? 1100}
+                      loading="lazy"
+                      decoding="async"
+                      style={
+                        item.objectPosition ? { objectPosition: item.objectPosition } : undefined
+                      }
+                    />
 
-                  {/* the number and the short name, in the pill from the
+                    {/* the number and the short name, in the pill from the
                       reference. It sits high on the card so the description
                       has the foot of the picture to itself. */}
-                  <span className="stack-card__tag" aria-hidden="true">
-                    <span className="stack-card__num">{item.num}</span>
-                    <span className="stack-card__tag-name">{item.tag ?? item.title}</span>
-                  </span>
-                </button>
+                    <span className="stack-card__tag" aria-hidden="true">
+                      <span className="stack-card__num">{item.num}</span>
+                      <span className="stack-card__tag-name">{item.tag ?? item.title}</span>
+                    </span>
+                  </button>
 
-                {/* the label, over the foot of the picture. It is a link, so it
+                  {/* the label, over the foot of the picture. It is a link, so it
                     sits *beside* the button rather than inside it: an anchor in
                     a button is invalid, and every card here ends in a link. */}
-                <a
-                  className="stack-card__label"
-                  href={item.href}
-                  target={item.href?.startsWith('http') ? '_blank' : undefined}
-                  rel={item.href?.startsWith('http') ? 'noopener noreferrer' : undefined}
-                >
-                  {item.label ?? item.meta}
-                  <ArrowRight aria-hidden="true" />
-                  {item.href?.startsWith('http') && (
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  )}
-                </a>
+                  <a
+                    className="stack-card__label"
+                    href={item.href}
+                    target={item.href?.startsWith('http') ? '_blank' : undefined}
+                    rel={item.href?.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  >
+                    {item.label ?? item.meta}
+                    <ArrowRight aria-hidden="true" />
+                    {item.href?.startsWith('http') && (
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    )}
+                  </a>
+                </div>
 
                 {/* the description, half on the picture and half off the card's
                     foot, as in image-93 */}
@@ -117,9 +125,11 @@ export default function CardStack({ items, className = '', label = 'Cards' }) {
                       <Cta
                         className={`stack-card__cta${item.arrowOnly ? ' stack-card__cta--arrow' : ''}`}
                         {...extra}
-                        aria-label={item.arrowOnly ? item.cta ?? 'View the sample' : undefined}
+                        aria-label={item.arrowOnly ? (item.cta ?? 'View the sample') : undefined}
                       >
-                        <span className="stack-card__cta-label">{item.cta ?? 'View the sample'}</span>
+                        <span className="stack-card__cta-label">
+                          {item.cta ?? 'View the sample'}
+                        </span>
                         <ArrowRight />
                         {external && <span className="sr-only"> (opens in a new tab)</span>}
                       </Cta>
@@ -148,10 +158,20 @@ export default function CardStack({ items, className = '', label = 'Cards' }) {
 
       {/* a keyboard cannot hover, so give it the same two moves the pointer has */}
       <div className="stack__controls">
-        <button type="button" className="stack__step" onClick={() => step(-1)} aria-label="Previous card">
+        <button
+          type="button"
+          className="stack__step"
+          onClick={() => step(-1)}
+          aria-label="Previous card"
+        >
           <ArrowRight />
         </button>
-        <button type="button" className="stack__step" onClick={() => step(1)} aria-label="Next card">
+        <button
+          type="button"
+          className="stack__step"
+          onClick={() => step(1)}
+          aria-label="Next card"
+        >
           <ArrowRight />
         </button>
       </div>

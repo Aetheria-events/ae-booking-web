@@ -6652,3 +6652,524 @@ html[data-theme='dark'] .stack-card__label {
   background: rgba(24, 44, 60, 0.96);
   color: #dceaf3;
 }
+
+/* ------------------------------------------------------------
+   56. The desk, second pass: the owner's flat outlined style
+   Round twenty-nine's drawing was soft gradients and rounded shading. Their
+   reference (image 3) is flat fills with a dark outline, a window, a shelf, a
+   clock, a drawer unit and a plant, on a teal desk against a sand wall. That
+   is the palette and the construction below.
+
+   Every hotspot is derived from the same anchor table the drawing uses, so a
+   plus button cannot end up beside its object instead of on it, which is what
+   the owner reported. The lamp is the only control: no second floating button,
+   and its switch sits on the lamp's base.
+   ------------------------------------------------------------ */
+
+.desk-band {
+  --dk-wall: #e8dcc4;
+  --dk-desk: #1f6b63;
+  --dk-frame: #e6c9a8;
+  --dk-frame-dark: #124e4a;
+  --dk-glass: #6d9ea8;
+  --dk-ink: #16333a;
+  --dk-teal: #1f6b63;
+  --dk-accent: #f4715a;
+  --dk-accent-deep: #d6573f;
+  --dk-paper: #f6ead8;
+  --dk-key: #3c5b60;
+  --dk-screen: #0f4a52;
+  --dk-screen-ink: #9ed3d2;
+  --dk-glow: #ffd479;
+
+  position: relative;
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.desk-head {
+  max-width: 46ch;
+  margin-bottom: clamp(1.2rem, 2.5vw, 2rem);
+}
+
+.desk-head h2 {
+  margin: 0.5rem 0 0;
+}
+
+.desk-head .lede {
+  margin-top: 0.9rem;
+}
+
+.desk {
+  position: relative;
+  border-radius: clamp(16px, 2vw, 22px);
+  overflow: hidden;
+  background: var(--dk-wall);
+  padding-bottom: 2.4rem;
+  box-shadow: 0 30px 60px -50px rgba(6, 34, 62, 0.8);
+}
+
+.desk__scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 800 / 500;
+}
+
+/* the lamp's glow only exists when the lamp is on */
+.dk-lamp__glow {
+  opacity: 0;
+  transition: opacity 0.7s var(--ease);
+}
+
+.desk__scene.is-lit .dk-lamp__glow {
+  opacity: 0.95;
+}
+
+/* a pool of warm light over the desk when the lamp is on */
+.desk__scene.is-lit::after {
+  content: '';
+}
+
+/* the screen's button breathes, slowly, so the drawing is not a still */
+.dk-screen__bar {
+  animation: dk-breathe 3.6s ease-in-out infinite;
+}
+
+@keyframes dk-breathe {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+/* ---- the plus buttons: 30px targets on the object they belong to ---- */
+
+.desk__plus {
+  position: absolute;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 2px solid var(--dk-ink);
+  border-radius: 50%;
+  background: var(--dk-paper);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--dk-ink);
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(22, 51, 58, 0.25);
+  transition: background 0.25s var(--ease), color 0.25s var(--ease), scale 0.25s var(--ease-out);
+}
+
+.desk__plus:hover,
+.desk__plus:focus-visible {
+  scale: 1.12;
+  background: var(--dk-accent);
+  color: #fff;
+  border-color: var(--dk-accent-deep);
+}
+
+.desk__plus.is-open {
+  background: var(--dk-ink);
+  color: var(--dk-paper);
+  rotate: 45deg;
+}
+
+/* ---- the lamp switch ---- */
+
+.desk__lamp-switch {
+  position: absolute;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.desk__lamp-switch-core {
+  display: block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--dk-frame-dark);
+  box-shadow: 0 0 0 0 rgba(255, 212, 121, 0.8);
+  transition: background 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+/* while the lamp is off the switch holds a slow pulse, which is the "something
+   is here" that makes a visitor press it. It stops the moment it is pressed. */
+.desk__lamp-switch:not(.is-on) .desk__lamp-switch-core {
+  animation: dk-pulse 2.6s ease-in-out infinite;
+}
+
+.desk__lamp-switch.is-on .desk__lamp-switch-core {
+  background: var(--dk-glow);
+  box-shadow: 0 0 0 5px rgba(255, 212, 121, 0.28), 0 0 18px 4px rgba(255, 212, 121, 0.55);
+}
+
+@keyframes dk-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 212, 121, 0.55); }
+  50% { box-shadow: 0 0 0 9px rgba(255, 212, 121, 0); }
+}
+
+/* ---- the card ---- */
+
+.desk-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  z-index: 5;
+  width: min(370px, 66%);
+  padding: 1.1rem 1.15rem 1.15rem;
+  border: 2px solid var(--dk-ink);
+  border-radius: 14px;
+  background: var(--dk-paper);
+  box-shadow: 0 22px 50px -26px rgba(6, 34, 62, 0.7);
+  animation: dk-card-in 0.3s var(--ease-out) both;
+}
+
+@keyframes dk-card-in {
+  from { opacity: 0; scale: 0.97; }
+  to { opacity: 1; scale: 1; }
+}
+
+.desk-card__close {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.4rem;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(22, 51, 58, 0.08);
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--dk-ink);
+  cursor: pointer;
+}
+
+.desk-card__kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.3rem;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dk-teal);
+}
+
+.desk-card__kicker svg {
+  width: 13px;
+  height: 13px;
+}
+
+.desk-card__title {
+  margin: 0 0 0.4rem;
+  font-size: 1.04rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--dk-ink);
+}
+
+.desk-card__body {
+  margin: 0 0 0.6rem;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #3d5a5f;
+}
+
+.desk-card__facts {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0 0 0.8rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.76rem;
+  color: var(--dk-ink);
+}
+
+.desk-card__facts li {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.desk-card__facts li::before {
+  content: '';
+  flex: none;
+  width: 5px;
+  height: 5px;
+  margin-top: 0.42rem;
+  border-radius: 50%;
+  background: var(--dk-accent);
+}
+
+.desk-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--dk-teal);
+  text-decoration: none;
+  border-bottom: 2px solid rgba(31, 107, 99, 0.3);
+  padding-bottom: 0.1rem;
+}
+
+.desk-card__cta svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* the cycling line, under the drawing */
+.desk__ticker {
+  position: absolute;
+  left: 50%;
+  bottom: 0.7rem;
+  translate: -50% 0;
+  margin: 0;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  background: var(--dk-paper);
+  font-size: 0.7rem;
+  color: var(--dk-ink);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.desk__hint {
+  margin: 0.9rem 0 0;
+  font-size: 0.74rem;
+  letter-spacing: 0.02em;
+  color: var(--text-mute);
+}
+
+/* ---- phones ---- */
+
+@media (max-width: 760px) {
+  .desk {
+    padding-bottom: 0;
+  }
+
+  .desk__plus {
+    width: 26px;
+    height: 26px;
+    font-size: 0.95rem;
+    border-width: 1.5px;
+  }
+
+  .desk__lamp-switch {
+    width: 34px;
+    height: 34px;
+  }
+
+  /* the card takes the width under the drawing rather than covering it: on a
+     390px screen a 66% card over the desk hid the objects it was explaining */
+  .desk-card {
+    position: static;
+    translate: none;
+    width: auto;
+    margin: 0.8rem 0.8rem 0.8rem;
+  }
+
+  .desk__ticker {
+    position: static;
+    translate: none;
+    margin: 0.7rem auto 0.9rem;
+    width: fit-content;
+    white-space: normal;
+    text-align: center;
+    font-size: 0.68rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dk-screen__bar,
+  .desk__lamp-switch-core {
+    animation: none;
+  }
+
+  .desk-card {
+    animation: none;
+  }
+}
+
+/* ---- the dark room ---- */
+
+html[data-theme='dark'] {
+  --dk-wall: #12242a;
+  --dk-desk: #0f3d39;
+  --dk-frame: #7a5f45;
+  --dk-frame-dark: #0b2f2c;
+  --dk-glass: #2c5a63;
+  --dk-ink: #cfe3dd;
+  --dk-teal: #3f9c90;
+  --dk-accent: #e0664d;
+  --dk-accent-deep: #a94a37;
+  --dk-paper: #d8cbb4;
+  --dk-key: #1c3a3f;
+  --dk-screen: #0a3038;
+  --dk-screen-ink: #86bcbb;
+  --dk-glow: #ffce6b;
+
+  color-scheme: dark;
+}
+
+/* the light the lamp throws, only in the dark */
+html[data-theme='dark'] .desk::before {
+  content: '';
+  position: absolute;
+  left: 8%;
+  top: 22%;
+  width: 46%;
+  height: 62%;
+  background: radial-gradient(ellipse at 40% 45%, rgba(255, 206, 107, 0.22), transparent 68%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ------------------------------------------------------------
+   57. The desktop deck, brought in
+   The owner's screenshot (image 2 of round thirty) shows the samples band on
+   a laptop as three cards floating in a very large field: dead wall above the
+   raised card, dead floor under the lowest one, and a wide empty right margin.
+   The three VIEW SAMPLE labels had also drifted away from their cards, because
+   each was measured against the card's whole height while the description
+   panel inside it was still laid out.
+
+   Three changes:
+
+   (a) the label now hangs off `.stack-card__media`, the picture's own box, so
+       it sits on the photograph's foot whatever the panel is doing;
+   (b) the row is no longer `min-height: 470px` with the cards drifting outside
+       that box; its height is the front card plus exactly the drop of the
+       lowest card, so there is no band of nothing under the cluster;
+   (c) the vertical drift is a share of the viewport with a ceiling, instead of
+       a fixed 40px that the cards' growing height made look accidental.
+   ------------------------------------------------------------ */
+
+.stack-card__media {
+  position: relative;
+}
+
+@media (min-width: 1001px) {
+  .stack--samples .stack__row,
+  .styles-layout .stack--samples .stack__row {
+    position: relative;
+    min-height: 0;
+    height: auto;
+    /* the front card sets the height; the lowest card drops this far below it,
+       plus a hand's width so the dots never touch its foot */
+    padding-top: 0;
+    padding-bottom: calc(clamp(4.6rem, 10vw, 9.8rem) + 1rem);
+  }
+
+  /* the cluster sits left of the section's centre, as in the reference, so the
+     space on the right reads as a margin and the heading is not stranded above
+     a centred island of cards. Relative, so the dots travel with the deck. */
+  .styles-layout .stack--samples {
+    position: relative;
+    left: -9%;
+  }
+
+  /* the sketch, in height as well as width: the raised card at the top, the
+     front card a step down, the last card at the foot */
+  .styles-layout .stack--samples .stack__item[data-offset='1'] {
+    translate: calc(-50% + 5%) 0;
+  }
+
+  .styles-layout .stack--samples .stack__item.is-active {
+    translate: -87% clamp(2rem, 4vw, 3.6rem);
+  }
+
+  .styles-layout .stack--samples .stack__item[data-offset='-1'] {
+    translate: calc(-50% + 51%) clamp(4.6rem, 10vw, 9.8rem);
+  }
+
+  .styles-layout .stack--samples .stack__dots {
+    margin-top: clamp(0.4rem, 0.9vw, 0.8rem);
+  }
+}
+
+/* the label's arrow needs a little more air on a wide card */
+@media (min-width: 1001px) {
+  .stack-card__label {
+    left: 0.85rem;
+    bottom: 0.85rem;
+    padding: 0.42rem 0.8rem;
+    font-size: 0.66rem;
+  }
+}
+
+/* ------------------------------------------------------------
+   58. The phone hero, without the photograph
+   The owner's screenshot (image 2 of round thirty) shows the phone hero at its
+   worst: "Make your first impression unforgettable." in the brand navy over a
+   bright chandelier, with the veil doing nothing for it. Their instruction was
+   to remove the hero on a phone. Confirmed with them: the photograph goes, the
+   words and the two pills stay, sitting on the page's own ground.
+
+   Removing the picture is not only `display: none` on the backdrop. The type
+   was light because the film was dark, and the veil existed to hold it there;
+   with the film gone, white type would be invisible and the veil would be a
+   grey slab across the top of the page. So the phone block also restates the
+   colours the 1100px rule gave the copy card, and drops the veil and the mask
+   that feathered the picture. Desktop and tablet are untouched.
+   ------------------------------------------------------------ */
+
+@media (max-width: 760px) {
+  .aq-hero {
+    min-height: 0;
+    /* the film is gone, so the hero only needs to clear the header and give
+       the words air above the marquee */
+    padding: 4.6rem 0 1.6rem;
+    align-items: flex-start;
+    background: none;
+  }
+
+  .aq-hero__backdrop,
+  .aq-hero__wash {
+    display: none;
+  }
+
+  /* dark brand ink on the page's own ground */
+  .aq-hero__title {
+    font-size: clamp(1.95rem, 8.4vw, 2.5rem);
+    line-height: 1.05;
+    color: var(--aq-ink);
+  }
+
+  .aq-hero__soft {
+    color: var(--aq-600);
+  }
+
+  .aq-hero__lede {
+    color: var(--aq-ink-soft);
+  }
+
+  /* the ghost pill was built for a dark film: on a pale page it is the white
+     pill the 1100px rule already describes */
+  .aq-hero .aq-btn--ghost {
+    background: #ffffff;
+    border: 1px solid rgba(11, 49, 69, 0.16);
+    color: var(--aq-ink);
+    box-shadow: 0 14px 30px -22px rgba(0, 47, 108, 0.55);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .aq-hero .aq-btn--ghost:hover {
+    background: #ffffff;
+    color: var(--aq-700);
+  }
+}
