@@ -1,8 +1,10 @@
 import { Navigate, Outlet, Route, Routes } from 'react-router-dom';
 import Footer from './components/Footer';
 import Header from './components/Header';
+import LampPill from './components/LampPill';
 import PrivacyDialog from './components/PrivacyDialog';
 import { useScrollToTop } from './lib/hooks';
+import { useLampAttribute } from './lib/lamp';
 import About from './pages/About';
 import Booking from './pages/Booking';
 import EventDemo from './pages/EventDemo';
@@ -19,6 +21,9 @@ function ScrollToTop() {
 }
 
 function SiteLayout() {
+  // one writer for the lamp's attribute, mounted once for every page
+  useLampAttribute();
+
   return (
     <>
       <Header />
@@ -55,6 +60,9 @@ export default function App() {
       </Routes>
 
       <PrivacyDialog />
+      {/* one switch for every route, including the sample invitation, which has
+          no header: the blackout needs a way out wherever you are */}
+      <LampPill />
     </>
   );
 }

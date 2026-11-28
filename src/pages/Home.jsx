@@ -10,11 +10,7 @@ import sampleBirthday from '../assets/sample-birthday.webp';
 import samplePortrait from '../assets/sample-portrait.webp';
 import Marquee from '../components/Marquee';
 import PlanCard from '../components/PlanCard';
-import {
-  AssuranceList,
-  DiffList,
-  PlanRail,
-} from '../components/MobileCards';
+import { AssuranceList, DiffList, PlanRail } from '../components/MobileCards';
 import ProcessFlow from '../components/ProcessFlow';
 import CardStack from '../components/CardStack';
 import DeskScene from '../components/DeskScene';
@@ -162,13 +158,19 @@ export default function Home() {
       location: `${event.venueAddress}`,
       start: event.isoDate,
     });
-    notify('Sample date saved', { detail: 'ben-and-za.ics is in your downloads. Open it to add 14 February 2027.' });
+    notify('Sample date saved', {
+      detail: 'ben-and-za.ics is in your downloads. Open it to add 14 February 2027.',
+    });
   };
 
   return (
     <>
       {/* ---------------- hero ---------------- */}
       <section className="aq-hero">
+        {/* Round thirty, second ask: the film stays on every screen. The owner
+            meant the *words* were unreadable over it on a phone, not that the
+            hero should go: what is left at the top of a phone page is the film
+            and the two calls to action. */}
         <div className="aq-hero__backdrop" aria-hidden="true">
           {showHeroVideo ? (
             <video
@@ -199,17 +201,24 @@ export default function Home() {
 
         <div className="wrap aq-hero__inner">
           <div className="aq-hero__copy">
-            <h1 className="aq-hero__title">
-              Make your
-              <br />
-              first impression
-              <br />
-              <span className="aq-hero__soft">unforgettable.</span>
-            </h1>
-            <p className="aq-hero__lede">
-              Replace static paper invites with interactive event pages, live RSVP management, and
-              instant digital confirmations.
-            </p>
+            {/* Round thirty: on a phone the words were unreadable over the film,
+                so the headline and the subhead are removed there and the film
+                is left whole behind the two buttons. `aq-hero__words` is the
+                hook; the buttons are its siblings so they survive the removal.
+                On a tablet and a desktop nothing changes. */}
+            <div className="aq-hero__words">
+              <h1 className="aq-hero__title">
+                Make your
+                <br />
+                first impression
+                <br />
+                <span className="aq-hero__soft">unforgettable.</span>
+              </h1>
+              <p className="aq-hero__lede">
+                Replace static paper invites with interactive event pages, live RSVP management, and
+                instant digital confirmations.
+              </p>
+            </div>
 
             <div className="aq-hero__actions">
               <Link to="/booking" className="aq-btn aq-btn--primary">
@@ -244,7 +253,9 @@ export default function Home() {
                 <span className="aq-card__stat">
                   142<em>replies</em>
                 </span>
-                <span className="aq-card__meta">Guest list updates the moment someone replies.</span>
+                <span className="aq-card__meta">
+                  Guest list updates the moment someone replies.
+                </span>
               </span>
             </Link>
 
@@ -308,9 +319,21 @@ export default function Home() {
           {isPhone ? (
             <DiffList
               items={[
-                { icon: Sparkle, title: 'Designed around your event', body: 'Your palette, your venue, your story, art-directed and tested on every screen.' },
-                { icon: Users, title: 'An RSVP you can manage', body: 'Guests reply online; you accept, decline or seat them from a dashboard.' },
-                { icon: Shield, title: 'Privacy already handled', body: 'A plain notice, consent on every form, and a hard deletion on day 36.' },
+                {
+                  icon: Sparkle,
+                  title: 'Designed around your event',
+                  body: 'Your palette, your venue, your story, art-directed and tested on every screen.',
+                },
+                {
+                  icon: Users,
+                  title: 'An RSVP you can manage',
+                  body: 'Guests reply online; you accept, decline or seat them from a dashboard.',
+                },
+                {
+                  icon: Shield,
+                  title: 'Privacy already handled',
+                  body: 'A plain notice, consent on every form, and a hard deletion on day 36.',
+                },
               ]}
             />
           ) : (
@@ -320,9 +343,9 @@ export default function Home() {
                 <div>
                   <h3 className="diff__title">Designed around your event</h3>
                   <p className="diff__body">
-                    Your palette, your venue, your story. We art-direct the page to match the room it
-                    is inviting people into, then test every link, form and screen before you ever
-                    see it.
+                    Your palette, your venue, your story. We art-direct the page to match the room
+                    it is inviting people into, then test every link, form and screen before you
+                    ever see it.
                   </p>
                 </div>
               </Reveal>
@@ -342,8 +365,9 @@ export default function Home() {
                 <div>
                   <h3 className="diff__title">Privacy that is already handled</h3>
                   <p className="diff__body">
-                    A plain-language notice for guests, consent on every form, restricted access and a
-                    hard deletion date. You host the celebration; we look after the data behind it.
+                    A plain-language notice for guests, consent on every form, restricted access and
+                    a hard deletion date. You host the celebration; we look after the data behind
+                    it.
                   </p>
                 </div>
               </Reveal>
@@ -395,8 +419,7 @@ export default function Home() {
               <p className="eyebrow">Packages</p>
               <h2>
                 A clear price,
-                <br />
-                a beautiful deadline.
+                <br />a beautiful deadline.
               </h2>
             </div>
             <div>
@@ -437,14 +460,11 @@ export default function Home() {
       {/* ---------------- process ---------------- */}
       <section className="section">
         <div className="wrap">
-          <SectionHead
-            eyebrow="How it works"
-            title="From the booking form to the first RSVP."
-          >
+          <SectionHead eyebrow="How it works" title="From the booking form to the first RSVP.">
             <p>
-              A short, well-lit path. The delivery clock starts the next working day after we receive
-              both your payment and your Asset Freeze, the moment every photo, colour and venue
-              detail is final.
+              A short, well-lit path. The delivery clock starts the next working day after we
+              receive both your payment and your Asset Freeze, the moment every photo, colour and
+              venue detail is final.
             </p>
           </SectionHead>
 

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { toggleLamp, useLamp } from '../lib/lamp';
 import { ArrowRight, Check, Clock, Shield, Sparkle, Star, Users } from './Icons';
 import { brand } from '../data/site';
 
@@ -33,14 +34,14 @@ const DESK_H = 500;
 
 // Every object's hotspot anchor, in the drawing's own coordinates. Each entry
 // is placed by a function of the object it belongs to, so the two cannot drift.
-// the lamp's switch: the knob on top of the base's dome. The drawing puts the
-// knob at 122,345, so the button is centred on it and cannot drift off it.
-const LAMP = { x: 122, y: 345 };
+// the lamp's switch: the knob on its plate at the foot of the lamp. The drawing
+// puts the knob at 122,392, so the button is centred on it and cannot drift.
+const LAMP = { x: 122, y: 392 };
 
 const ANCHORS = {
   monitor: { x: 452, y: 236 },
   keyboard: { x: 400, y: 392 },
-  book: { x: 116, y: 438 },
+  book: { x: 228, y: 442 },
   phone: { x: 566, y: 414 },
   print: { x: 168, y: 150 },
   plant: { x: 758, y: 330 },
@@ -54,7 +55,11 @@ const CARDS = [
     kicker: 'The page itself',
     title: 'The screen is the invitation',
     body: 'Every page is composed for one celebration: palette, type, the order of the details, and the small motion that makes a link feel like an invitation. Nothing is lifted from a template gallery.',
-    facts: ['Palette and type chosen per event', 'Composed around your date and venue', 'Two revision rounds in every package'],
+    facts: [
+      'Palette and type chosen per event',
+      'Composed around your date and venue',
+      'Two revision rounds in every package',
+    ],
     to: '/packages',
     cta: 'See what is included',
   },
@@ -65,7 +70,11 @@ const CARDS = [
     kicker: 'Your notes',
     title: 'The Asset Freeze, on paper',
     body: 'You send the photographs, the wording, the colours and the venue details, then confirm them as final. The delivery clock starts the next working day after that, so nothing is rewritten while it is being built.',
-    facts: ['One consolidated round of changes', 'Delivery starts after the freeze', '2–4 working days for Basic and Standard'],
+    facts: [
+      'One consolidated round of changes',
+      'Delivery starts after the freeze',
+      '2–4 working days for Basic and Standard',
+    ],
     to: '/booking',
     cta: 'Start a booking',
   },
@@ -76,7 +85,11 @@ const CARDS = [
     kicker: 'The book',
     title: 'Terms in plain language',
     body: 'What you sign says what this page says. Cancellation, revisions, liability and the deletion date are all in the Service Level Agreement, in the same words used here.',
-    facts: ['Full refund before the preview link', 'Two consolidated revision rounds', 'Records deleted on day 36'],
+    facts: [
+      'Full refund before the preview link',
+      'Two consolidated revision rounds',
+      'Records deleted on day 36',
+    ],
     to: '/terms',
     cta: 'Read the service terms',
   },
@@ -87,7 +100,11 @@ const CARDS = [
     kicker: 'Office hours',
     title: 'Answered by the people doing the work',
     body: 'Monday to Friday, eight to five, Philippine time. A question about a date, a package or a page that already exists reaches the digital fulfillment team directly, and is answered within one working day.',
-    facts: ['Office hours, Manila', 'Replies within one working day', 'Booking later than the lead time? We still try'],
+    facts: [
+      'Office hours, Manila',
+      'Replies within one working day',
+      'Booking later than the lead time? We still try',
+    ],
     mailto: true,
     cta: 'Write to the team',
   },
@@ -98,7 +115,11 @@ const CARDS = [
     kicker: 'The print on the wall',
     title: 'A short chain, on purpose',
     body: 'The person who reads your booking is the person who art-directs the page. There is no account manager between you and the work, and no hand-off when the page goes live.',
-    facts: ['One inbox, one working day', 'Five people, one calendar', 'No department you never meet'],
+    facts: [
+      'One inbox, one working day',
+      'Five people, one calendar',
+      'No department you never meet',
+    ],
     to: '/about',
     cta: 'Meet the team',
   },
@@ -109,7 +130,11 @@ const CARDS = [
     kicker: 'The plant',
     title: 'Privacy, already handled',
     body: 'A plain-language notice for guests, consent on every form, restricted access and a hard deletion date. The guests’ details are kept for exactly as long as the page needs them.',
-    facts: ['Consent captured on every reply', 'Page locks 6 days after the event', 'Deleted on day 36'],
+    facts: [
+      'Consent captured on every reply',
+      'Page locks 6 days after the event',
+      'Deleted on day 36',
+    ],
     to: '/privacy',
     cta: 'Read the guest notice',
   },
@@ -124,33 +149,10 @@ const TICKER = [
 
 export default function DeskScene() {
   const [open, setOpen] = useState(null);
-  // The lamp starts OFF and the page starts light, as the owner asked. The
-  // switch turns the lamp on and the room dark.
-  const [lampOn, setLampOn] = useState(false);
+  /* the lamp is shared state now: the header carries the same switch, so a
+     visitor who leaves this page in the dark can still find their way out */
+  const [lampOn] = useLamp();
   const [tick, setTick] = useState(0);
-
-  useEffect(() => {
-    let stored = null;
-    try {
-      stored = window.localStorage?.getItem('ae-lamp');
-    } catch {
-      stored = null;
-    }
-    const on = stored === 'on';
-    setLampOn(on);
-    document.documentElement.dataset.theme = on ? 'dark' : 'light';
-  }, []);
-
-  const toggleLamp = () => {
-    const next = !lampOn;
-    setLampOn(next);
-    document.documentElement.dataset.theme = next ? 'dark' : 'light';
-    try {
-      window.localStorage?.setItem('ae-lamp', next ? 'on' : 'off');
-    } catch {
-      // a private window refusing storage must not break the switch
-    }
-  };
 
   useEffect(() => {
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
@@ -198,6 +200,32 @@ export default function DeskScene() {
               <rect x="404" y="46" width="84" height="84" fill="var(--dk-glass)" />
               <rect x="312" y="138" width="84" height="80" fill="var(--dk-glass)" />
               <rect x="404" y="138" width="84" height="80" fill="var(--dk-glass)" />
+              {/* the night outside. Daylight, the panes are sky; lit, the same
+                  panes hold a moon and stars, which is what tells the visitor
+                  the room went dark because it is night, not because it broke. */}
+              <g className="dk-night" aria-hidden="true">
+                <circle cx="460" cy="86" r="19" fill="#f6e6b4" />
+                <circle cx="452" cy="80" r="16" fill="var(--dk-night-sky)" />
+                <circle cx="336" cy="66" r="2.4" fill="#f6e6b4" />
+                <circle cx="362" cy="104" r="1.8" fill="#f6e6b4" />
+                <circle cx="330" cy="150" r="2" fill="#f6e6b4" />
+                <circle cx="384" cy="72" r="1.6" fill="#f6e6b4" />
+                <circle cx="424" cy="60" r="2.2" fill="#f6e6b4" />
+                <circle cx="446" cy="152" r="1.8" fill="#f6e6b4" />
+                <circle cx="418" cy="196" r="2" fill="#f6e6b4" />
+                <circle cx="344" cy="200" r="1.6" fill="#f6e6b4" />
+                <circle cx="474" cy="168" r="1.8" fill="#f6e6b4" />
+                <path d="M312 210 h84 h84" stroke="none" />
+                {/* a low horizon with two hills, so the window is a view */}
+                <path
+                  d="M312 190 q26 -18 46 -4 q20 12 38 -2 v34 h-84 Z"
+                  fill="var(--dk-night-hill)"
+                />
+                <path
+                  d="M404 186 q22 -14 40 0 q22 16 44 -6 v42 h-84 Z"
+                  fill="var(--dk-night-hill)"
+                />
+              </g>
               <rect x="290" y="230" width="220" height="14" fill="var(--dk-frame)" />
             </g>
 
@@ -222,9 +250,26 @@ export default function DeskScene() {
 
             {/* the clock, right wall */}
             <g className="dk-clock">
-              <circle cx="700" cy="212" r="34" fill="var(--dk-paper)" stroke="var(--dk-ink)" strokeWidth="3" />
-              <path d="M700 212 V190 M700 212 h14" stroke="var(--dk-ink)" strokeWidth="3" strokeLinecap="round" />
-              <path d="M700 181 v6 M700 237 v6 M669 212 h6 M725 212 h6" stroke="var(--dk-ink)" strokeWidth="2" strokeLinecap="round" />
+              <circle
+                cx="700"
+                cy="212"
+                r="34"
+                fill="var(--dk-paper)"
+                stroke="var(--dk-ink)"
+                strokeWidth="3"
+              />
+              <path
+                d="M700 212 V190 M700 212 h14"
+                stroke="var(--dk-ink)"
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
+              <path
+                d="M700 181 v6 M700 237 v6 M669 212 h6 M725 212 h6"
+                stroke="var(--dk-ink)"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
             </g>
 
             {/* the lamp, left of the monitor. Its switch is the only control. */}
@@ -234,16 +279,55 @@ export default function DeskScene() {
               <ellipse cx="122" cy="368" rx="42" ry="10" fill="var(--dk-frame-dark)" />
               <path d="M88 368 q34 -26 68 0 Z" fill="var(--dk-frame)" />
               <rect x="118" y="304" width="8" height="60" rx="4" fill="var(--dk-ink)" />
-              <path d="M122 306 L170 286" stroke="var(--dk-ink)" strokeWidth="8" strokeLinecap="round" />
+              <path
+                d="M122 306 L170 286"
+                stroke="var(--dk-ink)"
+                strokeWidth="8"
+                strokeLinecap="round"
+              />
               <path d="M154 258 q34 -8 46 20 q-30 22 -62 6 Z" fill="var(--dk-teal)" />
               <path d="M154 258 q-8 -10 2 -14 q10 -4 14 6 Z" fill="var(--dk-accent)" />
-              <ellipse className="dk-lamp__glow" cx="176" cy="286" rx="26" ry="10" fill="var(--dk-glow)" />
-              {/* the switch: a knurled knob standing on the dome of the base,
-                  with a collar round it. Drawn here so the plate under the
-                  button is part of the illustration, not a floating ring. */}
-              <rect x="109" y="348" width="26" height="7" rx="3.5" fill="var(--dk-frame-dark)" />
-              <circle className="dk-lamp__switch-ring" cx="122" cy="345" r="8.5" fill="var(--dk-paper)" stroke="var(--dk-ink)" strokeWidth="2.5" />
-              <path d="M118 345 h8" stroke="var(--dk-ink)" strokeWidth="2" strokeLinecap="round" />
+              <ellipse
+                className="dk-lamp__glow"
+                cx="176"
+                cy="286"
+                rx="26"
+                ry="10"
+                fill="var(--dk-glow)"
+              />
+              {/* the switch. It used to be a small disc that read as a rivet on
+                  the base, which is why nobody pressed it. It is now a knob on
+                  its own plate at the foot of the lamp, drawn at the same size
+                  as the six plus buttons so it reads as one of the controls on
+                  the drawing, with a slot that turns when it is pressed. */}
+              <rect
+                x="96"
+                y="378"
+                width="52"
+                height="34"
+                rx="9"
+                fill="var(--dk-frame)"
+                stroke="var(--dk-ink)"
+                strokeWidth="2.5"
+              />
+              <circle
+                cx="122"
+                cy="392"
+                r="10.5"
+                fill="var(--dk-paper)"
+                stroke="var(--dk-ink)"
+                strokeWidth="2.5"
+              />
+              <path
+                className="dk-lamp__knob-slot"
+                d="M122 385 v6"
+                stroke="var(--dk-ink)"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+              <text className="dk-lamp__switch-label" x="122" y="424" textAnchor="middle">
+                LIGHT
+              </text>
             </g>
 
             {/* the monitor, centre. Hotspot on its bezel. */}
@@ -255,10 +339,42 @@ export default function DeskScene() {
               <circle cx="600" cy="330" r="4" fill="var(--dk-accent)" />
               {/* the screen's own content, which cycles with the ticker */}
               <g className="dk-screen__ui">
-                <rect x="322" y="228" width="110" height="10" rx="5" fill="var(--dk-screen-ink)" opacity="0.9" />
-                <rect x="322" y="250" width="186" height="7" rx="3.5" fill="var(--dk-screen-ink)" opacity="0.5" />
-                <rect x="322" y="266" width="150" height="7" rx="3.5" fill="var(--dk-screen-ink)" opacity="0.35" />
-                <rect className="dk-screen__bar" x="322" y="290" width="86" height="16" rx="8" fill="var(--dk-accent)" />
+                <rect
+                  x="322"
+                  y="228"
+                  width="110"
+                  height="10"
+                  rx="5"
+                  fill="var(--dk-screen-ink)"
+                  opacity="0.9"
+                />
+                <rect
+                  x="322"
+                  y="250"
+                  width="186"
+                  height="7"
+                  rx="3.5"
+                  fill="var(--dk-screen-ink)"
+                  opacity="0.5"
+                />
+                <rect
+                  x="322"
+                  y="266"
+                  width="150"
+                  height="7"
+                  rx="3.5"
+                  fill="var(--dk-screen-ink)"
+                  opacity="0.35"
+                />
+                <rect
+                  className="dk-screen__bar"
+                  x="322"
+                  y="290"
+                  width="86"
+                  height="16"
+                  rx="8"
+                  fill="var(--dk-accent)"
+                />
               </g>
             </g>
 
@@ -302,9 +418,9 @@ export default function DeskScene() {
 
             {/* the book, front left. Hotspot on its cover. */}
             <g className="dk-book">
-              <path d="M58 428 l64 -22 l58 20 l-64 22 Z" fill="var(--dk-accent)" />
-              <path d="M58 428 l0 14 l58 22 l64 -24 l0 -12 l-64 24 Z" fill="var(--dk-paper)" />
-              <path d="M116 442 l0 12" stroke="var(--dk-ink)" strokeWidth="2" opacity="0.2" />
+              <path d="M170 432 l64 -22 l58 20 l-64 22 Z" fill="var(--dk-accent)" />
+              <path d="M170 432 l0 14 l58 22 l64 -24 l0 -12 l-64 24 Z" fill="var(--dk-paper)" />
+              <path d="M228 446 l0 12" stroke="var(--dk-ink)" strokeWidth="2" opacity="0.2" />
             </g>
 
             {/* the phone, front right. Hotspot on its screen. */}
@@ -354,7 +470,9 @@ export default function DeskScene() {
             aria-checked={lampOn}
             aria-label={lampOn ? 'Turn the desk lamp off' : 'Turn the desk lamp on'}
           >
-            <span className="desk__lamp-switch-core" aria-hidden="true" />
+            <span className="desk__lamp-switch-core" aria-hidden="true">
+              <span className="desk__lamp-switch-slot" aria-hidden="true" />
+            </span>
           </button>
 
           <p className="desk__ticker" aria-hidden="true">

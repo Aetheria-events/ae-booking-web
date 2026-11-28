@@ -138,7 +138,7 @@ export default function About() {
               The base and the hours are the two a visitor actually needs before
               writing to us; delivery and reply time are stated later in the
               booking flow, where they apply. */}
-          <div className="page-hero__inner">
+          <div className="page-hero__inner page-hero__inner--aligned">
             <div>
               <p className="eyebrow">About our Team</p>
               <h1>
@@ -196,12 +196,19 @@ export default function About() {
 
       <section className="section">
         <div className="wrap">
-          <SectionHead eyebrow="Who does what" title="Three disciplines, one team.">
-            <p>
+          {/* round thirty-one, their images 1 to 3: the heading and its line sit
+              in the left column with the cards beside them, rather than above a
+              centred deck, which is what left the big empty field */}
+          <div className="about-stack-head">
+            <div>
+              <p className="eyebrow">Who does what</p>
+              <h2>Three disciplines, one team.</h2>
+            </div>
+            <p className="lede">
               Between them the team covers every part of the work. Nobody hands your page to a
               department you never meet.
             </p>
-          </SectionHead>
+          </div>
 
           <CardStack items={disciplines} label="Three disciplines" className="stack--disciplines" />
         </div>
@@ -209,7 +216,10 @@ export default function About() {
 
       <section className="section">
         <div className="wrap">
-          <div className="split">
+          {/* round thirty-one, their image 5: the three principle cards sit
+              vertically centred on the heading beside them, not level with its
+              top line, so the block reads as one composition */}
+          <div className="split split--centred">
             <div className="split__sticky">
               <p className="eyebrow">How we work</p>
               <h2>

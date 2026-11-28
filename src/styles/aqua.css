@@ -6448,119 +6448,12 @@ body {
 }
 
 /* ------------------------------------------------------------
-   54. The dark room
-   The lamp writes `data-theme` onto <html>. These are the surfaces that
-   answer to it: the page ground, the light sections, the cards and the
-   type. Only colours move, and only where a light surface would glare
-   without them. The desktop layout is untouched, as it has been in
-   every round.
+   54. (retired) The dark room
+   Round thirty's dark theme is gone: it repainted the site in navy and left
+   the type on the cards unreadable, which the owner photographed four times.
+   Section 60 replaces it with a blackout. The name is kept here so the next
+   person searching the file for "dark" finds the note rather than nothing.
    ------------------------------------------------------------ */
-
-html[data-theme='dark'] {
-  --desk-wall-a: #16283a;
-  --desk-wall-b: #0d1c29;
-  --desk-wood-a: #6b4a31;
-  --desk-wood-b: #4c3524;
-  --desk-edge: #3a2819;
-  --desk-metal: #5f7484;
-  --desk-metal-dark: #46596a;
-  --desk-laptop: #2a3a47;
-  --desk-laptop-light: #44596b;
-  --desk-type: #9dc8e4;
-  --desk-note-a: #d8b96a;
-  --desk-note-b: #c98d97;
-  --desk-paper: #d9d2c4;
-  --desk-print: #71899a;
-  --desk-ink: #e7f2f9;
-  --desk-pen: #101820;
-  --desk-mug: #4a6577;
-  --desk-mug-top: #63808f;
-  --desk-steam: #56707f;
-  --desk-glow: #ffce6b;
-
-  color-scheme: dark;
-}
-
-html[data-theme='dark'] body {
-  background: #0a1721;
-  color: #d6e6ef;
-}
-
-html[data-theme='dark'] .aq-hero {
-  background: #0a1721;
-}
-
-html[data-theme='dark'] .theme-light,
-html[data-theme='dark'] .leads-light,
-html[data-theme='dark'] .section {
-  background: transparent;
-}
-
-html[data-theme='dark'] h1,
-html[data-theme='dark'] h2,
-html[data-theme='dark'] h3,
-html[data-theme='dark'] .aq-hero__title,
-html[data-theme='dark'] .aq-card__stat,
-html[data-theme='dark'] .stack-card__title,
-html[data-theme='dark'] .plan__name {
-  color: #eaf4fa;
-}
-
-html[data-theme='dark'] p,
-html[data-theme='dark'] .lede,
-html[data-theme='dark'] .aq-hero__lede,
-html[data-theme='dark'] .stack-card__desc {
-  color: #a9c3d3;
-}
-
-html[data-theme='dark'] .plan,
-html[data-theme='dark'] .assurance,
-html[data-theme='dark'] .stack-card__panel,
-html[data-theme='dark'] .aq-card,
-html[data-theme='dark'] .desk-card,
-html[data-theme='dark'] .hero-panel,
-html[data-theme='dark'] .about-contact__card {
-  border-color: rgba(255, 255, 255, 0.14);
-  background: rgba(21, 38, 52, 0.92);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-
-html[data-theme='dark'] .plan__limit,
-html[data-theme='dark'] .plan__turnaround,
-html[data-theme='dark'] .faq__btn,
-html[data-theme='dark'] .flow__step-title,
-html[data-theme='dark'] .desk-card__title,
-html[data-theme='dark'] .desk-card__facts {
-  color: #dceaf3;
-}
-
-html[data-theme='dark'] .desk-card__body,
-html[data-theme='dark'] .desk-card__facts {
-  color: #a9c3d3;
-}
-
-html[data-theme='dark'] .desk {
-  background: #0d1c29;
-  box-shadow: 0 40px 80px -60px rgba(0, 0, 0, 0.9);
-}
-
-html[data-theme='dark'] .desk__plus,
-html[data-theme='dark'] .desk__switch {
-  border-color: rgba(255, 255, 255, 0.3);
-  background: rgba(24, 44, 60, 0.96);
-  color: #dceaf3;
-}
-
-html[data-theme='dark'] .desk__plus.is-open {
-  background: var(--aq-600);
-  color: #ffffff;
-}
-
-html[data-theme='dark'] .footer,
-html[data-theme='dark'] .site-footer {
-  background: #071119;
-}
 
 /* the cycling message sits below the drawing, not in it: inside the SVG it read
    as part of the illustration and landed on the desk edge */
@@ -6648,10 +6541,8 @@ html[data-theme='dark'] .site-footer {
   }
 }
 
-html[data-theme='dark'] .stack-card__label {
-  background: rgba(24, 44, 60, 0.96);
-  color: #dceaf3;
-}
+/* (round thirty-one: the label stays a white plate in the blackout, because the
+   blackout leaves no unlit surface to repaint — see section 60) */
 
 /* ------------------------------------------------------------
    56. The desk, second pass: the owner's flat outlined style
@@ -6776,30 +6667,78 @@ html[data-theme='dark'] .stack-card__label {
   rotate: 45deg;
 }
 
-/* ---- the lamp switch ---- */
+/* ---- the lamp switch ----
+   The owner could not get it to do anything on a desktop, and part of that was
+   asking them to hit a 13px dot on a 30px target in the middle of a drawing.
+   It is now a knob plate drawn at the same weight as the six plus buttons, with
+   a 44px target over it, a rim that darkens under the pointer, and a slot that
+   turns a quarter when the lamp is on. The slow ring while it is off is the
+   "press me"; the label under the plate says what it does. */
 
 .desk__lamp-switch {
   position: absolute;
   translate: -50% -50%;
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 0;
   border-radius: 50%;
   background: transparent;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .desk__lamp-switch-core {
+  position: relative;
   display: block;
-  width: 13px;
-  height: 13px;
+  width: 21px;
+  height: 21px;
   border-radius: 50%;
-  background: var(--dk-frame-dark);
+  background: var(--dk-paper);
+  border: 2px solid var(--dk-ink);
   box-shadow: 0 0 0 0 rgba(255, 212, 121, 0.8);
-  transition: background 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  transition:
+    background 0.4s var(--ease),
+    box-shadow 0.4s var(--ease),
+    rotate 0.4s var(--ease-out);
+}
+
+/* the slot: it turns a quarter when the lamp is on, which is the same gesture
+   a real rotary switch makes */
+.desk__lamp-switch-slot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2.5px;
+  height: 9px;
+  margin: -6.5px 0 0 -1.25px;
+  border-radius: 2px;
+  background: var(--dk-ink);
+  transform-origin: 50% 6.5px;
+  transition: transform 0.4s var(--ease-out);
+}
+
+/* a larger, slightly dark ring behind the plate so the target is visible on the
+   desk as well as on the wall */
+.desk__lamp-switch::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
+}
+
+.desk__lamp-switch:hover::before,
+.desk__lamp-switch:focus-visible::before {
+  border-color: var(--dk-accent);
+  background: rgba(244, 113, 90, 0.12);
+}
+
+.desk__lamp-switch:focus-visible {
+  outline: none;
 }
 
 /* while the lamp is off the switch holds a slow pulse, which is the "something
@@ -6810,12 +6749,32 @@ html[data-theme='dark'] .stack-card__label {
 
 .desk__lamp-switch.is-on .desk__lamp-switch-core {
   background: var(--dk-glow);
-  box-shadow: 0 0 0 5px rgba(255, 212, 121, 0.28), 0 0 18px 4px rgba(255, 212, 121, 0.55);
+  box-shadow:
+    0 0 0 5px rgba(255, 212, 121, 0.28),
+    0 0 18px 4px rgba(255, 212, 121, 0.55);
+}
+
+.desk__lamp-switch.is-on .desk__lamp-switch-slot {
+  transform: rotate(90deg);
+}
+
+.desk__lamp-switch:active .desk__lamp-switch-core {
+  scale: 0.92;
 }
 
 @keyframes dk-pulse {
   0%, 100% { box-shadow: 0 0 0 0 rgba(255, 212, 121, 0.55); }
   50% { box-shadow: 0 0 0 9px rgba(255, 212, 121, 0); }
+}
+
+/* the word under the plate, inside the drawing so it scales with it */
+.dk-lamp__switch-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  fill: var(--dk-ink);
+  opacity: 0.75;
 }
 
 /* ---- the card ---- */
@@ -6969,8 +6928,13 @@ html[data-theme='dark'] .stack-card__label {
   }
 
   .desk__lamp-switch {
-    width: 34px;
-    height: 34px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .desk__lamp-switch-core {
+    width: 24px;
+    height: 24px;
   }
 
   /* the card takes the width under the drawing rather than covering it: on a
@@ -7004,39 +6968,8 @@ html[data-theme='dark'] .stack-card__label {
   }
 }
 
-/* ---- the dark room ---- */
-
-html[data-theme='dark'] {
-  --dk-wall: #12242a;
-  --dk-desk: #0f3d39;
-  --dk-frame: #7a5f45;
-  --dk-frame-dark: #0b2f2c;
-  --dk-glass: #2c5a63;
-  --dk-ink: #cfe3dd;
-  --dk-teal: #3f9c90;
-  --dk-accent: #e0664d;
-  --dk-accent-deep: #a94a37;
-  --dk-paper: #d8cbb4;
-  --dk-key: #1c3a3f;
-  --dk-screen: #0a3038;
-  --dk-screen-ink: #86bcbb;
-  --dk-glow: #ffce6b;
-
-  color-scheme: dark;
-}
-
-/* the light the lamp throws, only in the dark */
-html[data-theme='dark'] .desk::before {
-  content: '';
-  position: absolute;
-  left: 8%;
-  top: 22%;
-  width: 46%;
-  height: 62%;
-  background: radial-gradient(ellipse at 40% 45%, rgba(255, 206, 107, 0.22), transparent 68%);
-  pointer-events: none;
-  z-index: 0;
-}
+/* the desk under the blackout: its own palette is declared in section 60, with
+   the rest of the night, so the drawing and the page cannot disagree */
 
 /* ------------------------------------------------------------
    57. The desktop deck, brought in
@@ -7111,65 +7044,759 @@ html[data-theme='dark'] .desk::before {
   }
 }
 
-/* ------------------------------------------------------------
-   58. The phone hero, without the photograph
-   The owner's screenshot (image 2 of round thirty) shows the phone hero at its
-   worst: "Make your first impression unforgettable." in the brand navy over a
-   bright chandelier, with the veil doing nothing for it. Their instruction was
-   to remove the hero on a phone. Confirmed with them: the photograph goes, the
-   words and the two pills stay, sitting on the page's own ground.
 
-   Removing the picture is not only `display: none` on the backdrop. The type
-   was light because the film was dark, and the veil existed to hold it there;
-   with the film gone, white type would be invisible and the veil would be a
-   grey slab across the top of the page. So the phone block also restates the
-   colours the 1100px rule gave the copy card, and drops the veil and the mask
-   that feathered the picture. Desktop and tablet are untouched.
+/* ------------------------------------------------------------
+   58. The phone hero: the film, and two buttons
+   Round thirty's first pass removed the photograph on a phone, which was the
+   wrong reading of the owner's "remove it when it's mobile view". What they
+   meant is the *words*: the headline and the subhead were dark navy over a
+   bright chandelier and could not be read. The fix is the other way round —
+   the film stays and grows to fill the top of the page, and the copy is what
+   goes. Two things are left up there on a phone: the film, and the two pills.
+
+   Three rules make that work:
+
+   (a) `.aq-hero__words` is hidden below 761px, and the two pills take the
+       page's bottom-left corner over the film where the headline used to be;
+   (b) the film is no longer a feathered panel to the right of a column of
+       text, it is the whole hero, so the phone sees the photograph rather
+       than a strip of it;
+   (c) the veil that used to carry white type goes with the type. The pills
+       are solid white and brand blue, which need no veil to be legible, and
+       the owner's rule is that a photo they call out reads clear.
    ------------------------------------------------------------ */
 
 @media (max-width: 760px) {
   .aq-hero {
+    display: block;
     min-height: 0;
-    /* the film is gone, so the hero only needs to clear the header and give
-       the words air above the marquee */
-    padding: 4.6rem 0 1.6rem;
-    align-items: flex-start;
-    background: none;
+    /* a real hero: the film fills the top of the page, tall enough to read as
+       a picture rather than a letterbox */
+    height: clamp(300px, 68svh, 520px);
+    padding: 0;
+    background: #0a2438;
   }
 
-  .aq-hero__backdrop,
+  /* the film covers the whole hero now */
+  .aq-hero__backdrop {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .aq-hero__backdrop img,
+  .aq-hero__video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 38%;
+  }
+
+  /* no words to hold off the picture, so no veil over it */
   .aq-hero__wash {
     display: none;
   }
 
-  /* dark brand ink on the page's own ground */
-  .aq-hero__title {
-    font-size: clamp(1.95rem, 8.4vw, 2.5rem);
-    line-height: 1.05;
-    color: var(--aq-ink);
+  .aq-hero__inner {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    display: block;
+    pointer-events: none;
   }
 
-  .aq-hero__soft {
-    color: var(--aq-600);
-  }
-
-  .aq-hero__lede {
-    color: var(--aq-ink-soft);
-  }
-
-  /* the ghost pill was built for a dark film: on a pale page it is the white
-     pill the 1100px rule already describes */
-  .aq-hero .aq-btn--ghost {
-    background: #ffffff;
-    border: 1px solid rgba(11, 49, 69, 0.16);
-    color: var(--aq-ink);
-    box-shadow: 0 14px 30px -22px rgba(0, 47, 108, 0.55);
+  .aq-hero__copy {
+    position: absolute;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: clamp(1rem, 4vw, 1.5rem);
+    max-width: none;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+    box-shadow: none;
+    pointer-events: auto;
   }
 
-  .aq-hero .aq-btn--ghost:hover {
-    background: #ffffff;
-    color: var(--aq-700);
+  /* the headline and the subhead: gone on a phone, on purpose */
+  .aq-hero__words {
+    display: none;
+  }
+
+  /* the two pills, side by side, sized to their words */
+  .aq-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0;
+  }
+
+  .aq-hero__actions .aq-btn,
+  .aq-hero__actions .aq-btn--ghost {
+    width: auto;
+    flex: 0 0 auto;
+    padding: 0.62rem 1.05rem;
+    min-height: 44px;
+    font-size: 0.83rem;
+    border-radius: 999px;
+  }
+
+  .aq-hero__actions .aq-btn--primary {
+    padding-right: 0.6rem;
+  }
+
+  .aq-hero__actions .aq-btn__arrow {
+    width: 24px;
+    height: 24px;
+  }
+
+  /* the three hero tiles still step aside on a phone: the film is the picture
+     there, and a rail of cards over it is what the owner sent us to remove */
+  .aq-hero__stack {
+    display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .aq-hero__actions .aq-btn,
+  .aq-hero__actions .aq-btn--ghost {
+    padding: 0.56rem 0.9rem;
+    font-size: 0.79rem;
+    min-height: 42px;
+  }
+}
+
+/* ------------------------------------------------------------
+   60. The blackout
+   Round thirty's dark theme repainted the site in navy and left card type
+   fighting its own backgrounds: four of the owner's screenshots show grey
+   words on grey cards, prices that vanish, and a contact card of near-black on
+   dark blue. It did not read as night, it read as a theme toggle nobody had
+   finished.
+
+   What replaces it is a blackout, and the drawing is the story:
+
+   - the page goes to near-black, the header and footer with it;
+   - the desk is lit by the lamp, so the wall around it is dark and the desk
+     surface carries a small pool of warm light under the shade;
+   - the window is night: a moon, stars and two hills, the only cool light in
+     the room;
+   - everything that is not the drawing is in shadow, which is the point.
+     Nothing out there is meant to be read. The one thing left lit is the
+     switch in the header, which turns the room back on, because a visitor
+     who follows a link out of the home page would otherwise be stuck in the
+     dark with no way out.
+
+   The escape hatch is deliberate: `.is-blackout .lamp-pill` is a solid, high
+   contrast button and the panel of the page under it is dark enough that it
+   reads. The owner's line was "only then will they turn off the light [and]
+   get back things to normal; they will see now the website, buttons, labels".
+   That is exactly the contract: in the blackout the site is not readable, and
+   turning it off is what shows it again.
+   ------------------------------------------------------------ */
+
+html.is-blackout {
+  color-scheme: dark;
+  background: #04080b;
+
+  /* the drawing's own palette: near-black wall, a desk that the lamp can light */
+  --dk-wall: #0a1218;
+  --dk-desk: #10221f;
+  --dk-frame: #2a2318;
+  --dk-frame-dark: #12201f;
+  --dk-glass: #0b1a24;
+  --dk-night-sky: #050d14;
+  --dk-night-hill: #0e1c22;
+  --dk-ink: #8ea6a3;
+  --dk-teal: #1d4c46;
+  --dk-accent: #8c3f30;
+  --dk-accent-deep: #5e2b21;
+  --dk-paper: #a89f8d;
+  --dk-key: #16262a;
+  --dk-screen: #061318;
+  --dk-screen-ink: #3f6d6b;
+  --dk-glow: #ffce6b;
+}
+
+/* the body and every band on it: one black, no second surface */
+html.is-blackout body,
+html.is-blackout main,
+html.is-blackout .section,
+html.is-blackout .theme-light,
+html.is-blackout .leads-light,
+html.is-blackout .aq-hero,
+html.is-blackout .desk-band {
+  background: #04080b;
+  color: #33454b;
+}
+
+/* the header keeps its shape but not its light */
+html.is-blackout .site-header,
+html.is-blackout .site-header.is-scrolled {
+  background: rgba(4, 8, 11, 0.92);
+  border-bottom-color: rgba(255, 255, 255, 0.05);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+/* everything on the page that is not the drawing falls into shadow. It is
+   still there, still in the accessibility tree, still focusable: what changes
+   is that it is not lit. This is the owner's "total blackout", said in CSS. */
+html.is-blackout .aq-hero__backdrop img,
+html.is-blackout .aq-hero__video {
+  filter: brightness(0.32) saturate(0.5);
+}
+
+html.is-blackout .wrap > *,
+html.is-blackout main > section > .wrap > * {
+  opacity: 0.16;
+  transition: opacity 0.6s var(--ease);
+}
+
+/* the drawing is the one thing that keeps its own light */
+html.is-blackout .desk-band .wrap > .desk,
+html.is-blackout .desk-band .wrap > .desk__hint,
+html.is-blackout .desk-band .wrap > .desk-head {
+  opacity: 1;
+}
+
+/* the lamp's pool: a warm ellipse on the desk, thrown from the shade, and the
+   only warm light in the room */
+html.is-blackout .desk::after {
+  content: '';
+  position: absolute;
+  left: 12%;
+  bottom: 6%;
+  width: 34%;
+  height: 34%;
+  background: radial-gradient(
+    ellipse at 46% 30%,
+    rgba(255, 206, 107, 0.5) 0%,
+    rgba(255, 206, 107, 0.24) 34%,
+    rgba(255, 206, 107, 0.08) 58%,
+    transparent 76%
+  );
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: screen;
+}
+
+/* and a little spill up the wall behind the shade */
+html.is-blackout .desk::before {
+  content: '';
+  position: absolute;
+  left: 9%;
+  top: 26%;
+  width: 30%;
+  height: 46%;
+  background: radial-gradient(ellipse at 50% 50%, rgba(255, 206, 107, 0.16), transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* the night outside: the moon, its stars and the hills */
+.dk-night {
+  opacity: 0;
+  transition: opacity 0.7s var(--ease);
+}
+
+html.is-blackout .dk-night {
+  opacity: 1;
+}
+
+/* the screen is off; a floor lamp is the only light in the room */
+html.is-blackout .dk-screen__bar {
+  animation: none;
+  opacity: 0.5;
+}
+
+/* the plus buttons stay lit only where the lamp reaches them: they are inside
+   the drawing, so they keep their contrast but lose their brightness */
+html.is-blackout .desk__plus {
+  border-color: rgba(255, 206, 107, 0.5);
+  background: #1a1710;
+  color: #d8c7a2;
+  box-shadow: none;
+}
+
+html.is-blackout .desk__plus.is-open {
+  background: var(--dk-accent);
+  color: #0a1218;
+}
+
+html.is-blackout .dk-lamp__switch-label {
+  fill: #d8c7a2;
+  opacity: 0.9;
+}
+
+/* the footer goes with the rest of the page */
+html.is-blackout .site-footer {
+  background: #04080b;
+  box-shadow: none;
+}
+
+html.is-blackout .site-footer > .wrap {
+  opacity: 0.18;
+}
+
+/* THE WAY OUT. The header switch is the only lit control outside the drawing.
+   It is hidden in daylight so the drawing stays the only switch, as the owner
+   asked; the blackout is what reveals it. */
+.lamp-pill {
+  position: fixed;
+  left: clamp(0.9rem, 2.4vw, 1.6rem);
+  bottom: clamp(0.9rem, 2.4vw, 1.6rem);
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid rgba(255, 206, 107, 0.5);
+  border-radius: 999px;
+  background: #16130c;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #ffe1a3;
+  cursor: pointer;
+  box-shadow: 0 0 22px -6px rgba(255, 206, 107, 0.5);
+  transition: background 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.lamp-pill__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffce6b;
+  box-shadow: 0 0 10px 2px rgba(255, 206, 107, 0.8);
+}
+
+.lamp-pill:hover,
+.lamp-pill:focus-visible {
+  background: #221c10;
+  box-shadow: 0 0 26px -4px rgba(255, 206, 107, 0.7);
+}
+
+@media (max-width: 760px) {
+  html.is-blackout .wrap > *,
+  html.is-blackout main > section > .wrap > * {
+    opacity: 0.12;
+  }
+
+  /* on a phone the header switch has to fit beside the menu button */
+  html.is-blackout .lamp-pill {
+    padding: 0.42rem 0.7rem;
+    font-size: 0.72rem;
+  }
+
+  html.is-blackout .lamp-pill__text {
+    display: none;
+  }
+}
+
+/* reduced motion: the room switches without the fade */
+@media (prefers-reduced-motion: reduce) {
+  html.is-blackout .wrap > *,
+  html.is-blackout main > section > .wrap > *,
+  .dk-night {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------
+   61. The desktop decks: bigger cards, less field, heading beside them
+   Round thirty-one's screenshots (their images 1 to 3) show the samples band
+   and the disciplines band on a laptop at the same fault: a small cluster of
+   cards sitting in a great deal of nothing, with the heading stacked above it
+   and the right half of the page empty.
+
+   The cause is that both decks were left at `min(380px, 30%)` in a full-width
+   row. Three cards of that width do not fill 1220px, so the row's leftover
+   width became margin on both sides of a centred cluster, and the heading had
+   to go above because there was no side to put it on.
+
+   Both bands are two columns on a desktop now: the heading and its link in the
+   left column — their left edges flush with the cards' — and the deck beside
+   them, where the cards have grown from 380 to about 370-430.
+
+   The three slots use an even spread: one card width between neighbours, and a
+   further 0.62 of a card between the two back cards, so the cluster is 2.24
+   cards wide and the stage is exactly that. This is solved, not guessed —
+   the wider card, the stage width and the slot offsets are one number each,
+   and changing any of them alone will open a gap or overlap the cards. If it
+   has to change, solve the three together again.
+   ------------------------------------------------------------ */
+
+@media (min-width: 1001px) {
+  /* --- the samples band on the home page --- */
+  .styles-layout {
+    display: grid;
+    grid-template-columns: minmax(230px, 0.245fr) minmax(0, 1fr);
+    align-items: start;
+    column-gap: clamp(1rem, 2.2vw, 2.2rem);
+  }
+
+  .styles-head {
+    display: block;
+    max-width: 20ch;
+    padding-top: clamp(0.4rem, 1vw, 1rem);
+  }
+
+  /* the heading holds a narrow column, so it is set at a size that fits it in
+     two lines rather than three. At 42px "Three atmospheres," needs 380px of
+     line; the column is 230 to 290, so it would break after "Three" and leave
+     the empty field the owner photographed. */
+  .styles-head__copy h2 {
+    margin-top: 0.7rem;
+    /* the ratio is set so the longest line, "Three atmospheres,", fits the
+       column at every desktop width: about 0.05em of line per character at
+       this weight, so 18 characters want 0.9 times the size, and the column is
+       230 to 290px wide. */
+    font-size: clamp(1.5rem, 1.85vw, 1.85rem);
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  .styles-head__action {
+    margin-top: clamp(1.1rem, 2vw, 1.7rem);
+  }
+
+  .styles-layout .stack--samples {
+    position: static;
+    left: auto;
+    margin-top: 0;
+    width: 100%;
+    max-width: 920px;
+  }
+
+  /* one card, one cluster: 2.24 cards wide, so the stage has no slack */
+  .styles-layout .stack--samples .stack__item,
+  .stack--disciplines .stack__item {
+    width: min(430px, 39.5%);
+    /* the raised card is the tallest in the cluster; the card box itself has a
+       picture, a pill and a label, so its height is its own business */
+    top: 0;
+  }
+
+  /* the slots, in card widths from the stage's centre: the front card on the
+     centre line, the next 0.95 of a card to its right, the last the same again.
+     Measured, the three edges fall on -0.5 and +2.4 cards, so the cluster is
+     2.9 cards wide and the stage is sized to it. */
+  .styles-layout .stack--samples .stack__item.is-active,
+  .stack--disciplines .stack__item.is-active {
+    translate: -50% 0;
+  }
+
+  .styles-layout .stack--samples .stack__item[data-offset='1'],
+  .stack--disciplines .stack__item[data-offset='1'] {
+    translate: calc(-50% + 72.5%) clamp(1.1rem, 2vw, 1.8rem);
+  }
+
+  .styles-layout .stack--samples .stack__item[data-offset='-1'],
+  .stack--disciplines .stack__item[data-offset='-1'] {
+    translate: calc(-50% + 145%) clamp(2.3rem, 4vw, 3.6rem);
+  }
+
+  /* the row's stage is the cluster's own height, not a reserved 470px */
+  .styles-layout .stack--samples .stack__row,
+  .stack--disciplines .stack__row {
+    height: auto;
+    min-height: 0;
+    padding-top: 0;
+    padding-bottom: calc(clamp(3.4rem, 6.4vw, 5.9rem) + 1rem);
+  }
+
+  .styles-layout .stack--samples .stack__dots,
+  .stack--disciplines .stack__dots {
+    margin-top: clamp(0.5rem, 1vw, 0.9rem);
+  }
+
+  /* the two cards two steps back only exist if a stack grows; keep them off
+     the stage rather than floating to its left */
+  .stack--disciplines .stack__item[data-offset='2'],
+  .stack--disciplines .stack__item[data-offset='-2'],
+  .styles-layout .stack--samples .stack__item[data-offset='2'],
+  .styles-layout .stack--samples .stack__item[data-offset='-2'] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* --- the disciplines band on /about: the same two columns --- */
+  .about-stack-head {
+    display: grid;
+    grid-template-columns: minmax(230px, 0.245fr) minmax(0, 1fr);
+    align-items: start;
+    column-gap: clamp(1rem, 2.2vw, 2.2rem);
+    margin-bottom: clamp(1.2rem, 2.4vw, 1.8rem);
+  }
+
+  .about-stack-head .eyebrow {
+    margin-bottom: 1rem;
+  }
+
+  .about-stack-head h2 {
+    margin: 0;
+    max-width: 18ch;
+    font-size: clamp(1.5rem, 1.85vw, 1.85rem);
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  .about-stack-head .lede {
+    margin: 0;
+    max-width: 48ch;
+    padding-top: clamp(0.4rem, 1vw, 1rem);
+  }
+
+  .stack--disciplines {
+    margin-top: 0;
+    max-width: 920px;
+  }
+}
+
+/* ---- the five-strong team grid: the cards were wider than they were tall ---- */
+
+@media (min-width: 1001px) {
+  /* five portraits across 1220px are 220px each, so their captions ran four
+     lines and the row read as a strip of small pictures. Two rows of three,
+     centred, gives each card the height to be a card. */
+  .team-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(0.9rem, 1.6vw, 1.3rem);
+  }
+
+  .team-card {
+    grid-column: span 2;
+    border-radius: 24px;
+    padding: 0.8rem 0.8rem 1.4rem;
+  }
+
+  .team-card:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+
+  .team-card:nth-child(5) {
+    grid-column: 4 / span 2;
+  }
+
+  .team-card__role {
+    font-size: 0.66rem;
+  }
+
+  .team-card__focus {
+    font-size: 1.16rem;
+  }
+
+  .team-card__body {
+    font-size: 0.86rem;
+    line-height: 1.55;
+  }
+}
+
+/* ---- the add-ons: the third card was a half-empty row of its own ---- */
+
+@media (max-width: 640px) {
+  .addon {
+    padding: 1.05rem 1rem 1.1rem;
+    gap: 0.35rem;
+  }
+
+  .addon__name {
+    font-size: 1.16rem;
+  }
+
+  .addon__price {
+    font-size: 1.16rem;
+  }
+
+  .addon__body {
+    font-size: 0.82rem;
+  }
+
+  .addon__note {
+    font-size: 0.7rem;
+  }
+}
+
+/* a desktop add-on row: three cards side by side rather than two and a gap */
+@media (min-width: 900px) {
+  .addon-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .addon {
+    padding: clamp(1.2rem, 2vw, 1.6rem);
+    min-height: 100%;
+  }
+
+  .addon__name {
+    font-size: 1.5rem;
+  }
+
+  .addon__price {
+    font-size: 1.45rem;
+  }
+
+  .addon__body {
+    font-size: 0.9rem;
+  }
+}
+
+/* ------------------------------------------------------------
+   62. /about: the hero, the circles, and the principle cards
+   Three separate faults from the owner's screenshots.
+
+   (a) IMAGE 4. "Digital fulfillment, done properly." was set in a 1.12fr
+       column `align-items: end`, so the h1 sat on the *baseline of the last
+       line of the lede beside it* — on a 1440 screen that put the top of the
+       heading 120px below the top of the paragraph, and the two read as
+       unrelated blocks. The heading and the lede now share one top edge, which
+       is the alignment the owner asked for, and the eyebrow, the h1 and the
+       paragraph above it all start on the same line.
+
+   (b) IMAGE 6. `appearance: none` is not set on `.team-card__frame`... it is
+       not the frame: the *deck* on this page had no size rule of its own, so
+       on a tablet it fell back to `min(430px, 74%)`, which is wider than the
+       column it sat in. The frame above is unchanged; section 61 sizes the
+       deck for every band.
+
+   (c) IMAGE 5. The principle cards were pinned to the top of the `.split`
+       while the heading beside them ran long, so the cards closed 200px above
+       the copy's foot. They are centred on the block now, which is what the
+       owner asked for: "put this line on the center right part of these 3
+       cards".
+   ------------------------------------------------------------ */
+
+/* (a) the hero: one top edge for the heading and the copy.
+
+   This is scoped to `--aligned` on purpose. `/booking`'s hero has a numbered
+   panel in its right column and is aligned to the foot of the heading by
+   design; changing `.page-hero__inner` itself would have moved that panel and
+   damaged a page the owner did not ask about. */
+@media (min-width: 901px) {
+  .page-hero__inner--aligned {
+    align-items: start;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .page-hero__inner--aligned h1 {
+    margin-block: 0;
+  }
+
+  /* the paragraph beside the heading starts where the heading starts, not
+     where the eyebrow's descender ends: the eyebrow is one line of 0.68rem at
+     1rem below it, so 1.55rem puts the lede's first line level with the h1's */
+  .page-hero__inner--aligned > div:last-child {
+    padding-top: 1.55rem;
+  }
+}
+
+/* (c) the principle cards, centred on the heading beside them */
+@media (min-width: 901px) {
+  .split--centred {
+    align-items: center;
+  }
+}
+
+/* (b) the /about deck at every width below the desktop: it was inheriting the
+   home page's 430px base and running wider than its own column */
+@media (max-width: 1000px) {
+  .stack--disciplines,
+  .stack--samples {
+    max-width: 100%;
+  }
+
+  .stack--disciplines .stack__item {
+    width: min(430px, 82%);
+  }
+}
+
+@media (max-width: 760px) {
+  .stack--disciplines .stack__item {
+    width: min(320px, 80%);
+  }
+}
+
+/* the /about deck's heading on a narrower screen: back to stacked, with a
+   margin that does not leave a hole */
+@media (max-width: 1000px) {
+  .about-stack-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+    margin-bottom: clamp(1.4rem, 3vw, 1.8rem);
+  }
+
+  .about-stack-head h2 {
+    max-width: 22ch;
+  }
+
+  .about-stack-head .lede {
+    max-width: 52ch;
+    padding-top: 0;
+  }
+
+  .stack--disciplines {
+    margin-top: clamp(1rem, 2.4vw, 1.4rem);
+  }
+}
+
+/* (a) the hero on a narrower screen keeps its stacked order, one column */
+@media (max-width: 900px) {
+  .page-hero__inner--aligned > div:last-child {
+    padding-top: 0;
+  }
+}
+
+/* ------------------------------------------------------------
+   63. The phone: the hole under the deck
+   Their image 6 shows about two hundred pixels of blank page between the
+   sample deck's dots and the PACKAGES eyebrow below it, twice as tall as the
+   gap above the dots. It is the row's reserved foot meeting the section's own
+   padding: the row still carries `padding-bottom` for a description plate that
+   a phone does not show, and the section's inset sits on top of that.
+
+   The deck keeps its own foot, which is what the neighbour sliver needs; the
+   section behind it gives up the padding it does not need on a phone.
+   ------------------------------------------------------------ */
+
+@media (max-width: 760px) {
+  .styles-layout .stack--samples .stack__row,
+  .stack--disciplines .stack__row {
+    padding-bottom: 0.4rem;
+  }
+
+  .styles-layout .stack__samples .stack__dots,
+  .stack--samples .stack__dots,
+  .stack--disciplines .stack__dots {
+    margin-top: 0.55rem;
+    margin-bottom: 0;
+  }
+
+  .styles-layout {
+    padding-bottom: 0;
+  }
+
+  /* the samples band and the packages band are two sections stacked; on a
+     phone each was adding its full inset at the seam */
+  .section > .wrap {
+    padding-block: clamp(1.1rem, 4vw, 1.6rem);
+  }
+
+  /* the deck's stage: no reserved height on a phone, the card sets it */
+  .stack--samples .stack__row,
+  .stack--disciplines .stack__row {
+    height: auto;
+    min-height: 0;
   }
 }

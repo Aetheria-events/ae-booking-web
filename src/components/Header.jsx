@@ -75,7 +75,12 @@ export default function Header() {
         </div>
       </header>
 
-      <div id="mobile-nav" className={`mobile-nav ${open ? 'is-open' : ''}`} aria-hidden={!open} inert={!open}>
+      <div
+        id="mobile-nav"
+        className={`mobile-nav ${open ? 'is-open' : ''}`}
+        aria-hidden={!open}
+        inert={!open}
+      >
         <nav aria-label="Mobile">
           <ul className="mobile-nav__list">
             {nav.map((item, index) => (
