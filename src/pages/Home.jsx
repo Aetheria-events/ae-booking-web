@@ -172,7 +172,6 @@ export default function Home() {
 
         <div className="wrap aq-hero__inner">
           <div className="aq-hero__copy">
-            <p className="aq-eyebrow">Aetheria Events · Philippines</p>
             <h1 className="aq-hero__title">
               Make your
               <br />
