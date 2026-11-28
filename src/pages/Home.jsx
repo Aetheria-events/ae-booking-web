@@ -119,7 +119,7 @@ function useHeroVideo() {
     showHeroVideo: enabled,
     heroSrc: src,
     heroReady: ready,
-    onHeroCanPlay: () => setReady(true),
+    onHeroPlaying: () => setReady(true),
   };
 }
 
@@ -130,7 +130,7 @@ export default function Home() {
   );
 
   const { notify } = useToast();
-  const { showHeroVideo, heroSrc, heroReady, onHeroCanPlay } = useHeroVideo();
+  const { showHeroVideo, heroSrc, heroReady, onHeroPlaying } = useHeroVideo();
 
   const saveSampleDate = () => {
     downloadCalendar({
@@ -169,7 +169,7 @@ export default function Home() {
               disablePictureInPicture
               preload="auto"
               tabIndex={-1}
-              onCanPlay={onHeroCanPlay}
+              onPlaying={onHeroPlaying}
             />
           )}
         </div>
