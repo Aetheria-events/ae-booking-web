@@ -316,7 +316,7 @@ Each of these cost real time. None is hypothetical.
 
   **`image-1.png` replaced by `lilyimg.png`.** The "Milestones · Premium" card (The Blush Hour) was showing the wedding couple, not the debut photograph, so the card's words and its picture disagreed. It is now `sample-birthday.webp`, a 4:5 crop of the owner's `lilyimg.png` (1910 by 2240, centre crop to 1792 by 2240, resized to 1440 by 1800), `object-position: center 18%` so the face and the crown stay in frame when the card crops to 4:5.1. The alt text names a debut celebrant now.
 
-  **`image-2.png` replaced by `footerae.jpg`.** The invitation footer's drawn logo is replaced by the photographed letterpress card, `footer-paper.webp` (1400 by 788, 51 KB, cropped to 16:9 from the 2752 by 1536 original), shown inside the page measure with a 22px radius and no overlay. The line beneath it says "A page like this · Create yours" on purpose: the photograph already reads "Powered by Aetheria Events", and printing the same words under it read as a mistake.
+  **`image-2.png` -> `footerae.jpg` (reversed in round twenty-two).** Round twenty read the filename too literally and put the letterpress card at the foot of the sample invitation. The owner rejected it, so that is gone: the invitation footer is the drawn logo, the venue line and `Powered by Aetheria Events · Create yours` again, `footer-paper.webp` is deleted, and `.event-credit` no longer exists. The card's real home is the home page's manifesto band, see round twenty-two below.
 
 - Round twenty-one, the invitation hero rebuilt to the owner's reference.
 
@@ -334,7 +334,7 @@ Each of these cost real time. None is hypothetical.
 
   **The home page's manifesto band now carries the letterpress card.** The guest-with-a-phone photograph is out; `src/assets/manifesto-wordmark.webp` is in, a 2.5:1 crop of the owner's `footerae.jpg` (2000 by 800, 86 KB), cut so the wordmark and its laurel sit whole and the blurred strip at the top is gone. The band's own frame changed to match: `aspect-ratio: 2000 / 800` with the `max-height: 460px` clamp removed, because clamping the height made `object-fit: cover` eat the mark at desktop widths. The mobile frame stays 16:9 with `object-position: 66% 50%`, which a phone proof confirms keeps the whole mark inside the frame.
 
-  For the record: `footerae.jpg` is now used twice, here and as the credit at the foot of the sample invitation (round twenty). That is deliberate, not a leftover.
+  **The letterpress card belongs here and nowhere else.** Round twenty had also put it in the sample invitation's footer, reading the owner's filename too literally; the owner asked for it to come out ("why did u put the credit footer in the sample invitation page? remove it"), and it did. `src/assets/footer-paper.webp` is deleted along with the `.event-credit` rules, and `EventDemo.jsx` no longer imports the photograph at all.
 
   `manifesto-hands.webp` is deleted; nothing else used it.
 
