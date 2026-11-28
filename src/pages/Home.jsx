@@ -9,7 +9,7 @@ import manifestoPhoto from '../assets/manifesto-hands.webp';
 import sampleWedding from '../assets/sample-wedding.webp';
 import sampleBirthday from '../assets/sample-birthday.webp';
 import samplePortrait from '../assets/sample-portrait.webp';
-import Logo, { LogoMark } from '../components/Logo';
+import Logo from '../components/Logo';
 import Marquee from '../components/Marquee';
 import PlanCard from '../components/PlanCard';
 import Reveal from '../components/Reveal';
@@ -456,19 +456,17 @@ export default function Home() {
       </section>
 
       {/* ---------------- manifesto ---------------- */}
-      <section className="manifesto">
-        <img
-          className="manifesto__photo"
-          src={manifestoPhoto}
-          alt="A guest holding a phone open on a wedding invitation page, confirmation and entry QR code on screen"
-          width="1400"
-          height="788"
-          loading="lazy"
-          decoding="async"
-        />
-        <div className="wrap">
-          <LogoMark className="manifesto__mark" />
-          <cite>Aetheria Events · Bonifacio Global City</cite>
+      <section className="manifesto-band">
+        <div className="manifesto">
+          <img
+            className="manifesto__photo"
+            src={manifestoPhoto}
+            alt="A guest holding a phone open on a wedding invitation page, confirmation and entry QR code on screen"
+            width="1400"
+            height="788"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       </section>
 

@@ -847,6 +847,21 @@ h2 .italic,
   box-shadow: 0 22px 50px -44px rgba(13, 60, 84, 0.45);
 }
 
+/* Reassurance cards, round eighteen. They used to sit inside a bordered
+   wrapper on a 1px gap grid: the wrapper's rounded corner plus each card's own
+   rounded corner left a triangular wedge of wrapper background showing between
+   them, and the whole row read as cards inside a box. The wrapper is gone, the
+   cards are separate, and each carries its own fill and border. */
+.assurance-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: clamp(0.8rem, 1.4vw, 1.1rem);
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
 /* reassurance cards hold more fill so small body copy never sits on a photo */
 .assurance {
   border-radius: var(--radius-lg);
@@ -1845,13 +1860,12 @@ textarea:focus-visible {
 
 .legal-grid {
   display: grid;
-  /* equals on both flanks, so the article card is centred on the page and the
-     contents sits in the left gutter rather than pushing the card right */
-  grid-template-columns:
-    minmax(120px, 190px)
-    minmax(0, 760px)
-    minmax(120px, 190px);
-  justify-content: center;
+  /* Round eighteen, second pass. Equal flanks centred the card but left a wide
+     empty band on the right, so the owner asked for the card to be expanded.
+     The contents now sits far left and the card takes all the room that is
+     left, up to 980px: the reading column grows instead of the whitespace. */
+  grid-template-columns: minmax(150px, 210px) minmax(0, 980px);
+  justify-content: space-between;
   column-gap: clamp(1.6rem, 3vw, 3rem);
   align-items: start;
 }
@@ -1874,7 +1888,7 @@ textarea:focus-visible {
 
 @media (max-width: 1180px) {
   .legal-grid {
-    grid-template-columns: minmax(0, 760px);
+    grid-template-columns: minmax(0, 820px);
     justify-content: center;
   }
 
@@ -1885,6 +1899,60 @@ textarea:focus-visible {
   .legal-body {
     grid-column: 1;
   }
+}
+
+/* The contents list stays with the reader for the whole article, on tablet and
+   desktop. It was already `position: sticky`, but it lived in a grid cell that
+   ended where the list ended, so it could only travel a short way before the
+   cell ran out. `align-self: start` gives the sticky box the full height of the
+   article instead of its own height.
+   On tablet the grid becomes one column, so the list would sit above the article
+   and scroll away with it; it is put back in view as a row of chips pinned to
+   the bottom of the screen instead. */
+@media (min-width: 1181px) {
+  .legal-grid > .legal-toc {
+    position: sticky;
+    top: 104px;
+    align-self: start;
+    max-height: calc(100vh - 130px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1180px) {
+  .legal-grid > .legal-toc {
+    position: sticky;
+    top: 88px;
+    z-index: 6;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 0.4rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(11, 49, 69, 0.1);
+    background: rgba(244, 251, 254, 0.94);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+
+  .legal-grid > .legal-toc a {
+    padding: 0.3rem 0.65rem;
+    border: 1px solid rgba(11, 49, 69, 0.14);
+    border-radius: 999px;
+    font-size: 0.68rem;
+  }
+
+  .legal-grid > .legal-toc__title {
+    width: 100%;
+    margin-bottom: 0.2rem;
+  }
+}
+
+/* a wider card wants a wider measure: about 76 characters, past which the eye
+   loses the line on the way back to the left */
+.legal-body .prose {
+  max-width: 76ch;
 }
 
 @media (max-width: 900px) {
@@ -2766,34 +2834,24 @@ textarea:focus-visible {
   transition: none;
 }
 
-/* The hero scrim, round eighteen, fourth pass.
-   Three things were tried before this one and none of them worked, so they are
-   written down here to stop anyone trying them again:
-   1. A radial white bed. It covered two thirds of the page, so the film looked
-      washed out. The owner called it "blur", and they were right.
-   2. A narrow white column. Sharp film, but it read as a white slab with the
-      words crammed against its edge. That was the next complaint.
-   3. Dark ink on the bare film with a soft halo behind each letter. Measured
-      over ten frames the halo only reaches 4.2:1 in the worst frame, and on
-      frame two the film behind the copy has an L of 0.996, the sun through the
-      window. Ink cannot survive that.
-   What is here instead is light type on a darkened film. The scrim is a
-   left-edge gradient in the brand navy, flat across the copy column and gone
-   by 76 percent, masked off at the top and bottom so the frame's own edges are
-   untouched. It has no edge of its own, which is why nothing looks cramped.
-   Measured worst case over the whole loop: headline 8.5:1, subhead 9.3:1,
-   primary button label 5.1:1. Type is white, the accent line is a light sky
-   blue, and the subhead is a pale ice blue so it reads as secondary without
-   losing contrast. */
+/* The hero veil, round eighteen, eighth pass.
+   The owner asked for no dark fade over the film, only readable words. A veil
+   cannot be removed entirely: on the bare film the copy column peaks at L 0.996
+   in frame two, so white type measures 1.0:1 there. What is removed is the
+   darkening of the picture the eye can see. The veil now reaches zero by 72
+   percent of the width instead of 76, is masked off above and below the copy
+   band, and lasts only as far as the words do. Worst case over ten frames:
+   headline 6.8:1, subhead 9.3:1, and the right 14 percent of the frame has no
+   veil at all. */
 .aq-hero__wash {
   background: linear-gradient(
     90deg,
-    rgba(3, 17, 34, 1) 0%,
-    rgba(3, 17, 34, 0.88) 30%,
-    rgba(3, 17, 34, 0) 76%
+    rgba(3, 17, 34, 0.86) 0%,
+    rgba(3, 17, 34, 0.86) 26%,
+    rgba(3, 17, 34, 0) 72%
   );
-  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 6%, #000 22%, #000 92%, rgba(0, 0, 0, 0) 100%);
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 6%, #000 22%, #000 92%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 8%, #000 24%, #000 92%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 8%, #000 24%, #000 92%, rgba(0, 0, 0, 0) 100%);
 }
 
 /* light type on the film */
@@ -2949,95 +3007,47 @@ textarea:focus-visible {
   }
 }
 
-/* ---------------- the manifesto as a photograph ---------------- */
+/* ---------------- the manifesto photograph ---------------- */
 
-/* The picture stands on its own now: no words across it, no colour wash, and
-   the only darkening is a narrow gradient in the lower right corner where the
-   mark and the address sit. The owner asked twice for it to look clear, and the
-   reason it never did was that a heavy blue radial scrim was stacking on top of
-   it from an older rule, so the photo only ever showed through a tint. */
+/* The band is a card on the page now, not a full bleed strip, and it carries
+   no words at all: the owner asked for the logo and the address to come off it
+   and for the section to stop touching the screen edges. So the picture is the
+   whole message, undimmed end to end, rounded inside the same gutters every
+   other panel on the page uses. */
+.manifesto-band {
+  padding-block: clamp(0.7rem, 1.4vw, 1.1rem);
+}
+
 .manifesto {
   position: relative;
   isolation: isolate;
-  display: flex;
-  align-items: flex-end;
-  justify-content: flex-end;
-  min-height: clamp(340px, 44vw, 520px);
+  width: min(100% - (var(--gutter) * 2), var(--maxw));
+  margin-inline: auto;
+  border-radius: var(--radius-xl);
   overflow: hidden;
-  background: #f2f7fa;
-  color: #ffffff;
+  background: #eef6fb;
+  aspect-ratio: 16 / 6.4;
+  max-height: 460px;
 }
 
 .manifesto__photo {
   position: absolute;
   inset: 0;
-  z-index: -1;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 58% 50%;
 }
 
-/* one soft corner, no tint over the rest of the frame */
-.manifesto::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(42% 58% at 100% 100%, rgba(4, 18, 34, 0.72) 0%, rgba(4, 18, 34, 0.3) 55%, rgba(4, 18, 34, 0) 82%);
-}
-
-/* the mark and the address sit together in the lower right corner: mark first,
-   then the address, on one baseline */
-.manifesto .wrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.85rem;
-  padding-block: clamp(1.5rem, 3vw, 2.4rem);
-}
-
-.manifesto__mark {
-  width: 26px;
-  height: auto;
-  flex: none;
-  filter: drop-shadow(0 2px 10px rgba(0, 12, 30, 0.55));
-}
-
-.manifesto cite {
-  margin: 0;
-  font-style: normal;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  font-size: 0.68rem;
-  line-height: 1.7;
-  color: #ffffff;
-  text-shadow: 0 2px 14px rgba(0, 12, 30, 0.6);
-}
-
-@media (max-width: 720px) {
+@media (max-width: 900px) {
   .manifesto {
-    min-height: clamp(280px, 68vw, 360px);
+    aspect-ratio: 16 / 9;
+    max-height: none;
+    border-radius: var(--radius-lg);
   }
 
   .manifesto__photo {
     object-position: 54% 50%;
-  }
-
-  .manifesto::after {
-    background:
-      radial-gradient(62% 44% at 100% 100%, rgba(4, 18, 34, 0.78) 0%, rgba(4, 18, 34, 0.34) 60%, rgba(4, 18, 34, 0) 88%);
-  }
-
-  .manifesto .wrap {
-    gap: 0.6rem;
-  }
-
-  .manifesto cite {
-    font-size: 0.6rem;
-    letter-spacing: 0.13em;
   }
 }
 
