@@ -1,11 +1,12 @@
 {
   "name": "aetheria-events",
   "version": "1.0.0",
-  "description": "Aetheria Events · bespoke event websites and digital experiences.",
+  "description": "Aetheria Events · custom event websites and digital experiences.",
   "main": "index.js",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "smoke": "node scripts/smoke.mjs dist",
     "postbuild": "node scripts/make-sitemap.mjs",
     "preview": "vite preview",
     "build:single": "vite build --config vite.single.config.js",
@@ -30,6 +31,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.1.2",
+    "jsdom": "^31.0.1",
     "vite": "^8.3.5"
   },
   "private": true,

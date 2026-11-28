@@ -18,6 +18,7 @@ import {
   PlanRail,
   StyleRail,
 } from '../components/MobileCards';
+import ProcessFlow from '../components/ProcessFlow';
 import Reveal from '../components/Reveal';
 import SectionHead from '../components/SectionHead';
 import { brand, event, homeFaqs, packages, processSteps } from '../data/site';
