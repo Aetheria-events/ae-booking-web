@@ -5,7 +5,7 @@ import { ArrowRight, Calendar, Clock, Shield, Sparkle, Star, Users } from '../co
 import heroPoster from '../assets/hero-loop-poster.webp';
 import heroLoopSmall from '../assets/hero-loop-854.mp4';
 import heroLoopLarge from '../assets/hero-loop-1280.mp4';
-import manifestoPhoto from '../assets/manifesto-hands.webp';
+import manifestoWordmark from '../assets/manifesto-wordmark.webp';
 import sampleWedding from '../assets/sample-wedding.webp';
 import sampleBirthday from '../assets/sample-birthday.webp';
 import samplePortrait from '../assets/sample-portrait.webp';
@@ -459,12 +459,14 @@ export default function Home() {
       {/* ---------------- manifesto ---------------- */}
       <section className="manifesto-band">
         <div className="manifesto">
+          {/* the owner's own letterpress card, in the band where the guest's
+              phone used to be: the mark itself, on paper, nothing over it */}
           <img
             className="manifesto__photo"
-            src={manifestoPhoto}
-            alt="A guest holding a phone open on a wedding invitation page, confirmation and entry QR code on screen"
-            width="1400"
-            height="788"
+            src={manifestoWordmark}
+            alt="Aetheria Events letterpress wordmark on textured paper"
+            width="2000"
+            height="800"
             loading="lazy"
             decoding="async"
           />

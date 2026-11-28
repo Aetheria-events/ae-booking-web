@@ -209,7 +209,7 @@
    instead put it on the groom's hair and pushed the date into his hand, so
    all three sit together now. */
 /* the monogram is the small ornament above the names in the lockup */
-.event-hero__monogram {
+.event-page .event-hero__monogram {
   margin: 0 0 0.3rem;
   font-size: 0.62rem;
   font-weight: 500;
@@ -222,7 +222,11 @@
 /* the names take the weight the reference gives its monogram, in the same
    light display cut, because an invitation that never names the couple is
    not one */
-.event-hero__names {
+/* Names over a photograph. This must beat `.event-page h1`, which sets the
+   ink navy for the page's own headings; white on white was exactly the
+   failure that shipped in round twenty, so the colour is pinned here and the
+   shadow is doing real work against the glass behind them. */
+.event-page .event-hero__names {
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(2.4rem, 5.4vw, 3.7rem);
@@ -230,8 +234,16 @@
   letter-spacing: -0.01em;
   line-height: 1.04;
   color: #ffffff;
-  text-shadow: 0 2px 34px rgba(0, 24, 48, 0.55);
+  text-shadow:
+    0 1px 2px rgba(4, 20, 38, 0.45),
+    0 2px 30px rgba(4, 20, 38, 0.6);
   text-wrap: balance;
+}
+
+.event-page .event-hero__names .amp {
+  color: #ffffff;
+  font-style: normal;
+  opacity: 0.86;
 }
 
 .event-hero__names .amp {
@@ -239,7 +251,7 @@
   opacity: 0.85;
 }
 
-.event-hero__banddate {
+.event-page .event-hero__banddate {
   margin: 0.45rem 0 0.9rem;
   font-size: clamp(0.72rem, 1.7vw, 0.95rem);
   letter-spacing: 0.42em;
@@ -314,12 +326,12 @@
     padding: 1rem 0.9rem 1.15rem;
   }
 
-  .event-hero__monogram {
+  .event-page .event-hero__monogram {
     font-size: 0.52rem;
     margin-bottom: 0.2rem;
   }
 
-  .event-hero__names {
+  .event-page .event-hero__names {
     font-size: clamp(1.9rem, 9vw, 2.5rem);
   }
 
@@ -1308,7 +1320,7 @@
     padding-bottom: 3.4rem;
   }
 
-  .event-hero__names {
+  .event-page .event-hero__names {
     font-size: clamp(3.4rem, 4.6vw, 4.6rem);
   }
 }
