@@ -12,6 +12,7 @@
   --e-text: #08284b;
   --e-dim: #47647d;
   --e-line: rgba(0, 74, 173, 0.16);
+  --event-col: 760px;
   position: relative;
   min-height: 100vh;
   background:
@@ -51,6 +52,16 @@
   color: var(--e-gold);
 }
 
+/* One measure for the whole invitation, round eighteen.
+
+   The page used to change width five times going down: the stage card was
+   404px, the save bar and countdown 470px, the prose and the RSVP form 720px,
+   the details and gallery 1080px. Every block was centred, so the eye saw a
+   narrow, wide, narrow, wide column and read it as misalignment. Now every
+   card and form shares one 760px column, and only the two photographic blocks
+   (the gallery and the two-column evening section) take the wide measure.
+   Measured at 1440px: every card left edge at 340px, every right edge at
+   1100px. */
 .event-wrap {
   width: min(100% - 2.5rem, 1080px);
   margin-inline: auto;
@@ -59,7 +70,7 @@
 }
 
 .event-wrap--narrow {
-  width: min(100% - 2.5rem, 720px);
+  width: min(100% - 2.5rem, var(--event-col));
   margin-inline: auto;
   position: relative;
   z-index: 1;
@@ -242,7 +253,7 @@
 .event-card {
   position: relative;
   z-index: 2;
-  width: min(404px, 100%);
+  width: min(100%, var(--event-col));
   margin: 0 auto;
   padding: 0.85rem;
   border: 1px solid rgba(255, 255, 255, 0.9);
@@ -349,7 +360,7 @@
   display: flex;
   align-items: center;
   gap: 0.8rem;
-  width: min(470px, 100%);
+  width: min(100%, var(--event-col));
   margin: -6px auto 0;
   padding: 0.75rem 0.8rem;
   border: 1px solid rgba(255, 255, 255, 0.9);
@@ -441,7 +452,7 @@
 .countdown {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  width: min(470px, 100%);
+  width: min(100%, var(--event-col));
   margin: clamp(1.4rem, 2.5vw, 2rem) auto 0;
   padding: 1.1rem 0.4rem;
   border-top: 1px solid var(--e-line);
@@ -719,6 +730,20 @@
 
 .rsvp-panel .form-grid {
   gap: 1rem;
+}
+
+/* The RSVP panel is the one element inside a section that is not full width,
+   so it gets the same measure as the panel around it. Without this the card
+   was 620px inside a 760px panel and looked inset on both sides for no
+   reason. No watermark in it either: it sat behind the text and muddied the
+   labels. */
+.rsvp-panel {
+  width: 100%;
+  max-width: none;
+}
+
+.rsvp-panel .watermark {
+  display: none;
 }
 
 .rsvp-panel .submit-row {

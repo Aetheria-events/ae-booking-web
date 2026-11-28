@@ -282,7 +282,7 @@ export default function EventDemo() {
 
         {/* ---------------- the evening ---------------- */}
         <section className="event-section" aria-labelledby="evening-title">
-          <div className="event-wrap event-two-col">
+          <div className="event-wrap--narrow event-two-col">
             <div>
               <p className="eyebrow">The evening</p>
               <h2 id="evening-title">One long, candlelit table.</h2>
