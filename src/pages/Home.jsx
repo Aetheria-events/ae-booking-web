@@ -16,8 +16,6 @@ import {
   AssuranceList,
   DiffList,
   PlanRail,
-  StatGrid,
-  StepList,
   StyleRail,
 } from '../components/MobileCards';
 import Reveal from '../components/Reveal';
@@ -58,13 +56,6 @@ const styles = [
     objectPosition: 'center 34%',
     href: 'https://sites.google.com/view/baptismofhana/home',
   },
-];
-
-const stats = [
-  { value: '2–4', label: 'Working days to deliver' },
-  { value: '3', label: 'Packages, no hidden fees' },
-  { value: '6', label: 'Days live after the event' },
-  { value: '36', label: 'Days until data deletion' },
 ];
 
 const assurances = [
@@ -334,19 +325,6 @@ export default function Home() {
               </Reveal>
             </div>
           )}
-
-          {isPhone ? (
-            <StatGrid stats={stats} />
-          ) : (
-            <Reveal className="stats" delay={200}>
-              {stats.map((stat) => (
-                <div className="stat" key={stat.label}>
-                  <div className="stat__value">{stat.value}</div>
-                  <div className="stat__label">{stat.label}</div>
-                </div>
-              ))}
-            </Reveal>
-          )}
         </div>
       </section>
 
@@ -363,10 +341,6 @@ export default function Home() {
               </>
             }
           >
-            <p>
-              A glimpse of what can be composed: letterpress calm, a sparkler-lit milestone, or a
-              slow afternoon in the garden. Each is a direction, not a locked template.
-            </p>
             <a
               href="https://sites.google.com/view/aetheriaevents/home?authuser=1"
               className="text-link"
@@ -436,10 +410,12 @@ export default function Home() {
               </h2>
             </div>
             <div>
+              {/* round twenty-six: the limits live on the package cards
+                  themselves now, so this line only says what the pricing
+                  model is */}
               <p className="lede" style={{ maxWidth: '46ch' }}>
-                {isPhone
-                  ? 'One-time fees, no retainers. Basic covers up to 100 guests, Standard 300, Premium has no ceiling.'
-                  : 'One-time fees. No retainers, no surprise charges. Basic covers up to 100 guests, Standard up to 300, Premium has no ceiling. Every package includes two rounds of minor revisions and a page that stays live for six days after the event.'}
+                One-time fees. No retainers, no surprise charges, and two rounds of minor revisions
+                in every package.
               </p>
               <Link to="/packages" className="text-link" style={{ marginTop: '1.2rem' }}>
                 Compare every inclusion
@@ -482,19 +458,9 @@ export default function Home() {
             </p>
           </SectionHead>
 
-          {isPhone ? (
-            <StepList steps={processSteps} />
-          ) : (
-            <div className="process">
-              {processSteps.map((step, index) => (
-                <Reveal as="div" className="step" key={step.step} delay={index * 90}>
-                  <span className="step__num">{step.step}</span>
-                  <h3 className="step__title">{step.title}</h3>
-                  <p className="step__body">{step.body}</p>
-                </Reveal>
-              ))}
-            </div>
-          )}
+          {/* round twenty-six: four cards of prose became one drawn flow, at
+              every width, so the order is seen rather than read */}
+          <ProcessFlow steps={processSteps} />
         </div>
       </section>
 

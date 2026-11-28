@@ -4484,3 +4484,424 @@ body {
     flex-basis: 84%;
   }
 }
+
+/* ------------------------------------------------------------
+   40. The flow: how it works, drawn
+   Replaces the four process cards. One rail, four markers, a fill
+   that travels between them, and the copy under each marker. It
+   reads left to right on a desktop and top to bottom on a phone,
+   where the rail turns vertical.
+   ------------------------------------------------------------ */
+
+.flow {
+  position: relative;
+  margin-top: clamp(1.4rem, 3vw, 2.2rem);
+}
+
+.flow__track {
+  position: relative;
+  display: none;
+  height: 26px;
+  margin: 0 0 1.5rem;
+}
+
+.flow__rail,
+.flow__fill {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+}
+
+.flow__rail {
+  right: 0;
+  background: rgba(11, 49, 69, 0.12);
+}
+
+.flow__fill {
+  width: var(--flow-progress, 0%);
+  background: linear-gradient(90deg, var(--aq-600), #38b6ff);
+  transition: width 0.9s var(--ease-out);
+}
+
+.flow__node {
+  position: absolute;
+  top: 0;
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid rgba(11, 49, 69, 0.14);
+  background: #ffffff;
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-dim);
+  transition:
+    border-color 0.4s var(--ease),
+    color 0.4s var(--ease),
+    box-shadow 0.4s var(--ease),
+    transform 0.4s var(--ease);
+}
+
+.flow__node.is-lit {
+  border-color: var(--aq-600);
+  color: var(--aq-700);
+  box-shadow: 0 0 0 6px rgba(16, 119, 187, 0.12);
+  transform: scale(1.08);
+}
+
+/* the mobile step numbers live in the list; the rail's own badges are for
+   the wide layout only */
+.flow__step-num {
+  display: none;
+}
+
+.flow__steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.9rem, 2vw, 1.6rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flow__step {
+  opacity: 0.42;
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease-out);
+  transition-delay: var(--flow-delay, 0ms);
+}
+
+.flow__step.is-lit {
+  opacity: 1;
+}
+
+.flow__step-title {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1rem, 1.5vw, 1.22rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--aq-ink);
+}
+
+.flow__step-body {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.58;
+  color: var(--text-dim);
+  max-width: 34ch;
+}
+
+@media (min-width: 901px) {
+  .flow__track {
+    display: block;
+  }
+}
+
+/* phones and tablets: the rail turns vertical down the left edge, the step
+   numbers ride it, and the four steps read as one short column */
+@media (max-width: 900px) {
+  .flow__steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-left: 2.4rem;
+    position: relative;
+  }
+
+  .flow__steps::before {
+    content: '';
+    position: absolute;
+    left: 13px;
+    top: 6px;
+    bottom: 12px;
+    width: 2px;
+    background: rgba(11, 49, 69, 0.12);
+    border-radius: 2px;
+  }
+
+  .flow__step {
+    position: relative;
+    padding: 0.75rem 0 0.85rem;
+    opacity: 1;
+  }
+
+  .flow__step-num {
+    position: absolute;
+    left: -2.4rem;
+    top: 0.7rem;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid rgba(11, 49, 69, 0.14);
+    background: #ffffff;
+    font-size: 0.56rem;
+    font-weight: 600;
+    color: var(--text-dim);
+    transition: border-color 0.4s var(--ease), color 0.4s var(--ease), background 0.4s var(--ease);
+  }
+
+  .flow__step.is-lit .flow__step-num {
+    border-color: var(--aq-600);
+    background: var(--aq-600);
+    color: #ffffff;
+  }
+
+  .flow__step-body {
+    max-width: none;
+    font-size: 0.84rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow__step,
+  .flow__node,
+  .flow__fill {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------
+   41. Two removals and one new disclosure, round twenty-six
+   ------------------------------------------------------------ */
+
+/* The FAQ was a glass panel holding glass rows: two rounded edges nested one
+   inside the other, and the outer one carried the blur, the border and the
+   shadow, so the questions read as a card of cards. The owner asked for the
+   long rows only. The wrapper keeps its grid and loses everything else. */
+.faq {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  gap: 0.55rem;
+}
+
+/* the dropdown under the comparison table */
+.compare__notes {
+  margin-top: 1.6rem;
+}
+
+.disclose {
+  border-top: 1px solid var(--line-soft);
+}
+
+.disclose__btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.05rem 0.1rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-align: left;
+  color: var(--aq-ink);
+  cursor: pointer;
+}
+
+.disclose__icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--aq-600);
+  transition: transform 0.35s var(--ease);
+}
+
+.disclose__icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.disclose.is-open .disclose__icon {
+  transform: rotate(90deg);
+}
+
+.disclose__panel {
+  padding: 0 0.1rem 1.2rem;
+}
+
+.disclose__panel[hidden] {
+  display: none;
+}
+
+.notes-list {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+}
+
+.notes-list__row {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.notes-list dt {
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--aq-700);
+}
+
+.notes-list dd {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-dim);
+  max-width: 68ch;
+}
+
+@media (min-width: 760px) {
+  .notes-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.4rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .disclose__btn {
+    font-size: 0.9rem;
+    padding: 0.95rem 0;
+  }
+
+  .notes-list dd {
+    font-size: 0.86rem;
+  }
+}
+
+/* ------------------------------------------------------------
+   42. The guest ceiling, said once per card
+   The 100 / 300 / ∞ strip that used to sit under the plan grid is gone:
+   every figure in it repeated something the cards already said. The one
+   fact worth keeping — how many guests a tier covers — is now a line on
+   the card itself, directly under the delivery time it applies to.
+   ------------------------------------------------------------ */
+
+.plan__limits {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.9rem 0 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(11, 49, 69, 0.1);
+}
+
+.plan__limit {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--text-dim);
+}
+
+.plan__limit svg {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  translate: 0 1px;
+  color: var(--brand-blue);
+}
+
+.plan__limit strong {
+  font-weight: 600;
+  color: var(--aq-ink);
+}
+
+.plan--featured .plan__limits {
+  border-top-color: rgba(255, 255, 255, 0.22);
+}
+
+.plan--featured .plan__limit {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.plan--featured .plan__limit strong {
+  color: #ffffff;
+}
+
+.plan--featured .plan__limit svg {
+  color: var(--brand-sky);
+}
+
+/* the card already prints delivery in its foot; the strip said it again in a
+   sentence, so the foot line is the only place it stays */
+.plan__turnaround strong {
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .plan__limits {
+    margin-top: 0.75rem;
+    padding-top: 0.7rem;
+  }
+
+  .plan__limit {
+    font-size: 0.76rem;
+  }
+}
+
+/* the caps line sits under the delivery rule at the card foot, not above the
+   CTA, so price, inclusions, delivery and room close the card in that order */
+.plan__limits {
+  order: 3;
+  margin-top: 0;
+}
+
+/* one more step for the FAQ: the rows themselves were translucent glass, so
+   even without a wrapper they read as cards. They are now rules on the page,
+   a hairline between questions, with the fill reserved for the open answer. */
+.faq {
+  gap: 0;
+}
+
+.faq__item,
+.theme-light .faq__item {
+  border: 0;
+  border-radius: 0;
+  border-top: 1px solid var(--line-soft);
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+.faq__item:last-child {
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.faq__item.is-open,
+.theme-light .faq__item.is-open {
+  border-top-color: rgba(16, 119, 187, 0.35);
+  background: none;
+}
+
+.faq__btn {
+  padding: 1.05rem 0;
+}
+
+.faq__item.is-open .faq__btn {
+  padding-bottom: 0.7rem;
+}
+
+.faq__icon {
+  flex: none;
+}
+
+@media (max-width: 760px) {
+  .faq__btn {
+    padding: 0.95rem 0;
+    font-size: 0.9rem;
+  }
+}

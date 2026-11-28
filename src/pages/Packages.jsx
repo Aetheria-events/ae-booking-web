@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import Accordion from '../components/Accordion';
-import { ArrowRight, Check, Clock, FileText, Shield, Users } from '../components/Icons';
+import Disclose from '../components/Disclose';
+import { ArrowRight, Check, Clock } from '../components/Icons';
 import PlanCard from '../components/PlanCard';
 import Reveal from '../components/Reveal';
 import SectionHead from '../components/SectionHead';
@@ -10,6 +11,7 @@ import {
   comparisonRows,
   formatPeso,
   homeFaqs,
+  packageNotes,
   packages,
 } from '../data/site';
 import { usePageMeta } from '../lib/hooks';
@@ -74,28 +76,6 @@ export default function Packages() {
               <Check aria-hidden="true" />
               “Powered by Aetheria” footer on every package
             </span>
-          </div>
-
-          <div className="terms-strip">
-            <div className="terms-strip__item">
-              <strong>2–4 days</strong>
-              <span>Delivery for Basic and Standard, counted in working days after payment and Asset Freeze.</span>
-            </div>
-            <div className="terms-strip__item">
-              <strong>4–6 days</strong>
-              <span>Delivery for Premium, which includes custom design, QR invitations and a custom site name.</span>
-            </div>
-            <div className="terms-strip__item">
-              <strong>7 / 14 days</strong>
-              <span>Recommended booking lead time before the event for Basic/Standard and Premium respectively.</span>
-            </div>
-            <div className="terms-strip__item">
-              <strong>100 / 300 / ∞</strong>
-              <span>
-                Guests included: up to 100 on Basic, up to 300 on Standard, unlimited on Premium.
-                The RSVP closes once those places are filled.
-              </span>
-            </div>
           </div>
         </div>
       </section>
@@ -184,37 +164,18 @@ export default function Packages() {
             </table>
           </div>
 
-          <div className="assurance-grid" style={{ marginTop: '2rem' }}>
-            <div className="assurance">
-              <span className="assurance__icon" aria-hidden="true">
-                <Users />
-              </span>
-              <span className="assurance__title">Dashboard, explained</span>
-              <p className="assurance__body">
-                In Standard and Premium, view each RSVP, accept or decline, assign seating and
-                monitor attendance. Each decision sends one email to the guest.
-              </p>
-            </div>
-            <div className="assurance">
-              <span className="assurance__icon" aria-hidden="true">
-                <Shield />
-              </span>
-              <span className="assurance__title">Basic, explained</span>
-              <p className="assurance__body">
-                RSVPs arrive in the guest list; the client confirms with guests directly. The page
-                still includes the privacy notice and consent capture.
-              </p>
-            </div>
-            <div className="assurance">
-              <span className="assurance__icon" aria-hidden="true">
-                <FileText />
-              </span>
-              <span className="assurance__title">Footer</span>
-              <p className="assurance__body">
-                A discreet “Powered by Aetheria” footer appears on the landing page in all packages.
-              </p>
-            </div>
-          </div>
+          {/* round twenty-six: three cards became one dropdown, so the table
+              is the only object in this section */}
+          <Disclose label="How each tier handles RSVPs" className="compare__notes">
+            <dl className="notes-list">
+              {packageNotes.map((note) => (
+                <div className="notes-list__row" key={note.id}>
+                  <dt>{note.title}</dt>
+                  <dd>{note.body}</dd>
+                </div>
+              ))}
+            </dl>
+          </Disclose>
         </div>
       </section>
 

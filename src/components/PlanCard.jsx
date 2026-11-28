@@ -22,11 +22,9 @@ export default function PlanCard({ plan, compact = false, ctaLabel = 'Choose thi
 
       <p className="plan__summary">{plan.summary}</p>
 
-      <p className={`plan__capacity${plan.guestLimit ? '' : ' plan__capacity--open'}`}>
-        <Users className="plan__capacity-icon" aria-hidden="true" />
-        <span>{guestCapacity(plan)}</span>
-      </p>
-
+      {/* round twenty-six: the guest ceiling used to sit in a second pill above
+          this list; it now closes the card, under the delivery line it pairs
+          with, so a reader compares price, time and room in one pass */}
       <ul className="plan__list">
         {features.map((feature) => (
           <li key={feature}>
@@ -53,6 +51,14 @@ export default function PlanCard({ plan, compact = false, ctaLabel = 'Choose thi
           <span>Delivered in</span>
           <strong>{plan.turnaround}</strong>
         </div>
+        {/* caps only, per the owner: the guest ceiling from the old
+            "100 / 300 / ∞" strip, said once, on the card it applies to */}
+        <p className="plan__limits">
+          <span className="plan__limit">
+            <Users aria-hidden="true" />
+            <span>{guestCapacity(plan)}</span>
+          </span>
+        </p>
       </div>
     </article>
   );

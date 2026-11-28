@@ -124,24 +124,6 @@ export function PlanRail({ plans, rail }) {
   );
 }
 
-/** process: four numbered steps, one line each */
-export function StepList({ steps }) {
-  return (
-    <ol className="m-steps">
-      {steps.map((step) => (
-        <li className="m-step" key={step.step}>
-          <span className="m-step__num" aria-hidden="true">
-            {step.step}
-          </span>
-          <span className="m-step__text">
-            <strong>{step.title}</strong>
-            <span>{step.body}</span>
-          </span>
-        </li>
-      ))}
-    </ol>
-  );
-}
 
 /** the three reasons, as tinted rows with an icon tile */
 export function DiffList({ items }) {
@@ -184,16 +166,3 @@ export function AssuranceList({ items }) {
   );
 }
 
-/** the four numbers, two by two instead of a four-across strip */
-export function StatGrid({ stats }) {
-  return (
-    <dl className="m-stats">
-      {stats.map((stat) => (
-        <div className="m-stat" key={stat.label}>
-          <dt className="m-stat__label">{stat.label}</dt>
-          <dd className="m-stat__value">{stat.value}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
