@@ -9522,8 +9522,11 @@ html.is-blackout .site-footer > .wrap {
     z-index: 5;
     display: grid;
     gap: 0.6rem;
-    margin: 1.4rem -1rem 0;
-    padding: 0.85rem 1rem calc(0.85rem + env(safe-area-inset-bottom, 0px));
+    /* in the card's own padding, not bled past it: the card's side padding is
+       1.1rem at one width and 1rem at another, and a negative margin chosen for
+       one of them leaves a sliver of white beside the other */
+    margin: 1.4rem 0 0;
+    padding: 0.85rem 0 calc(0.85rem + env(safe-area-inset-bottom, 0px));
     border-top: 1px solid rgba(8, 40, 75, 0.1);
     background: var(--aq-100, #eaf6fa);
     box-shadow: 0 -12px 24px -18px rgba(8, 40, 75, 0.35);
