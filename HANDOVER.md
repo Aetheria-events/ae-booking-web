@@ -266,6 +266,34 @@ Each of these cost real time. None is hypothetical.
 - Mobile breathing room was applied site wide in round ten and eleven: panel inset plus inner padding, no content touching an edge at any of the three widths.
 - Round thirteen also settled the Cloudflare plan: deploy to Pages first, hide the `github.io` address by turning GitHub Pages off once that deploy is checked, and buy the domain when funds allow. The full decision list is in `docs/cloudflare.md`, including the one thing Cloudflare does not fix on its own.
 - Round fourteen swapped the Blush Hour sample link to the client's own Cloudflare address, `https://aetheriaevents-lilyquinzel-18.pages.dev/`, replacing the GitHub Pages copy under `Ae-rsvp`. The live Cloudflare Pages project is `aetheria-events.pages.dev`, deployed by manual zip upload, not by Git. Working procedure from this round: changes are built and zipped here, dropped in the Drive folder as `cloudflare-upload-<date>.zip`, and uploaded by hand in Cloudflare. GitHub is paused at the owner's request. The consequence to remember is that the `github.io` copy and the repository in general now lag behind what is served, and the Drive folder is the only archive of the source.
+- Round forty: the booking form is a walkthrough — eight screens, one decision each.
+
+  The owner's brief: "did u know how calendly booking form works? where when they click the next arrow button it will proceed to next steps... It feels like a walkthrough, not guessing and scrolling." Not a copy of Calendly — no month grid, no time slots, because this request is a brief that gets quoted, not a meeting that gets booked. What was borrowed is the shape of the walk.
+
+  What was wrong. Round thirty-nine gave the phone a way forward, but the first of its three screens still asked nine things: package, kind of celebration, title, date, venue, guests and delivery speed. A step that needs a scroll is a page with a heading, not a step.
+
+  The form is now eight screens on a phone, one decision each, in the order a person decides:
+
+  1. The celebration — kind, title (2 fields)
+  2. When and where — date, venue, guests (3)
+  3. Your package (3 radio cards)
+  4. How soon (3 radio cards)
+  5. Your details — name, email, mobile (3)
+  6. Anything else — notes, optional, and the button says so
+  7. Consent
+  8. Read it back — the request as a list, with Change on each row, then Send
+
+  `STEPS` in `Booking.jsx` is the single table: label, and which fields Continue checks on that screen, so nobody is stopped for a box they have not been shown. Steps 1 and 2 also check the fields they no longer hold, so a change made from the review screen cannot leave an earlier screen empty.
+
+  The button names its own press: `Continue` on 1 to 6, `Review your request` on 7, `Send booking request` on 8. The bar under the form carries a back button that names the screen behind it, a "Step 4 of 8" count, and that one button; it is pinned to the foot of the screen, opaque with a hairline and a safe-area inset, so nothing passes underneath it half-read.
+
+  Step 7 is a real review: four cards — the celebration, the package and delivery, where and how many, and you — each with a Change button that jumps to the screen that owns it, then the total. This is the one screen with no fields, which is what makes the walkthrough end in confidence rather than in a submit button.
+
+  A desktop keeps one page with all seven fieldsets visible and no chips, because the summary beside the form already does the review's job there; the review fieldset is `display: none` above 761px. The step chips are gone from the phone (eight do not fit at 390px), replaced by the progress line naming the current screen and a bar filling to 8.
+
+  Verified in the rendered DOM, walking the form from empty to sent: every screen blocks when its own required field is empty, every filled screen advances, the review reads back correctly, Change on "Where" lands on screen 2, and the request sends with a reference.
+
+  Round thirty-nine's phone sizing stands: 16px fields (the iOS zoom floor), 52px boxes, one package card per row, 22px checkboxes in 52px strips, a 54px full-width button.
 - Round thirty-nine: the dots are back on the home band, and a phone can get through the booking form.
 
   **The dots.** Round thirty-eight removed the whole strip on both pages at the owner's word. Their correction: "bro this is useful on the home page don't remove it only this part." What came back is the three dots under the samples fan, and only that. The arrow circles stay gone, and /about has no strip of any kind. The dots are worth their place for a reason the arrows never had: they are the only way to reach the third card from the keyboard, since the card behind is covered by the card in front.

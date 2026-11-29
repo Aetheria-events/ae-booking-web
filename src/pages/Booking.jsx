@@ -310,18 +310,45 @@ export default function Booking() {
     return next;
   };
 
-  /* the fields each step owns, so "Continue" can check only what has been
-     shown. The last step keeps the whole form, because consent lives there and
-     nothing before it can be skipped. */
-  const STEP_FIELDS = {
-    1: ['eventType', 'eventName', 'eventDate', 'venue', 'guests'],
-    2: ['name', 'email', 'phone', 'notes'],
-    3: ['consent'],
-  };
+  /* Round thirty-nine, second pass. The owner's comparison was Calendly: one
+     question per screen, a button that says what happens next, and a review at
+     the end before anything is sent. The old phone flow had three screens, and
+     the first of them asked nine things: package, celebration, title, date,
+     venue, guests and delivery speed. That is a form in a trench coat, and it is
+     why the phone felt like guessing and scrolling rather than a walkthrough.
+
+     Six screens now, one decision each, in the order a person actually decides:
+
+       1 the celebration  (kind, title, date, venue, guests)
+       2 the package
+       3 how soon
+       4 your details
+       5 anything else    (notes, optional)
+       6 consent
+       7 review           (no fields; the request, read back, and Send)
+
+     `fields` is what Continue checks on each screen, so nobody is stopped for a
+     box they have not been shown. `optional` steps can be passed with the button
+     too, because their one field is not required. The last screen sends; every
+     one before it only moves. */
+  const STEPS = [
+    { n: 1, label: 'The celebration', fields: ['eventType', 'eventName'] },
+    { n: 2, label: 'When and where', fields: ['eventDate', 'venue', 'guests'] },
+    { n: 3, label: 'Your package', fields: ['package'] },
+    { n: 4, label: 'How soon', fields: ['rush'] },
+    { n: 5, label: 'Your details', fields: ['name', 'email', 'phone'] },
+    { n: 6, label: 'Anything else', fields: ['notes'], optional: true },
+    { n: 7, label: 'Consent', fields: ['consent'] },
+    { n: 8, label: 'Review', fields: [], review: true },
+  ];
+  const LAST_FIELD_STEP = 7;
+  const REVIEW_STEP = 8;
+  const stepLabel = (n) => STEPS.find((item) => item.n === n)?.label ?? '';
 
   const stepIsValid = (value) => {
     const all = validate();
-    return STEP_FIELDS[value].every((key) => !all[key]);
+    const fields = STEPS.find((item) => item.n === value)?.fields ?? [];
+    return fields.every((key) => !all[key]);
   };
 
   const goToStep = (next) => {
@@ -339,7 +366,9 @@ export default function Booking() {
   const handleContinue = (event) => {
     event.preventDefault();
     const nextErrors = validate();
-    const missing = STEP_FIELDS[step].filter((key) => nextErrors[key]);
+    const missing = (STEPS.find((item) => item.n === step)?.fields ?? []).filter(
+      (key) => nextErrors[key],
+    );
     if (missing.length > 0) {
       setErrors((previous) => {
         const next = { ...previous };
@@ -356,12 +385,22 @@ export default function Booking() {
       }
       return;
     }
-    if (step < 3) goToStep(step + 1);
+    if (step < REVIEW_STEP) goToStep(step + 1);
     else handleSubmit(event);
   };
 
   const handleStepBack = () => {
     if (step > 1) goToStep(step - 1);
+  };
+
+  /* the button says what the press will do, which is the whole of the Calendly
+     trick: no press is ever a guess */
+  const continueLabel = () => {
+    if (status === 'sending') return 'Sending your request…';
+    if (!isPhone) return 'Send booking request';
+    if (step < LAST_FIELD_STEP) return 'Continue';
+    if (step === LAST_FIELD_STEP) return 'Review your request';
+    return 'Send booking request';
   };
 
   const handleBlur = (key) => {
@@ -699,41 +738,32 @@ export default function Booking() {
                         left, and the ones already done can be tapped to go back
                         and change an answer. On a desktop every fieldset is
                         visible at once, so they stay plain labels. */}
+                    {isPhone && (
                     <div
                       className="booking-steps"
                       data-current={step}
-                      aria-hidden={isPhone ? undefined : 'true'}
-                      role={isPhone ? 'group' : undefined}
-                      aria-label={isPhone ? `Step ${step} of 3` : undefined}
+                      role="group"
+                      aria-label={`Step ${step} of ${REVIEW_STEP}`}
                     >
-                      {[
-                        [1, 'The celebration'],
-                        [2, 'Your details'],
-                        [3, 'Consent'],
-                      ].map(([number, label]) =>
-                        isPhone ? (
-                          <button
-                            key={number}
-                            type="button"
-                            className={`booking-step${number === step ? ' is-current' : ''}${number < step ? ' is-done' : ''}`}
-                            aria-current={number === step ? 'step' : undefined}
-                            onClick={() => number < step && goToStep(number)}
-                            disabled={number > step}
-                          >
-                            <b>{number < step ? '✓' : number}</b> {label}
-                          </button>
-                        ) : (
-                          <span key={number} className="booking-step">
-                            <b>{number}</b> {label}
-                          </span>
-                        ),
-                      )}
+                      {STEPS.map(({ n: number, label }) => (
+                        <button
+                          key={number}
+                          type="button"
+                          className={`booking-step${number === step ? ' is-current' : ''}${number < step ? ' is-done' : ''}`}
+                          aria-current={number === step ? 'step' : undefined}
+                          onClick={() => goToStep(number)}
+                          disabled={number > step}
+                        >
+                          <b>{number < step ? '✓' : number}</b> {label}
+                        </button>
+                      ))}
                     </div>
+                    )}
                     {isPhone && (
                       <p className="booking-progress">
-                        Step {step} of 3
+                        <span className="booking-progress__label">{stepLabel(step)}</span>
                         <span className="booking-progress__track" aria-hidden="true">
-                          <span style={{ width: `${(step / 3) * 100}%` }} />
+                          <span style={{ width: `${(step / REVIEW_STEP) * 100}%` }} />
                         </span>
                       </p>
                     )}
@@ -767,48 +797,6 @@ export default function Booking() {
                         <span aria-hidden="true">1</span>
                         The celebration
                       </legend>
-
-                      <div className="field field--full">
-                        <span className="field__label" id="package-label">
-                          Package <span className="req">*</span>
-                        </span>
-                        <div
-                          className="choice-grid choice-grid--package"
-                          role="radiogroup"
-                          aria-labelledby="package-label"
-                        >
-                          {packages.map((plan) => (
-                            <label className="choice" key={plan.id}>
-                              <input
-                                type="radio"
-                                name="package"
-                                value={plan.id}
-                                checked={form.package === plan.id}
-                                onChange={() => changePackage(plan.id)}
-                              />
-                              <span className="choice__box">
-                                <span className="choice__name">{plan.name}</span>
-                                {/* on a phone the three cards are only ~100px
-                                    wide, so the price and the ceiling are one
-                                    line instead of two stacked ones; the
-                                    capacity is also the least important of the
-                                    three and is spelled out in the hint below */}
-                                <span className="choice__price">
-                                  {formatPeso(plan.price)}
-                                  <span className="choice__cap">{guestCapacityShort(plan)}</span>
-                                </span>
-                                <span className="choice__capacity">{guestCapacityShort(plan)}</span>
-                              </span>
-                              {plan.featured && <span className="choice__flag">Most booked</span>}
-                            </label>
-                          ))}
-                        </div>
-                        <p className="field__hint">
-                          {selectedPackage.summary} Includes {selectedPackage.features.length}{' '}
-                          inclusions and a turnaround of {selectedPackage.turnaround}.{' '}
-                          {guestCapacity(selectedPackage)}.
-                        </p>
-                      </div>
 
                       <div className="form-row">
                         <div className="field">
@@ -866,6 +854,14 @@ export default function Booking() {
                           )}
                         </div>
                       </div>
+
+                    </fieldset>
+
+                    <fieldset className="fieldset" data-step="2">
+                      <legend className="fieldset__legend">
+                        <span aria-hidden="true">2</span>
+                        When and where
+                      </legend>
 
                       <div className="form-row">
                         <div className="field">
@@ -979,59 +975,118 @@ export default function Booking() {
                           )}
                         </div>
 
-                        <div className="field">
-                          <span className="field__label" id="rush-label">
-                            Delivery speed
-                          </span>
-                          <div
-                            className="choice-grid choice-grid--tight"
-                            role="radiogroup"
-                            aria-labelledby="rush-label"
-                          >
-                            {rushOptions.map((option) => {
-                              const disabled =
-                                option.restrictedTo && !option.restrictedTo.includes(form.package);
-                              return (
-                                <label className="choice" key={option.id}>
-                                  <input
-                                    type="radio"
-                                    name="rush"
-                                    value={option.id}
-                                    checked={form.rush === option.id}
-                                    disabled={disabled}
-                                    onChange={() => update('rush', option.id)}
-                                  />
-                                  <span className="choice__box">
-                                    <span className="choice__name">
-                                      {option.id === 'none'
-                                        ? 'Standard'
-                                        : option.id === 'express'
-                                          ? 'Express'
-                                          : 'Ultra'}
-                                    </span>
-                                    <span className="choice__price">
-                                      {option.price === 0
-                                        ? 'Included'
-                                        : `+${formatPeso(option.price)}`}
-                                    </span>
-                                  </span>
-                                </label>
-                              );
-                            })}
-                          </div>
-                          <p className="field__hint">
-                            {selectedRush.note}
-                            {form.package === 'premium' && form.rush !== 'ultra'
-                              ? ' Ultra-Express is available for Basic and Standard only.'
-                              : ''}
-                          </p>
-                        </div>
                       </div>
+
                     </fieldset>
 
-                    <fieldset className="fieldset" data-step="2">
+                    <fieldset className="fieldset" data-step="3">
                       <legend className="fieldset__legend">
-                        <span aria-hidden="true">2</span>
+                        <span aria-hidden="true">3</span>
+                        Your package
+                      </legend>
+
+                  <div className="field field--full">
+                    <span className="field__label" id="package-label">
+                      Package <span className="req">*</span>
+                    </span>
+                    <div
+                      className="choice-grid choice-grid--package"
+                      role="radiogroup"
+                      aria-labelledby="package-label"
+                    >
+                      {packages.map((plan) => (
+                        <label className="choice" key={plan.id}>
+                          <input
+                            type="radio"
+                            name="package"
+                            value={plan.id}
+                            checked={form.package === plan.id}
+                            onChange={() => changePackage(plan.id)}
+                          />
+                          <span className="choice__box">
+                            <span className="choice__name">{plan.name}</span>
+                            {/* on a phone the three cards are only ~100px
+                                wide, so the price and the ceiling are one
+                                line instead of two stacked ones; the
+                                capacity is also the least important of the
+                                three and is spelled out in the hint below */}
+                            <span className="choice__price">
+                              {formatPeso(plan.price)}
+                              <span className="choice__cap">{guestCapacityShort(plan)}</span>
+                            </span>
+                            <span className="choice__capacity">{guestCapacityShort(plan)}</span>
+                          </span>
+                          {plan.featured && <span className="choice__flag">Most booked</span>}
+                        </label>
+                      ))}
+                    </div>
+                    <p className="field__hint">
+                      {selectedPackage.summary} Includes {selectedPackage.features.length}{' '}
+                      inclusions and a turnaround of {selectedPackage.turnaround}.{' '}
+                      {guestCapacity(selectedPackage)}.
+                    </p>
+                  </div>
+
+                    </fieldset>
+
+                    <fieldset className="fieldset" data-step="4">
+                      <legend className="fieldset__legend">
+                        <span aria-hidden="true">4</span>
+                        How soon you need it
+                      </legend>
+
+                    <div className="field">
+                      <span className="field__label" id="rush-label">
+                        Delivery speed
+                      </span>
+                      <div
+                        className="choice-grid choice-grid--tight"
+                        role="radiogroup"
+                        aria-labelledby="rush-label"
+                      >
+                        {rushOptions.map((option) => {
+                          const disabled =
+                            option.restrictedTo && !option.restrictedTo.includes(form.package);
+                          return (
+                            <label className="choice" key={option.id}>
+                              <input
+                                type="radio"
+                                name="rush"
+                                value={option.id}
+                                checked={form.rush === option.id}
+                                disabled={disabled}
+                                onChange={() => update('rush', option.id)}
+                              />
+                              <span className="choice__box">
+                                <span className="choice__name">
+                                  {option.id === 'none'
+                                    ? 'Standard'
+                                    : option.id === 'express'
+                                      ? 'Express'
+                                      : 'Ultra'}
+                                </span>
+                                <span className="choice__price">
+                                  {option.price === 0
+                                    ? 'Included'
+                                    : `+${formatPeso(option.price)}`}
+                                </span>
+                              </span>
+                            </label>
+                          );
+                        })}
+                      </div>
+                      <p className="field__hint">
+                        {selectedRush.note}
+                        {form.package === 'premium' && form.rush !== 'ultra'
+                          ? ' Ultra-Express is available for Basic and Standard only.'
+                          : ''}
+                      </p>
+                    </div>
+                    </fieldset>
+
+                    <fieldset className="fieldset" data-step="5">
+                      <legend className="fieldset__legend">
+                        <span aria-hidden="true">5</span>
                         Your details
                       </legend>
 
@@ -1116,40 +1171,49 @@ export default function Booking() {
                         )}
                       </div>
 
-                      <div className="field field--full">
-                        <label className="field__label" htmlFor="booking-notes">
-                          Anything we should know? <span className="field__opt">Optional</span>
-                        </label>
-                        <textarea
-                          id="booking-notes"
-                          className="textarea"
-                          placeholder="Guest count, mood, palette, a link to your pegs…"
-                          value={form.notes}
-                          onChange={(event) => update('notes', event.target.value)}
-                          onBlur={() => handleBlur('notes')}
-                          aria-invalid={Boolean(errors.notes)}
-                          aria-describedby={
-                            errors.notes ? 'booking-notes-error' : 'booking-notes-hint'
-                          }
-                          maxLength={1000}
-                        />
-                        {errors.notes ? (
-                          <span className="field__error" id="booking-notes-error">
-                            <Warning aria-hidden="true" />
-                            {errors.notes}
-                          </span>
-                        ) : (
-                          <span className="field__hint" id="booking-notes-hint">
-                            Please do not include health information, government IDs or payment card
-                            details. {form.notes.length}/900
-                          </span>
-                        )}
-                      </div>
                     </fieldset>
 
-                    <fieldset className="fieldset" data-step="3">
+                    <fieldset className="fieldset" data-step="6">
                       <legend className="fieldset__legend">
-                        <span aria-hidden="true">3</span>
+                        <span aria-hidden="true">6</span>
+                        Anything else
+                      </legend>
+
+                  <div className="field field--full">
+                    <label className="field__label" htmlFor="booking-notes">
+                      Anything we should know? <span className="field__opt">Optional</span>
+                    </label>
+                    <textarea
+                      id="booking-notes"
+                      className="textarea"
+                      placeholder="Guest count, mood, palette, a link to your pegs…"
+                      value={form.notes}
+                      onChange={(event) => update('notes', event.target.value)}
+                      onBlur={() => handleBlur('notes')}
+                      aria-invalid={Boolean(errors.notes)}
+                      aria-describedby={
+                        errors.notes ? 'booking-notes-error' : 'booking-notes-hint'
+                      }
+                      maxLength={1000}
+                    />
+                    {errors.notes ? (
+                      <span className="field__error" id="booking-notes-error">
+                        <Warning aria-hidden="true" />
+                        {errors.notes}
+                      </span>
+                    ) : (
+                      <span className="field__hint" id="booking-notes-hint">
+                        Please do not include health information, government IDs or payment card
+                        details. {form.notes.length}/900
+                      </span>
+                    )}
+                  </div>
+
+                    </fieldset>
+
+                    <fieldset className="fieldset" data-step="7">
+                      <legend className="fieldset__legend">
+                        <span aria-hidden="true">7</span>
                         Privacy &amp; consent
                       </legend>
 
@@ -1211,39 +1275,137 @@ export default function Booking() {
 
                     </fieldset>
 
+                    <fieldset className="fieldset fieldset--review" data-step="8">
+                      <legend className="fieldset__legend">
+                        <span aria-hidden="true">8</span>
+                        Read it back
+                      </legend>
+
+                      <p className="review__lead">
+                        This is exactly what we will receive. If anything is wrong, go back a step
+                        and change it; nothing has been sent yet.
+                      </p>
+
+                      <dl className="review">
+                        <div className="review__row">
+                          <dt>The celebration</dt>
+                          <dd>
+                            {form.eventName || 'Not given yet'}
+                            <span>
+                              {form.eventType}
+                              {form.eventDate ? ` · ${formatLongDate(form.eventDate)}` : ''}
+                            </span>
+                          </dd>
+                          <button
+                            type="button"
+                            className="review__edit"
+                            onClick={() => goToStep(1)}
+                          >
+                            Change
+                          </button>
+                        </div>
+                        <div className="review__row">
+                          <dt>The package</dt>
+                          <dd>
+                            {selectedPackage.name}
+                            <span>
+                              {formatPeso(selectedPackage.price)} · {selectedRush.name === 'None' ? 'Standard delivery' : selectedRush.name}
+                            </span>
+                          </dd>
+                          <button
+                            type="button"
+                            className="review__edit"
+                            onClick={() => goToStep(3)}
+                          >
+                            Change
+                          </button>
+                        </div>
+                        <div className="review__row">
+                          <dt>Where</dt>
+                          <dd>
+                            {form.venue || 'Not given yet'}
+                            <span>{form.guests ? `About ${form.guests} guests` : 'Guest count to follow'}</span>
+                          </dd>
+                          <button
+                            type="button"
+                            className="review__edit"
+                            onClick={() => goToStep(2)}
+                          >
+                            Change
+                          </button>
+                        </div>
+                        <div className="review__row">
+                          <dt>You</dt>
+                          <dd>
+                            {form.name || 'Not given yet'}
+                            <span>
+                              {form.email}
+                              {form.phone ? ` · ${form.phone}` : ''}
+                            </span>
+                          </dd>
+                          <button
+                            type="button"
+                            className="review__edit"
+                            onClick={() => goToStep(5)}
+                          >
+                            Change
+                          </button>
+                        </div>
+                      </dl>
+
+                      <div className="review__total">
+                        <span>Total, on the sheet</span>
+                        <strong>{formatPeso(total)}</strong>
+                      </div>
+                    </fieldset>
+
+                    {/* Round thirty-nine. The walkthrough bar, which on a phone
+                        is the only control on the screen: a back button that
+                        names the step behind it, a progress line that says where
+                        you are, and one button whose words describe what the
+                        press will do. It sits outside every fieldset, so it is on
+                        screen at each step; before this it lived inside the third
+                        fieldset and was hidden with it, which is why two of the
+                        three steps had no way forward. */}
                     <div className="submit-row">
-                      {/* On a phone the same button moves the form on one step
-                          at a time; on the last step it sends, which is what
-                          the label says. A desktop keeps one submit button,
-                          because it shows the whole form at once. */}
+                      {isPhone && (
+                        <div className="walk__head">
+                          <button
+                            type="button"
+                            className="booking-back"
+                            onClick={handleStepBack}
+                            disabled={step === 1}
+                          >
+                            <ArrowRight className="walk__back-icon" />
+                            {step === 1 ? 'The celebration' : stepLabel(step - 1)}
+                          </button>
+                          <span className="walk__count">
+                            Step {step} of {REVIEW_STEP}
+                          </span>
+                        </div>
+                      )}
+
                       <button
                         type="submit"
                         className="btn btn--gold btn--lg"
                         disabled={status === 'sending'}
                       >
-                        {status === 'sending'
-                          ? 'Sending your request…'
-                          : isPhone && step < 3
-                            ? 'Continue'
-                            : 'Send booking request'}
+                        {continueLabel()}
                         {status !== 'sending' && <ArrowRight />}
                       </button>
-                      {isPhone && step < 3 && (
-                        <p className="form-note">
-                          Step {step} of 3. Nothing is sent until the last step, so you can go
-                          back and change any answer.
+
+                      {isPhone && step < REVIEW_STEP && (
+                        <p className="form-note form-note--soft">
+                          {STEPS.find((item) => item.n === step)?.optional
+                            ? 'This one is optional. Continue skips it.'
+                            : 'Nothing is sent until you have seen the whole request.'}
                         </p>
                       )}
-                      {(isPhone ? step === 3 : true) && (
+                      {(!isPhone || step === REVIEW_STEP) && (
                         <p className="form-note">
                           Your details go straight into the Aetheria booking sheet. No payment is
                           taken now and nothing is charged online.
                         </p>
-                      )}
-                      {isPhone && step > 1 && (
-                        <button type="button" className="booking-back" onClick={handleStepBack}>
-                          Back to {step === 2 ? 'the celebration' : 'your details'}
-                        </button>
                       )}
                     </div>
                   </form>

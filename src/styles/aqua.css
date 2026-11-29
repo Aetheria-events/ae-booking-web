@@ -8270,7 +8270,12 @@ html.is-blackout .site-footer > .wrap {
 
   .booking-form--stepped[data-step='1'] > .fieldset[data-step='1'],
   .booking-form--stepped[data-step='2'] > .fieldset[data-step='2'],
-  .booking-form--stepped[data-step='3'] > .fieldset[data-step='3'] {
+  .booking-form--stepped[data-step='3'] > .fieldset[data-step='3'],
+  .booking-form--stepped[data-step='4'] > .fieldset[data-step='4'],
+  .booking-form--stepped[data-step='5'] > .fieldset[data-step='5'],
+  .booking-form--stepped[data-step='6'] > .fieldset[data-step='6'],
+  .booking-form--stepped[data-step='7'] > .fieldset[data-step='7'],
+  .booking-form--stepped[data-step='8'] > .fieldset[data-step='8'] {
     display: grid;
     animation: step-in 0.32s var(--ease-out) both;
   }
@@ -9507,19 +9512,30 @@ html.is-blackout .site-footer > .wrap {
   }
 
   /* ---- the way forward: full width, thumb height, and it follows the step ---- */
+  /* The bar is pinned to the foot of the screen, which is the one thing about a
+     walkthrough bar that is worth copying: the way forward is never scrolled
+     away. It is opaque with a hairline above it, not a gradient, so a field
+     passing underneath is hidden rather than half-read through it. */
   .booking-form .submit-row {
     position: sticky;
     bottom: 0;
     z-index: 5;
     display: grid;
     gap: 0.6rem;
-    margin: 1.4rem 0 0;
-    padding: 0.9rem 0 calc(0.9rem + env(safe-area-inset-bottom, 0px));
-    background: linear-gradient(
-      to top,
-      var(--aq-100, #eaf6fa) 62%,
-      rgba(234, 246, 250, 0)
-    );
+    margin: 1.4rem -1rem 0;
+    padding: 0.85rem 1rem calc(0.85rem + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid rgba(8, 40, 75, 0.1);
+    background: var(--aq-100, #eaf6fa);
+    box-shadow: 0 -12px 24px -18px rgba(8, 40, 75, 0.35);
+  }
+
+  /* the last field of a step must be able to scroll clear of the pinned bar */
+  .booking-form--stepped {
+    scroll-padding-bottom: 9rem;
+  }
+
+  .booking-form--stepped > .fieldset {
+    padding-bottom: 0.4rem;
   }
 
   .booking-form .submit-row .btn {
@@ -9561,5 +9577,317 @@ html.is-blackout .site-footer > .wrap {
     min-height: 44px;
     padding: 0.55rem 0.8rem;
     font-size: 0.8rem;
+  }
+}
+
+/* ------------------------------------------------------------
+   79. One decision per screen, the way a scheduling tool does it
+   Round thirty-nine, second pass. The owner's words: "did u know how calendly
+   booking form works? where when they click the next arrow button it will
+   proceed to next steps... It feels like a walkthrough, not guessing and
+   scrolling."
+
+   Not a copy of Calendly: no month grid, no time slots, because this request is
+   not a meeting yet, it is a brief we quote from. What is borrowed is the shape
+   of the walk: one question per screen, a button that names what happens next,
+   a review before anything is sent, and never a scroll between decisions.
+
+   Section 51 laid the three old fieldsets out one at a time below 760px. Seven
+   screens needed more than the two rules it carried, so the step rules now name
+   all seven and this block dresses them.
+   ------------------------------------------------------------ */
+
+@media (max-width: 760px) {
+  /* the visible step is a single block; grid was chosen for the old step one,
+     which had a package row, two field rows and a rush row, and it stretched
+     them apart. One decision per screen wants a column with equal gaps. */
+  .booking-form--stepped > .fieldset {
+    display: none;
+  }
+
+  .booking-form--stepped[data-step='1'] > .fieldset[data-step='1'],
+  .booking-form--stepped[data-step='2'] > .fieldset[data-step='2'],
+  .booking-form--stepped[data-step='3'] > .fieldset[data-step='3'],
+  .booking-form--stepped[data-step='4'] > .fieldset[data-step='4'],
+  .booking-form--stepped[data-step='5'] > .fieldset[data-step='5'],
+  .booking-form--stepped[data-step='6'] > .fieldset[data-step='6'],
+  .booking-form--stepped[data-step='7'] > .fieldset[data-step='7'],
+  .booking-form--stepped[data-step='8'] > .fieldset[data-step='8'] {
+    display: flex;
+    flex-direction: column;
+    gap: 1.05rem;
+    animation: step-in 0.32s var(--ease-out) both;
+  }
+
+  /* the step's own number is said by the bar under the form, so the legend
+     only repeats it in the way a title does */
+  /* The legend is the screen's question, and nothing else. The numbered disc
+     repeated the progress line under the heading, which repeated the count in
+     the bar; three statements of the same number, none of them the thing being
+     asked. It is now a heading, after a hairline that separates the screen from
+     the progress strip above it. */
+  .booking-form--stepped > .fieldset > .fieldset__legend {
+    width: 100%;
+    padding: 0 0 0.65rem;
+    margin-bottom: 0.15rem;
+    border-bottom: 1px solid rgba(8, 40, 75, 0.1);
+    font-size: 1.12rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+    text-transform: none;
+    color: var(--aq-ink, #0b3145);
+  }
+
+  .booking-form--stepped > .fieldset > .fieldset__legend > span {
+    display: none;
+  }
+
+  /* ---- the walkthrough bar: back, where you are, and one button ---- */
+  .booking-form--stepped .submit-row {
+    margin-top: 1.5rem;
+    gap: 0.7rem;
+  }
+
+  .walk__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+  }
+
+  .walk__head .booking-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding: 0 0.35rem 0 0;
+    border: 0;
+    background: none;
+    font-size: 0.82rem;
+    color: var(--aq-ink, #0b3145);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .walk__head .booking-back:disabled {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .walk__head .booking-back svg,
+  .walk__back-icon {
+    width: 16px;
+    height: 16px;
+    rotate: 180deg;
+  }
+
+  .walk__count {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--on-light-mute, #5b7c8d);
+  }
+
+  .form-note--soft {
+    opacity: 0.75;
+  }
+
+  /* the chips row: seven of them do not fit at 390px, so it becomes a progress
+     line with the name of the step on it. The dots it replaced needed a tap
+     target each and read as a puzzle of unlabelled circles. */
+  .booking-head .booking-steps {
+    display: none;
+  }
+
+  .booking-progress {
+    justify-content: space-between;
+    font-size: 0.62rem;
+  }
+
+  .booking-progress__label {
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--aq-ink, #0b3145);
+  }
+
+  /* ---- the review screen ---- */
+  .fieldset--review .review__lead {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: var(--on-light-mute, #5b7c8d);
+  }
+
+  .review {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+  }
+
+  .review__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0.15rem 0.6rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid rgba(8, 40, 75, 0.14);
+    border-radius: 14px;
+    background: #ffffff;
+  }
+
+  .review__row dt {
+    grid-column: 1;
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--on-light-mute, #5b7c8d);
+  }
+
+  .review__row dd {
+    grid-column: 1;
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--aq-ink, #0b3145);
+  }
+
+  .review__row dd > span {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--on-light-mute, #5b7c8d);
+  }
+
+  .review__edit {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    min-height: 40px;
+    padding: 0 0.7rem;
+    border: 1px solid rgba(8, 40, 75, 0.2);
+    border-radius: 999px;
+    background: none;
+    font: inherit;
+    font-size: 0.76rem;
+    color: var(--aq-700, #004aad);
+    cursor: pointer;
+  }
+
+  .review__total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.95rem 1rem;
+    border-radius: 14px;
+    background: rgba(16, 119, 187, 0.08);
+  }
+
+  .review__total span {
+    font-size: 0.76rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--on-light-mute, #5b7c8d);
+  }
+
+  .review__total strong {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--aq-ink, #0b3145);
+  }
+}
+
+/* on a desktop every fieldset is on the page at once as before; the review
+   cards are the same list, with the Change buttons kept because a long form is
+   just as easy to lose your place in with a mouse */
+.review {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.2rem 0 0;
+  max-width: 44rem;
+}
+
+.review__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.15rem 0.9rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(8, 40, 75, 0.14);
+  border-radius: 14px;
+}
+
+.review__row dt {
+  grid-column: 1;
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--on-light-mute, #5b7c8d);
+}
+
+.review__row dd {
+  grid-column: 1;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.review__row dd > span {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.8rem;
+  color: var(--on-light-mute, #5b7c8d);
+}
+
+.review__edit {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid rgba(8, 40, 75, 0.2);
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: 0.74rem;
+  color: var(--aq-700, #004aad);
+  cursor: pointer;
+}
+
+.review__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 44rem;
+  margin-top: 0.6rem;
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  background: rgba(16, 119, 187, 0.08);
+}
+
+.review__total strong {
+  font-size: 1.2rem;
+}
+
+/* the review is a step on a phone and a section on a desktop; on a desktop the
+   step number in the legend would be the seventh of one page, which is noise */
+@media (min-width: 761px) {
+  .fieldset--review > .fieldset__legend > span {
+    display: none;
+  }
+}
+
+/* On a desktop the whole form is on the page at once, so a review card that
+   repeats the fields a few centimetres above it would be a fifth column of the
+   same information. The summary beside the form already does that job, and the
+   calendar-and-review walk is a phone answer to a phone problem. */
+@media (min-width: 761px) {
+  .fieldset--review {
+    display: none;
   }
 }
