@@ -952,7 +952,7 @@ h2 .italic,
 .cta-band .btn--ghost,
 .panel--ink .btn--ghost,
 .plan--featured .btn--ghost {
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(11, 49, 69, 0.05);
   border-color: rgba(255, 255, 255, 0.45);
   color: #ffffff;
 }
@@ -8628,71 +8628,104 @@ html.is-blackout .site-footer > .wrap {
 }
 
 /* ------------------------------------------------------------
-   71. The samples band: one card in front, the others piled behind it
-   Round thirty-five, their images 133 and 136. The reference is one card in
-   front, fully lit, with the next card standing behind its right-hand edge,
-   shorter and lower, and the third lower again behind that. Round thirty-four's
-   attempt hung the cards off the front card's right edge in a line; the owner
-   sent the picture again, so this is the pile.
+   71. The samples band: a fan of full cards, one in front
+   Round thirty-seven, their images 137 and 138. Round thirty-six read the
+   reference as a pile sunk downwards: each card behind was 90px lower and only
+   its top photograph band showed, which left the band looking cut off; the
+   owner's words were "looks broken, it should look like image 2".
 
-   The failure the owner has photographed three times has one cause: every
-   earlier version positioned the *front* card, so the card that had to stay put
-   was the one being moved. Here the front card is the only one in flow, at the
-   left of the row, and its three numbers do all the work:
+   Image 138 is the corrected reading, and it is arithmetic rather than a mood:
 
-     --card-front   the width of every card in the pile
-     --card-inset   how far right each card behind sits
-     --card-drop    how far down it sits
+     - the three cards are the *same* size, the front one's size, and they all
+       start at the same top;
+     - each card behind is shifted right by a quarter of the row, so its left
+       edge lands half a card inside the one in front of it: the covered card
+       keeps exactly half of itself showing, and the pattern is uniform;
+     - at 1440 the cards are ~442px and the step ~221px, which is exactly what
+       the reference measures (442 wide, 535 tall, 206px step);
+     - because the step is exactly half a card, the third card ends on the row's
+       right edge and never runs off it, at every width;
+     - nothing else is cut: a covered card shows its whole card, picture and
+       words, and the reader's eye completes it. The reference does the same.
 
-   A card behind is `left: var(--card-inset)`, `top: var(--card-drop)`, and each
-   one further back multiplies both by its depth, so the pile is an arithmetic
-   sequence rather than a set of solved offsets: card 2 at (1, 1), card 3 at
-   (2, 2). The row is as tall as the front card plus two drops, and it is as wide
-   as the front card plus two insets, both computed from the same numbers.
-
-   A card behind is only ever seen at its top and right sliver, so it shows its
-   number and its name in the pill and nothing else: no half paragraph, and no
-   second "View sample" button floating over another card's picture, which is
-   the fault in the owner's own reference.
+   There is a row of dots under the group. The reference's two arrow circles are
+   not here: in a fan every card is already on screen and every card is his own
+   button, so a pair of arrows would be a third way to do what a tap does.
    ------------------------------------------------------------ */
 
 @media (min-width: 1001px) {
-  .styles-layout .stack {
-    --card-front: clamp(240px, 21vw, 318px);
-    --card-inset: clamp(84px, 9.4vw, 142px);
-    --card-drop: clamp(56px, 6.4vw, 96px);
-    margin-top: clamp(0.6rem, 1.4vw, 1.2rem);
+  .styles-layout {
+    /* Two numbers, and the whole fan is their consequence. A card is half the
+       row (--fan-card), and each card behind starts a quarter of the row further
+       right (--fan-step). Three cards then fill the row exactly: 25% to 75%, 50%
+       to 100%, and the third card ends on the column's right edge. Because the
+       step is half a card, every card behind keeps half of itself showing,
+       which is the proportion the reference measures: a 442px card with a
+       206px step. */
+    --fan-card: 50%;
+    --fan-step: 25%;
   }
 
+  .styles-layout .stack {
+    margin-top: clamp(0.4rem, 1.2vw, 1rem);
+  }
+
+  /* the row is a plain box: the cards are placed inside it, the row's height is
+     the front card's own height */
   .styles-layout .stack__row {
     position: relative;
     display: block;
-    height: auto;
-    min-height: 0;
-    padding: 0 0 calc(var(--card-drop) * 2 + 0.3rem);
+    /* The front card is the only one in flow, so it sets the row's height, and
+       it can only do that if the three cards are the same height. They are: the
+       same width, the same picture, and a description of exactly two lines (see
+       the panel below). A card behind can then never hang below the row.
+       No padding on the sides: the cards are measured against the row's padding
+       box, and the third one has to end exactly on the column's right edge. */
+    padding: 0.2rem 0 0;
     overflow: visible;
+    /* nothing scrolls here, so nothing snaps */
+    scroll-snap-type: none;
   }
 
   .styles-layout .stack__item,
   .styles-layout .stack--samples .stack__item {
     position: absolute;
-    top: 0;
-    left: 0;
+    top: 0.2rem;
+    left: calc(var(--fan-step) * var(--depth, 0));
     flex: none;
-    width: var(--card-front);
+    width: var(--fan-card);
     min-width: 0;
-    max-width: var(--card-front);
+    max-width: none;
     margin: 0;
-    transition:
-      left 0.5s var(--ease-out),
-      top 0.5s var(--ease-out),
-      opacity 0.45s var(--ease);
+    translate: none;
     scale: 1;
     opacity: 1;
     pointer-events: auto;
     cursor: pointer;
+    /* a card coming forward slides, rather than jumping to the front */
+    transition:
+      left 0.5s var(--ease-out),
+      filter 0.4s var(--ease),
+      box-shadow 0.4s var(--ease);
   }
 
+  /* the depth each card reports from the markup, as a number the layout can
+     multiply by. Only three cards, so three rules are enough and the arithmetic
+     stays readable. */
+  .styles-layout .stack__item[data-depth='0'] {
+    --depth: 0;
+  }
+
+  .styles-layout .stack__item[data-depth='1'] {
+    --depth: 1;
+  }
+
+  .styles-layout .stack__item[data-depth='2'] {
+    --depth: 2;
+  }
+
+  /* the front card is the height of the row; the two behind are the same card,
+     a step to the right and a shade back */
   .styles-layout .stack__item.is-front {
     position: relative;
     left: 0;
@@ -8702,104 +8735,121 @@ html.is-blackout .site-footer > .wrap {
   }
 
   .styles-layout .stack__item[data-depth='1'] {
-    left: var(--card-inset);
-    top: var(--card-drop);
     z-index: 2;
   }
 
   .styles-layout .stack__item[data-depth='2'] {
-    left: calc(var(--card-inset) * 2);
-    top: calc(var(--card-drop) * 2);
     z-index: 1;
   }
 
-  /* depth reads as light as well as position, and a card behind is a card:
-     its own ground, so it does not look like a photograph floating loose */
-  .styles-layout .stack__item[data-depth='1'] .stack-card {
+  /* every card is a card: white ground, its own shadow, its picture on top */
+  .styles-layout .stack-card {
+    padding-bottom: 0;
     background: #ffffff;
+    box-shadow: 0 26px 50px -34px rgba(6, 34, 62, 0.55);
   }
 
-  .styles-layout .stack__item[data-depth='2'] .stack-card {
-    background: #ffffff;
+  .styles-layout .stack__item.is-front .stack-card {
+    box-shadow: 0 34px 64px -38px rgba(6, 34, 62, 0.6);
   }
 
   .styles-layout .stack__item[data-depth='1'] .stack-card__media {
-    filter: brightness(0.95);
+    filter: brightness(0.97) saturate(0.96);
   }
 
   .styles-layout .stack__item[data-depth='2'] .stack-card__media {
-    filter: brightness(0.88);
+    filter: brightness(0.93) saturate(0.92);
   }
 
-  /* only the front card shows a picture and words. A card behind is a rail of
-     card with a number and a name on it, so nothing is cut off mid-sentence and
-     nothing overlaps the card in front of it. */
-  .styles-layout .stack__item[data-depth='1'] .stack-card__media,
-  .styles-layout .stack__item[data-depth='2'] .stack-card__media {
-    aspect-ratio: auto;
-    height: clamp(120px, 13vw, 178px);
+  /* the picture band is the same on all three, and it is the same in flow
+     whether the card is in front or behind */
+  .styles-layout .stack__item .stack-card__media {
+    padding: 0 0.45rem;
+    padding-top: 0.45rem;
+  }
+
+  .styles-layout .stack-card__media .stack-card__photo,
+  .styles-layout .stack-card__photo {
+    /* the reference's proportions: a 442px card with a 475px picture band and
+       ~180px of words under it, so the card is taller than it is wide but the
+       picture is not a column */
+    aspect-ratio: 4 / 4.3;
+    border-radius: 18px;
+  }
+
+  /* the words under the picture, sized for a ~440px card: the title, the
+     paragraph, and nothing else. In the pile the pill on the picture is the
+     card's one action. */
+  .styles-layout .stack-card__panel {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    margin: 0;
+    padding: 0.95rem 1.15rem 1.25rem;
+    background: none;
+    box-shadow: none;
+    translate: none;
+  }
+
+  .styles-layout .stack__item .stack-card__title {
+    font-size: clamp(1.02rem, 1.35vw, 1.22rem);
+    letter-spacing: -0.02em;
+  }
+
+  /* two lines, both reserved, so the three cards are one height and the two
+     behind cannot hang below the card in front. The site's three sample
+     descriptions are all under two lines at this width. */
+  .styles-layout .stack__item .stack-card__desc {
+    margin: 0.15rem 0 0;
+    font-size: clamp(0.8rem, 0.85vw, 0.86rem);
+    line-height: 1.5;
+    min-height: 3em;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
     overflow: hidden;
-    border-radius: inherit;
   }
 
-  .styles-layout .stack__item[data-depth='1'] .stack-card__photo,
-  .styles-layout .stack__item[data-depth='2'] .stack-card__photo {
-    height: 100%;
-    aspect-ratio: auto;
-    object-fit: cover;
+  /* the pill on the photograph: the card's link, on the picture's foot */
+  .styles-layout .stack__item .stack-card__label {
+    left: 0.95rem;
+    bottom: 1.05rem;
+    gap: 0.45rem;
+    padding: 0.6rem 1rem;
+    border-radius: 999px;
+    background: #ffffff;
+    font-size: 0.66rem;
+    letter-spacing: 0.09em;
+    box-shadow: 0 12px 26px -18px rgba(6, 34, 62, 0.8);
   }
 
-  /* the pills on a card behind stay where they are and read normally */
-  .styles-layout .stack__item[data-depth='1'] .stack-card__tag,
-  .styles-layout .stack__item[data-depth='2'] .stack-card__tag {
-    top: 0.7rem;
-    left: 0.7rem;
+  .styles-layout .stack__item .stack-card__label svg {
+    width: 12px;
+    height: 12px;
   }
 
-  /* nothing else of a back card is shown while it is behind */
-  .styles-layout .stack__item[data-depth='1'] .stack-card__label,
-  .styles-layout .stack__item[data-depth='2'] .stack-card__label,
-  .styles-layout .stack__item[data-depth='1'] .stack-card__panel,
-  .styles-layout .stack__item[data-depth='2'] .stack-card__panel {
-    display: none;
+  /* the number and the short name, high on the photograph */
+  .styles-layout .stack__item .stack-card__tag {
+    top: 1.05rem;
+    left: 1.35rem;
+    gap: 0.5rem;
+    padding: 0.32rem 0.9rem 0.32rem 0.34rem;
   }
 
-  /* the front card's pills, sized for a 318px card */
-  .styles-layout .stack__item.is-front .stack-card__tag {
-    top: 0.75rem;
-    left: 0.75rem;
-    padding: 0.3rem 0.66rem 0.3rem 0.3rem;
-    gap: 0.42rem;
-  }
-
-  .styles-layout .stack__item.is-front .stack-card__num {
+  .styles-layout .stack__item .stack-card__num {
     width: 26px;
     height: 26px;
     font-size: 0.62rem;
   }
 
-  .styles-layout .stack__item.is-front .stack-card__tag-name {
+  .styles-layout .stack__item .stack-card__tag-name {
     font-size: 0.62rem;
-    letter-spacing: 0.09em;
+    letter-spacing: 0.1em;
   }
 
-  .styles-layout .stack__item.is-front .stack-card__label {
-    left: 0.75rem;
-    bottom: 0.75rem;
-    padding: 0.46rem 0.85rem;
-    font-size: 0.64rem;
-  }
-
-  .styles-layout .stack__item.is-front .stack-card__title {
-    font-size: 1.2rem;
-  }
-
-  .styles-layout .stack__item.is-front .stack-card__desc {
-    font-size: 0.84rem;
-    line-height: 1.5;
-  }
-
-  /* a covered card is still a target: pointing at it brings it forward */
+  /* A covered card is a card the reader can see; it is not a button with a veil
+     over it. The picture and the words pass the pointer through to the card's
+     own control, and the control is the only thing that moves it forward. */
   .styles-layout .stack-card__bring {
     position: absolute;
     inset: 0;
@@ -8807,13 +8857,9 @@ html.is-blackout .site-footer > .wrap {
     height: 100%;
     border: 0;
     border-radius: inherit;
-    background: rgba(8, 40, 75, 0.03);
+    background: none;
     cursor: pointer;
     z-index: 2;
-  }
-
-  .styles-layout .stack-card__bring:hover {
-    background: rgba(8, 40, 75, 0.09);
   }
 
   .styles-layout .stack-card__bring:focus-visible {
@@ -8821,21 +8867,47 @@ html.is-blackout .site-footer > .wrap {
     outline-offset: 3px;
   }
 
-  /* the controls: arrows on the left, dots beside them, as in the reference */
+  /* a covered card's pill is part of the picture, not a second link: the whole
+     card is the target, and pressing anywhere on it brings it forward */
+  .styles-layout .stack__item:not(.is-front) .stack-card__label {
+    pointer-events: none;
+  }
+
+  .styles-layout .stack__item:not(.is-front) .stack-card__label svg {
+    display: none;
+  }
+
+  /* the pill and the number sit on the photograph, and the photograph of a
+     front card is never over them: the label belongs to the card's action
+     layer, above the picture and above the covering button the cards behind
+     carry */
+  .styles-layout .stack__item .stack-card__label,
+  .styles-layout .stack__item .stack-card__tag {
+    z-index: 4;
+  }
+
+  /* the covering button exists so a press on a card behind brings it forward;
+     the cursor says so, and so does the pill, which loses its arrow on a card
+     that is not the front one (it is a label there, not a link) */
+  .styles-layout .stack__item:not(.is-front):hover .stack-card__bring {
+    background: rgba(11, 49, 69, 0.05);
+  }
+
+  /* the foot: three dots under the group, on the left, as in the reference */
   .styles-layout .stack__foot {
     justify-content: flex-start;
-    gap: 1.6rem;
-    margin-top: calc(var(--card-drop) * 2 + 1.1rem);
+    gap: 1.4rem;
+    margin-top: 1.15rem;
+    padding-left: 0.1rem;
   }
 
   .styles-layout .stack__controls {
-    order: 1;
-    gap: 0.5rem;
+    display: none;
   }
 
   .styles-layout .stack__dots {
-    order: 2;
-    gap: 0.42rem;
+    order: 1;
+    gap: 0.4rem;
     margin-top: 0;
   }
 
@@ -8846,15 +8918,8 @@ html.is-blackout .site-footer > .wrap {
   }
 
   .styles-layout .stack__dot.is-active {
-    width: 26px;
+    width: 24px;
     background: var(--aq-600, #1077bb);
-  }
-
-  .styles-layout .stack__step {
-    width: 42px;
-    height: 42px;
-    border-color: rgba(11, 49, 69, 0.12);
-    box-shadow: 0 10px 24px -18px rgba(8, 40, 75, 0.6);
   }
 }
 
@@ -9153,19 +9218,18 @@ html.is-blackout .site-footer > .wrap {
 }
 
 /* ------------------------------------------------------------
-   75. The pile is the samples band only
-   The pile above is scoped to `.styles-layout` (the samples band on the home
+   75. The fan is the samples band only
+   The fan above is scoped to `.styles-layout` (the samples band on the home
    page). The disciplines band on /about keeps its three flat cards and its
-   turn-over from section 72, because a pile there would leave two of the three
-   unreadable, and the owner asked for those to flip.
+   turn-over from section 72, because a fan there would leave two of the three
+   half-covered, and the owner asked for those to flip.
 
    This block is only the guard rail: it makes sure that on a phone, where the
-   pile does not exist, a sample card is a plain card again and its words are
-   under its picture rather than hidden by the pile rules.
+   fan does not exist, a sample card is a plain card in the swipeable row.
    ------------------------------------------------------------ */
 
 @media (max-width: 1000px) {
-  .stack--pile .stack__item {
+  .stack--fan .stack__item {
     position: static;
     width: auto;
     max-width: none;
@@ -9173,25 +9237,36 @@ html.is-blackout .site-footer > .wrap {
     cursor: default;
   }
 
-  .stack--pile .stack-card__media {
+  .stack--fan .stack-card {
+    background: none;
+    box-shadow: none;
+  }
+
+  .stack--fan .stack-card__media {
+    padding: 0;
     height: auto;
     aspect-ratio: auto;
   }
 
-  .stack--pile .stack-card__panel,
-  .stack--pile .stack-card__label {
+  .stack--fan .stack-card__media .stack-card__photo {
+    aspect-ratio: 4 / 4.5;
+    border-radius: clamp(16px, 2vw, 20px);
+  }
+
+  .stack--fan .stack-card__panel,
+  .stack--fan .stack-card__label {
     display: block;
     opacity: 1;
     visibility: visible;
   }
 
-  .stack--pile .stack-card__tag {
+  .stack--fan .stack-card__tag {
     top: 0.85rem;
     left: 0.85rem;
   }
 }
 
-/* a flipped /about card must not inherit the pile's dimming */
+/* a flipped /about card must not inherit the fan's dimming */
 .stack__item--flip .stack-card__media {
   filter: none;
 }

@@ -403,7 +403,7 @@ export default function Home() {
               items={styleCards}
               label="Three sample pages"
               className="stack--samples"
-              pile
+              fan
             />
           </div>
         </div>

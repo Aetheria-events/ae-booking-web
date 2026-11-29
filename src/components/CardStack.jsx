@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from './Icons';
+import { useWide } from './useWide';
 
 /**
  * Cards stacked in depth on a desktop, a plain swipeable row on a phone.
@@ -36,11 +37,15 @@ export default function CardStack({
   items,
   className = '',
   label = 'Cards',
-  /* the samples band is a pile behind the front card; the disciplines band is
-     three flat cards that turn over. See section 75. */
-  pile = false,
+  /* the samples band is a fan of full cards, one in front; the disciplines
+     band is three flat cards that turn over. See sections 71 and 72. */
+  fan = false,
 }) {
   const trackRef = useRef(null);
+  /* the fan and the row are different machinery: the row scrolls, the fan does
+     not. The dots have to drive whichever one is on screen, so the component
+     asks the same question the stylesheet does. */
+  const wide = useWide();
   const [active, setActive] = useState(0);
   const [index, setIndex] = useState(0);
   const [edges, setEdges] = useState({ start: true, end: false });
@@ -94,7 +99,12 @@ export default function CardStack({
     const track = trackRef.current;
     if (!track) return;
     const clamped = Math.max(0, Math.min(count - 1, target));
-    track.scrollTo({ left: clamped * stride(), behavior: 'smooth' });
+    if (typeof track.scrollTo === 'function') {
+      track.scrollTo({ left: clamped * stride(), behavior: 'smooth' });
+    } else {
+      // an environment without smooth scrolling still gets the position
+      track.scrollLeft = clamped * stride();
+    }
     setIndex(clamped);
   };
 
@@ -112,7 +122,7 @@ export default function CardStack({
 
   return (
     <div
-      className={`stack ${pile ? 'stack--pile' : ''} ${className}`.trim()}
+      className={`stack ${fan ? 'stack--fan' : ''} ${className}`.trim()}
       data-active={active}
     >
       <ul className="stack__row" ref={trackRef} aria-label={label} tabIndex={0} role="group">
@@ -127,6 +137,19 @@ export default function CardStack({
               className={`stack__item${isFront ? ' is-front' : ''}${item.flip ? ' stack__item--flip' : ''}`}
               data-depth={depth}
               data-index={i}
+              /* On the phone the row scrolls, so a card that is only partly in
+                 view is brought into view by pressing it: the next card moves
+                 forward. A press on the card's own link is left alone, because
+                 that is the action the reader chose. */
+              onClick={
+                wide
+                  ? undefined
+                  : (event) => {
+                      if (i === index) return;
+                      if (event.target.closest('a, button')) return;
+                      goTo(i);
+                    }
+              }
             >
               <article className="stack-card">
                 {/* two faces, so a card can turn over: the front is the picture,
@@ -156,10 +179,33 @@ export default function CardStack({
                       <span className="stack-card__tag-name">{item.tag ?? item.title}</span>
                     </span>
 
-                    <span className="stack-card__label" aria-hidden="true">
-                      {item.label ?? item.tag}
-                      <ArrowRight aria-hidden="true" />
-                    </span>
+                    {/* The card's one action, and it is the pill on the photo.
+                        In the fan the pill sits on the front card, which is
+                        the card the reader is looking at, so it is the link
+                        itself rather than decoration over a link below. On a
+                        flat card (the disciplines band) the words below carry
+                        the action instead, so there the pill is decoration. */}
+                    {item.flip || item.pillLink === false ? (
+                      <span className="stack-card__label" aria-hidden="true">
+                        {item.label ?? item.tag}
+                        <ArrowRight aria-hidden="true" />
+                      </span>
+                    ) : (
+                      <a
+                        className="stack-card__label"
+                        href={item.href}
+                        /* a keyboard reader tabbing into a card behind brings it
+                           forward first, so the pill they are about to press is
+                           the pill they can see */
+                        onFocus={wide && !isFront && fan ? () => bring(i) : undefined}
+                      >
+                        {item.label ?? item.tag}
+                        <ArrowRight aria-hidden="true" />
+                        {item.href?.startsWith('http') && (
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        )}
+                      </a>
+                    )}
 
                     {/* a card that turns over names itself on the picture, so a
                         card with no words showing still says what it is */}
@@ -171,7 +217,11 @@ export default function CardStack({
                   <div className="stack-card__panel">
                     <h3 className="stack-card__title">{item.title}</h3>
                     <p className="stack-card__desc">{item.desc ?? item.body}</p>
-                    {(() => {
+                    {/* In the fan the pill on the photo is the card's one
+                        action, so the words under it are words and nothing
+                        else: no second "view the sample" under a button that
+                        already says the same thing. */}
+                    {!fan && (() => {
                       const external = item.href?.startsWith('http');
                       const Cta = external ? 'a' : Link;
                       const extra = external
@@ -215,7 +265,7 @@ export default function CardStack({
           on a desktop it is the stack's previous/next and its three dots. It is
           rendered only when it can do something: a phone row that fits, and a
           stack of one card, need no controls. */}
-      {(scrollable || count > 1) && (
+      {(wide || scrollable || count > 1) && (
         <div className="stack__foot">
           <div className="stack__dots" role="tablist" aria-label={`${label}: choose one`}>
             {items.map((item, i) => (
@@ -226,7 +276,7 @@ export default function CardStack({
                 className={`stack__dot${i === index ? ' is-active' : ''}`}
                 aria-selected={i === index}
                 aria-label={item.title}
-                onClick={() => (scrollable ? goTo(i) : bring(i))}
+                onClick={() => (wide ? bring(i) : goTo(i))}
               />
             ))}
           </div>
@@ -235,19 +285,19 @@ export default function CardStack({
             <button
               type="button"
               className="stack__step"
-              onClick={() => (scrollable ? goTo(index - 1) : step(-1))}
+              onClick={() => (wide ? step(-1) : goTo(index - 1))}
               aria-label="Previous card"
               data-dir="prev"
-              disabled={scrollable ? edges.start : false}
+              disabled={wide ? false : edges.start}
             >
               <ArrowRight />
             </button>
             <button
               type="button"
               className="stack__step"
-              onClick={() => (scrollable ? goTo(index + 1) : step(1))}
+              onClick={() => (wide ? step(1) : goTo(index + 1))}
               aria-label="Next card"
-              disabled={scrollable ? edges.end : false}
+              disabled={wide ? false : edges.end}
             >
               <ArrowRight />
             </button>

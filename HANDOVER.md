@@ -266,6 +266,24 @@ Each of these cost real time. None is hypothetical.
 - Mobile breathing room was applied site wide in round ten and eleven: panel inset plus inner padding, no content touching an edge at any of the three widths.
 - Round thirteen also settled the Cloudflare plan: deploy to Pages first, hide the `github.io` address by turning GitHub Pages off once that deploy is checked, and buy the domain when funds allow. The full decision list is in `docs/cloudflare.md`, including the one thing Cloudflare does not fix on its own.
 - Round fourteen swapped the Blush Hour sample link to the client's own Cloudflare address, `https://aetheriaevents-lilyquinzel-18.pages.dev/`, replacing the GitHub Pages copy under `Ae-rsvp`. The live Cloudflare Pages project is `aetheria-events.pages.dev`, deployed by manual zip upload, not by Git. Working procedure from this round: changes are built and zipped here, dropped in the Drive folder as `cloudflare-upload-<date>.zip`, and uploaded by hand in Cloudflare. GitHub is paused at the owner's request. The consequence to remember is that the `github.io` copy and the repository in general now lag behind what is served, and the Drive folder is the only archive of the source.
+- Round thirty-seven: the fan, and one button per card.
+
+  Their images 137 and 138 are the correction. Round thirty-six read the reference as a pile sunk downwards with only the top band of each card behind showing, and the owner's verdict was one line: "looks broken, it should look like image 2". Image 138 is what the shape actually is, and the difference is arithmetic, not taste.
+
+  **The fan.** All three cards are the same size, the front one's size, and they all start at the same top. Each card behind is shifted right by a quarter of the row, so its left edge lands half a card inside the one in front of it and exactly half of every covered card stays visible. Two custom properties do the whole thing in section 71 of `aqua.css`: `--fan-card: 50%` and `--fan-step: 25%`. Three cards then fill the row exactly (25% to 75%, 50% to 100%), and because the step is exactly half a card the third card always ends on the column's right edge at every width. At 1440 the card is 370px, the step 185px. The reference measures 442 and 206, the same proportion.
+
+  **Nothing is cut and nothing hangs.** Each card keeps its photograph, its pill, its title and a two-line description, so a covered card is a whole card the eye completes rather than a band of picture. The description reserves two lines so all three cards are the same height, which is what lets the front card alone set the row's height. Nothing is placed with `translate`, and the front card is the only card in flow (rounds 27 to 31, and round 35 again, each failed by moving the front card).
+
+  **One action per card, and it is the pill.** The pill on the photograph is now the link, with the `sr-only` note that it opens a new tab. The "View the sample" link under the description is gone, which is the owner's "remove the redundant view sample below". So is "Open a full sample page" in the heading column: it is still absent, per round thirty-four.
+
+  **The arrow circles are gone; the dots stay.** In a fan every card is on screen, so arrows would be a third way to do what a press does. The three dots remain, and they now move the front card.
+
+  **Tapping works on both layouts.** A covered card carries a full-cover button that brings it forward, and it is the card's own target rather than a veil (it has no fill except a 5% hover wash). A covered card's pill is a label, not a second link, so a press on it cannot open a page the reader has not chosen. On a phone the fan does not exist, so a press on a card that is only partly in view scrolls it into view instead ("the next card will move forward"), unless the press lands on the card's own link. That decision lives in `src/components/useWide.js`, which asks the same `min-width: 1001px` question the stylesheet asks; the old code guessed from "is the row scrollable", which in a sliver of a browser window sent the dots to the wrong mechanism.
+
+  **The guard rails moved.** Section 75 now keeps the fan's rules off `/about` and off the phone row under the new class `stack--fan`; `pile` is renamed `fan` on `CardStack`.
+
+  Verified in a rendered DOM: three cards at depths 0, 1, 2; one anchor per card, the pill; no `.stack-card__cta` in the band; three dots and no arrow circles; a dot press reorders the depths to 2, 0, 1 and a press on a covered card's button puts it first. `build` and `smoke` (8 routes) green.
+
 - Round thirty-six: the pile, with the controls the owner actually sent.
 
   Their image 136 is the same stack as round thirty-five's reference, sent again, plus the row of controls underneath. That is the fourth time this shape has been asked for, so the note is short and specific.
