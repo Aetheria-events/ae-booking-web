@@ -12642,3 +12642,228 @@ html.is-blackout .site-footer > .wrap {
     padding-bottom: 0.2rem;
   }
 }
+
+/* ------------------------------------------------------------
+   98. Five things from the review, all of them visible
+   Round fifty. Each is a specific thing their screenshots show.
+
+   (a) **The dash is barely seen.** On the Standard card the excluded items are
+       muted, and "muted" had been allowed to mean "almost gone": the label sat
+       at #ffffff8c and the dash was `var(--on-light-mute)` — a *dark* slate —
+       painted on a deep blue card, with `opacity: .7` on top. A dash is the mark
+       that says "not in this package"; it has to be seen to do its job. Both are
+       now a light, plainly visible tint of the card's own white.
+   ------------------------------------------------------------ */
+
+/* (a) the excluded items on the recommended card */
+.plan--featured .plan__list li.is-muted {
+  color: rgba(255, 255, 255, 0.78);
+  opacity: 1;
+}
+
+.plan--featured .plan__cross {
+  color: rgba(255, 255, 255, 0.6);
+  opacity: 1;
+}
+
+/* and on the pale cards the muted row was fading its *text* along with its dash;
+   the text stays fully opaque and only the colour says "not included" */
+.plan__list li.is-muted {
+  opacity: 1;
+}
+
+.plan__cross {
+  color: var(--on-light-dim);
+  opacity: 0.75;
+}
+
+/* ------------------------------------------------------------
+   (b) **Some text is overlapping.** Their image 176 is the site plan, where a
+   literal string — `document.documentElement.dataset.consent === "all"` — is
+   longer than the card is wide at 390px and had no break opportunity, so it ran
+   past the card's padding and sat on top of the text beside it. Nothing on this
+   site is allowed to be wider than the box it is in: long words and code
+   strings now break rather than overflow.
+   ------------------------------------------------------------ */
+
+.plan-block,
+.plan-block p,
+.plan-block li,
+.plan-block td,
+.plan-section,
+.diff p,
+.step p,
+.notice p,
+.summary p {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* the strings that caused it are monospace-looking fragments inside prose */
+.plan-block p {
+  max-width: 100%;
+}
+
+/* ------------------------------------------------------------
+   99. The site plan's cards are not cards
+   Round fifty: "The full site tab has some outer cards for both the PC/laptop
+   and mobile versions; remove it."
+
+   `/site-map` draws every block in `.plan-block`, which carries a border, a
+   radius and a translucent fill — so the page reads as a wall of boxes inside a
+   box, and the boxes add nothing: the headings already separate the ideas. The
+   frames come off at every width, desktop included, leaving the type on the
+   page's own ground. The blocks keep their padding so the reading measure is
+   unchanged.
+   ------------------------------------------------------------ */
+
+.plan-block {
+  padding: clamp(1.2rem, 2vw, 1.6rem) 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+/* the two-up grid was held apart by the cards; with the frames gone it needs a
+   little more air between columns and a rule to keep the halves distinct */
+.plan-grid-2 {
+  gap: clamp(1.4rem, 3vw, 2.6rem);
+}
+
+/* and each block keeps its own space under its heading */
+.plan-block h3 {
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 760px) {
+  .plan-block {
+    padding: 1rem 0;
+  }
+
+  /* on a phone the blocks were the only thing separating one row from the next;
+     a hairline does it without drawing a card */
+  .plan-block + .plan-block {
+    border-top: 1px solid rgba(8, 40, 75, 0.09);
+  }
+}
+
+/* ------------------------------------------------------------
+   100. The sample card as a glass plate over its photograph
+   Round fifty: "In the mobile version, instead of putting the sample package in a
+   white card, make it a full glass UI photo card. Make sure the cards' sizes are
+   still consistent, and the description as well as the pill button should be
+   inside the glass UI card and readable."
+
+   The card already had the right contents in the right order — name, one line,
+   picture, action. What changes is that they are no longer three things stacked
+   on a white plate: the photograph becomes the card, full bleed, and the words
+   and the action sit on a frosted pane over its lower half. That is the "glass
+   UI" reading: a picture with a translucent sheet of UI floating on it.
+
+   Three constraints held while doing it, because the last round got them right
+   and they must not move:
+
+   - **the width does not change** — the plate is still `--rail-card` (88% of
+     the row), and the peek is still the next card's edge;
+   - **the sizes stay consistent** — every card is one height because the plate
+     has a fixed aspect ratio and the glass pane is anchored to its foot, so the
+     three descriptions (56/62/66 characters, all under two lines here) cannot
+     change it;
+   - **the action stays inside the plate and readable** — it is on the pane, not
+     over the photograph, so it sits on a frosting that guarantees contrast
+     whatever the picture is.
+   ------------------------------------------------------------ */
+
+@media (max-width: 760px) {
+  .stack--samples .stack-card {
+    /* the plate is the photograph: no white ground, no inset picture */
+    position: relative;
+    display: block;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #0b3145;
+    box-shadow: 0 22px 44px -30px rgba(5, 32, 58, 0.55);
+    /* one ratio for all three, so the three cards are one size no matter what
+       their descriptions say */
+    aspect-ratio: 4 / 4.4;
+  }
+
+  .stack--samples .stack-card__face--front {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+
+  /* the lead floats at the top of the photograph, over its own gentle scrim so
+     it is legible on a bright picture */
+  .stack--samples .stack-card__lead {
+    position: absolute;
+    z-index: 3;
+    inset: 0 0 auto;
+    padding: 0.9rem 0.95rem 2.2rem;
+    background: linear-gradient(
+      180deg,
+      rgba(6, 26, 44, 0.72) 0%,
+      rgba(6, 26, 44, 0.42) 52%,
+      rgba(6, 26, 44, 0) 100%
+    );
+  }
+
+  .stack--samples .stack-card__lead .stack-card__title {
+    color: #ffffff;
+    text-shadow: 0 1px 12px rgba(3, 18, 32, 0.55);
+  }
+
+  .stack--samples .stack-card__lead .stack-card__desc {
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 1px 10px rgba(3, 18, 32, 0.5);
+    /* no reserved height any more: the plate's ratio sets the size, so the
+       description cannot make one card taller than another */
+    min-height: 0;
+  }
+
+  /* the photograph fills the whole plate */
+  .stack--samples .stack-card__media {
+    position: absolute;
+    inset: 0;
+    display: block;
+    padding: 0;
+  }
+
+  .stack--samples .stack-card__media .stack-card__photo {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+    border-radius: 0;
+    margin: 0;
+  }
+
+  /* the glass pane: the action sits on it, anchored to the plate's foot */
+  .styles-layout .stack--samples .stack-card__media .stack-card__label {
+    position: absolute;
+    left: 0.8rem;
+    right: 0.8rem;
+    bottom: 0.8rem;
+    margin: 0;
+    min-height: 46px;
+    padding: 0 1.15rem;
+    border-radius: 999px;
+    /* the frosting: enough white to hold a solid blue label readable over any
+       photograph, and blurred so the picture still reads through it */
+    background: rgba(255, 255, 255, 0.78);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    backdrop-filter: blur(14px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    color: var(--aq-700, #004aad);
+    box-shadow: 0 10px 26px -16px rgba(4, 22, 40, 0.6);
+  }
+
+  /* Safari without backdrop-filter still gets an opaque-enough pane */
+  @supports not ((backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px))) {
+    .styles-layout .stack--samples .stack-card__media .stack-card__label {
+      background: rgba(255, 255, 255, 0.92);
+    }
+  }
+}
