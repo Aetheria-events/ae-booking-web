@@ -47,9 +47,10 @@ export default function CardStack({
      asks the same question the stylesheet does. */
   const wide = useWide();
   const [active, setActive] = useState(0);
+  /* which card the phone row has scrolled to. The dots used to read this; since
+     round thirty-eight it only decides whether a press on a card should scroll
+     the row, so it is still needed. */
   const [index, setIndex] = useState(0);
-  const [edges, setEdges] = useState({ start: true, end: false });
-  const [scrollable, setScrollable] = useState(false);
   const count = items.length;
 
   /* ---------- the phone row ---------- */
@@ -66,14 +67,8 @@ export default function CardStack({
     const track = trackRef.current;
     if (!track) return;
     const step = stride();
-    const maxScroll = track.scrollWidth - track.clientWidth;
     const next = step > 0 ? Math.round(track.scrollLeft / step) : 0;
     setIndex(Math.max(0, Math.min(count - 1, next)));
-    setEdges({
-      start: track.scrollLeft <= 2,
-      end: maxScroll <= 2 || track.scrollLeft >= maxScroll - 2,
-    });
-    setScrollable(maxScroll > 2);
   }, [count, stride]);
 
   useEffect(() => {
@@ -108,16 +103,12 @@ export default function CardStack({
     setIndex(clamped);
   };
 
-  /* ---------- the desktop stack ---------- */
+  /* ---------- the desktop fan ---------- */
 
   const bring = (target) => {
     setActive(target);
-    // the dots follow the stack, so the two controls never disagree
+    // the row's own position and the fan's front card agree
     setIndex(target);
-  };
-
-  const step = (delta) => {
-    bring((active + delta + count) % count);
   };
 
   return (
@@ -261,49 +252,13 @@ export default function CardStack({
         })}
       </ul>
 
-      {/* One control strip for both layouts. On the phone it is the scroll rail;
-          on a desktop it is the stack's previous/next and its three dots. It is
-          rendered only when it can do something: a phone row that fits, and a
-          stack of one card, need no controls. */}
-      {(wide || scrollable || count > 1) && (
-        <div className="stack__foot">
-          <div className="stack__dots" role="tablist" aria-label={`${label}: choose one`}>
-            {items.map((item, i) => (
-              <button
-                key={`dot-${item.key ?? item.title}`}
-                type="button"
-                role="tab"
-                className={`stack__dot${i === index ? ' is-active' : ''}`}
-                aria-selected={i === index}
-                aria-label={item.title}
-                onClick={() => (wide ? bring(i) : goTo(i))}
-              />
-            ))}
-          </div>
-
-          <div className="stack__controls">
-            <button
-              type="button"
-              className="stack__step"
-              onClick={() => (wide ? step(-1) : goTo(index - 1))}
-              aria-label="Previous card"
-              data-dir="prev"
-              disabled={wide ? false : edges.start}
-            >
-              <ArrowRight />
-            </button>
-            <button
-              type="button"
-              className="stack__step"
-              onClick={() => (wide ? step(1) : goTo(index + 1))}
-              aria-label="Next card"
-              disabled={wide ? false : edges.end}
-            >
-              <ArrowRight />
-            </button>
-          </div>
-        </div>
-      )}
+      {/* Round thirty-eight: the strip under the cards is gone. It was the
+          reference's dots and arrows, copied faithfully and then removed twice by
+          the owner: "image 1 and 2 can be found on home page and about our team
+          page, REMOVE IT". Nothing is lost by it. On a laptop every card is on
+          screen and a press on one brings it forward; on a phone the row is
+          swiped, which is the gesture the row was built for. A hidden control
+          that only repeats a gesture is furniture. */}
     </div>
   );
 }

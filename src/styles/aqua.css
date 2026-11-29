@@ -9298,3 +9298,50 @@ html.is-blackout .site-footer > .wrap {
     display: none;
   }
 }
+
+/* ------------------------------------------------------------
+   76. No strip under the cards
+   Round thirty-eight, their images 139 and 140. The two pictures are the
+   control strip under the sample cards on the home page (two arrow circles then
+   three dots) and under the discipline cards on /about (three dots, two arrow
+   circles at the far right), and the instruction was one line: "REMOVE IT".
+
+   The markup for it is gone as well (CardStack no longer renders a
+   `.stack__foot`), so this block is the belt to that braces: a strip that is
+   not in the page cannot be re-added by an old rule, and a stale cached bundle
+   cannot bring one back.
+
+   Nothing is lost by the removal. On a laptop all three cards are on screen and
+   a press on a covered card brings it forward; on a phone the row is swiped,
+   which is the gesture the row was built for. A control that only repeats a
+   gesture is furniture.
+   ------------------------------------------------------------ */
+
+.stack__foot,
+.stack__dots,
+.stack__controls {
+  display: none !important;
+}
+
+/* ------------------------------------------------------------
+   77. The turned-over card is brand blue
+   Round thirty-eight, their image 141. The back of a discipline card on /about
+   was a navy of its own (#0d2b47 to #0b2740), which reads as a different
+   company's dark blue next to everything else on the site. It is now the
+   logo's blue: the deep brand blue #002F6C to the brand blue #004AAD, with the
+   sky at the edge for the same reason the rest of the palette uses it.
+
+   Type stays white and the card's one link stays the warm sand it was, because
+   that pair was already measured against a dark ground on other bands.
+   ------------------------------------------------------------ */
+
+@media (min-width: 1001px) {
+  .stack__item--flip .stack-card__face--back .stack-card__panel {
+    background: linear-gradient(
+      155deg,
+      #004aad 0%,
+      #00408f 46%,
+      #002f6c 100%
+    );
+  }
+}

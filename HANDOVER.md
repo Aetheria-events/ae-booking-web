@@ -266,6 +266,15 @@ Each of these cost real time. None is hypothetical.
 - Mobile breathing room was applied site wide in round ten and eleven: panel inset plus inner padding, no content touching an edge at any of the three widths.
 - Round thirteen also settled the Cloudflare plan: deploy to Pages first, hide the `github.io` address by turning GitHub Pages off once that deploy is checked, and buy the domain when funds allow. The full decision list is in `docs/cloudflare.md`, including the one thing Cloudflare does not fix on its own.
 - Round fourteen swapped the Blush Hour sample link to the client's own Cloudflare address, `https://aetheriaevents-lilyquinzel-18.pages.dev/`, replacing the GitHub Pages copy under `Ae-rsvp`. The live Cloudflare Pages project is `aetheria-events.pages.dev`, deployed by manual zip upload, not by Git. Working procedure from this round: changes are built and zipped here, dropped in the Drive folder as `cloudflare-upload-<date>.zip`, and uploaded by hand in Cloudflare. GitHub is paused at the owner's request. The consequence to remember is that the `github.io` copy and the repository in general now lag behind what is served, and the Drive folder is the only archive of the source.
+- Round thirty-eight: the strip under the cards is gone, and the turned card is brand blue.
+
+  Two pictures and two lines. Images 139 and 140 are the control strip under the sample cards on the home page (two arrow circles, then three dots) and under the discipline cards on /about (three dots, two arrow circles at the far right), and the instruction was "REMOVE IT".
+
+  **The strip is removed, not just hidden.** `CardStack` no longer renders `.stack__foot` at all, and section 76 of `aqua.css` hides `.stack__foot`, `.stack__dots` and `.stack__controls` outright, so neither an old rule nor a cached bundle can bring one back. The state that only the strip used (`edges`, `scrollable`, the previous/next `step`) went with it; `index` stays, because it is what tells a press on a phone card whether the row needs scrolling.
+
+  Nothing is lost. On a laptop all three cards are on screen and a press on a covered card brings it forward. On a phone the row is swiped, which is the gesture the row was built for. Verified in a rendered DOM: zero `.stack__foot`, zero `.stack__dot`, zero `.stack__step` on `/` at desktop and phone width and on `/about`.
+
+  **Image 141 is the back of a discipline card.** Its dark ground was a navy of its own (`#0d2b47` to `#0b2740`), which sits beside the logo's blues as a different company's dark blue. Section 77 re-points it to a gradient of the logo's own colours: `#004AAD` to `#002F6C`. The white type and the warm sand link are unchanged.
 - Round thirty-seven: the fan, and one button per card.
 
   Their images 137 and 138 are the correction. Round thirty-six read the reference as a pile sunk downwards with only the top band of each card behind showing, and the owner's verdict was one line: "looks broken, it should look like image 2". Image 138 is what the shape actually is, and the difference is arithmetic, not taste.
