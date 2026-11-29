@@ -11838,27 +11838,30 @@ html.is-blackout .site-footer > .wrap {
   /* ---- the samples card ---- */
 
   /* the lead sits on the plate, above the picture */
+  /* the name lines up with the photograph's left edge, which is the plate's
+     own inset — the reference does the same, and it is what stops the title
+     looking like it is falling off the card's corner */
   .stack-card__lead {
     display: block;
-    padding: 0.35rem 0.3rem 0.7rem;
+    padding: 0.15rem 0 0.6rem;
   }
 
   .styles-layout .stack-card__lead .stack-card__title,
   .stack--disciplines .stack-card__lead .stack-card__title {
     margin: 0;
-    font-size: clamp(1rem, 4.4vw, 1.1rem);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
+    font-size: clamp(1.02rem, 4.5vw, 1.12rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
     color: var(--aq-ink, #0b3145);
   }
 
   .styles-layout .stack-card__lead .stack-card__desc,
   .stack--disciplines .stack-card__lead .stack-card__desc {
-    margin: 0.25rem 0 0;
-    font-size: clamp(0.78rem, 3.4vw, 0.84rem);
+    margin: 0.3rem 0 0;
+    font-size: clamp(0.84rem, 3.6vw, 0.9rem);
     font-weight: 400;
-    line-height: 1.4;
+    line-height: 1.38;
     color: var(--on-light-mute, #5b7c8d);
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -11877,14 +11880,14 @@ html.is-blackout .site-footer > .wrap {
 
   /* the plate's ground, the picture's inset, and the picture as the big object */
   .stack--samples .stack-card {
-    padding: 0.6rem 0.6rem 0.15rem;
+    padding: 0.75rem 0.75rem 0.7rem;
     background: #ffffff;
     border-radius: 18px;
     box-shadow: 0 18px 34px -30px rgba(5, 32, 58, 0.4);
   }
 
   .stack--samples .stack-card__media .stack-card__photo {
-    aspect-ratio: 4 / 3.2;
+    aspect-ratio: 4 / 3;
     border-radius: 13px;
   }
 
@@ -11900,7 +11903,8 @@ html.is-blackout .site-footer > .wrap {
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
-    padding: 0.55rem 0.3rem 0.5rem;
+    padding: 0;
+    margin: 0;
   }
 
   /* the pill on the photo becomes the card's foot button; it is positioned
@@ -11910,10 +11914,11 @@ html.is-blackout .site-footer > .wrap {
     inset: auto;
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    margin-top: 0.7rem;
+    align-self: flex-start;
+    gap: 0.45rem;
+    margin-top: 0.75rem;
     min-height: 44px;
-    padding: 0 1rem;
+    padding: 0 1.15rem;
     border-radius: 999px;
     background: var(--aq-700, #004aad);
     font-size: 0.76rem;
@@ -11933,57 +11938,128 @@ html.is-blackout .site-footer > .wrap {
     padding: 1rem 0.95rem 1rem;
   }
 
-  /* the reference's foot is one row: two lines of small print on the left, the
-     action on the right, sharing a centre line. The card's price already sits
-     under its name at the top, which is the reference's own "After Voucher"
-     line, so the foot carries the delivery time, the guest ceiling and the
-     button rather than a second price. */
+  /* ---- the foot: the reference's two columns, read literally ----
+
+     The reference's card closes with a two-column row, and the split is the
+     whole point of it:
+
+        left column   two stacked lines of small print, left-aligned
+        right column  the action, vertically centred against them
+
+     My first attempt at this put the delivery line and the guest ceiling in
+     the left column and let the button span both rows. It failed for a reason
+     that is obvious in the owner's screenshot and not in the CSS: "2–4 WORKING
+     DAYS" is set nowrap on purpose (a date range that breaks across lines is
+     unreadable), so the left column demanded its full width, the 1fr above it
+     collapsed to the width of "DELIVERED IN", and the delivery line broke into
+     two words and ran underneath the button.
+
+     So the left column is given a floor wide enough for the nowrap range, and
+     the button — which is the wider object — is allowed to sit under it if the
+     card is too narrow to hold both. Nothing overlaps, because nothing is
+     absolutely placed. */
   .plan-row__item .plan__foot {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      'turnaround action'
-      'limits action';
     align-items: center;
-    column-gap: 0.7rem;
-    row-gap: 0.5rem;
-    padding-top: 0.8rem;
-    margin-top: 0.8rem;
-    border-top: 1px solid rgba(8, 40, 75, 0.09);
+    column-gap: 0.6rem;
+    row-gap: 0.6rem;
+    padding-top: 0.75rem;
+    margin-top: 0.75rem;
+    border-top: 1px solid rgba(8, 40, 75, 0.08);
   }
 
-  /* the delivery line closes the list, above the foot row */
+  /* the two stacked lines of small print form the left column */
+  .plan-row__item .plan__turnaround,
+  .plan-row__item .plan__limits {
+    grid-column: 1;
+  }
+
+  /* the delivery line: label above, value under it, both left-aligned, no
+     colliding second column */
   .plan-row__item .plan__turnaround {
-    grid-area: turnaround;
-    padding-top: 0;
-    border-top: 0;
-    justify-content: flex-start;
-    gap: 0.3rem;
-    font-size: 0.72rem;
-    letter-spacing: 0.06em;
+    display: block;
+    padding: 0;
+    border: 0;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    line-height: 1.35;
+    color: var(--text-mute);
+  }
+
+  .plan-row__item .plan__turnaround span {
+    display: block;
+  }
+
+  .plan-row__item .plan__turnaround strong {
+    display: block;
+    margin-top: 0.1rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    /* the range stays on one line; the column is wide enough for it */
+    white-space: nowrap;
+    text-transform: none;
+    text-align: left;
   }
 
   .plan-row__item .plan__limits {
-    grid-area: limits;
-    margin: 0;
+    margin: 0.3rem 0 0;
     padding: 0;
-    border-top: 0;
+    border: 0;
   }
 
+  .plan-row__item .plan__limit {
+    font-size: 0.76rem;
+  }
+
+  /* the action, centred against the two lines, sized to its label */
   .plan-row__item .plan__foot .btn {
-    grid-area: action;
+    grid-column: 2;
+    grid-row: 1 / span 2;
     align-self: center;
     width: auto;
     min-height: 44px;
-    padding: 0 1.15rem;
+    padding: 0 1rem;
     border-radius: 999px;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 600;
     letter-spacing: 0;
+    white-space: nowrap;
     /* the reference's "Buy Now" is a solid dark button on a white card */
     background: var(--aq-ink, #0b3145);
     color: #ffffff;
     box-shadow: none;
+  }
+
+  /* the range is nowrap and is the widest thing in the left column; one step
+     down at the narrow end buys the slack that keeps it clear of the button */
+  @media (max-width: 400px) {
+    .plan-row__item .plan__turnaround strong {
+      font-size: 0.78rem;
+    }
+
+    .plan-row__item .plan__foot .btn {
+      padding: 0 0.85rem;
+      font-size: 0.74rem;
+    }
+  }
+
+  /* and where even that does not fit — a 320px screen gives the left column
+     about 100px — the button takes the whole row underneath: same order, the
+     same button, one row lower. It never overlaps and never squeezes the
+     delivery line into a stack of single words. */
+  @media (max-width: 359px) {
+    .plan-row__item .plan__foot {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .plan-row__item .plan__foot .btn {
+      grid-column: 1;
+      grid-row: 3;
+      width: 100%;
+      justify-content: center;
+    }
   }
 
   /* no floating badge over the card's top edge: the reference keeps everything
@@ -12012,16 +12088,30 @@ html.is-blackout .site-footer > .wrap {
     height: 44px;
   }
 
-  /* the dots keep their 7px look; the button around one is 44px, with a
-     negative margin so the extra reach costs the row no height */
-  .stack__dots .stack__dot {
-    background-clip: content-box;
-    border: 19px solid transparent;
-    margin: -19px -6px;
+  /* The dots keep their 7px look; the press around one is 44px.
+     This was first written as `border: 19px solid transparent`, which is the
+     usual trick and was wrong here: `box-sizing: border-box` is set globally,
+     so the border ate the 7px width and the dot drew as a solid 26px blue
+     disc — the big blue circle in the owner's screenshot. A pseudo-element
+     cannot be clamped that way, so the dot is untouched and an invisible
+     square around it takes the press. */
+  .stack__dot {
+    position: relative;
+  }
+
+  .stack__dot::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 44px;
+    height: 44px;
+    translate: -50% -50%;
+    border-radius: 50%;
   }
 
   .stack__dots {
-    gap: 0.55rem;
+    gap: 1rem;
   }
 
   .aq-hero__actions .aq-btn {
