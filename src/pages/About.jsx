@@ -207,7 +207,7 @@ export default function About() {
             </p>
           </div>
 
-          <CardStack items={disciplines} label="Three disciplines" className="stack--disciplines" />
+          <CardStack items={disciplines} label="Three disciplines" className="stack--disciplines" rail />
         </div>
       </section>
 

@@ -9894,3 +9894,573 @@ html.is-blackout .site-footer > .wrap {
     display: none;
   }
 }
+
+/* ------------------------------------------------------------
+   80. The disclosure row says what it is before it is opened
+   Round forty-one, their image 143: "How each tier handles RSVPs" and an arrow,
+   with nothing between them, one line of plain text on a very wide row. Nothing
+   on the row said it opens, and the arrow alone is a decoration until you have
+   worked out that it is a control.
+
+   A question mark and a short placeholder now sit before the arrow. The
+   question mark is the smallest mark that says "there is an answer in here";
+   the placeholder names the gesture. Both are `aria-hidden`, because the button
+   already announces its own expanded state, and a screen reader hearing "click
+   here" after the label would be noise.
+   ------------------------------------------------------------ */
+
+.disclose__tail {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex: none;
+  color: var(--aq-600);
+}
+
+.disclose__hint {
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--on-light-mute, #5b7c8d);
+}
+
+.disclose__help {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  color: var(--aq-600);
+  opacity: 0.75;
+}
+
+.disclose__help svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* the row is a control, so it is a full-height target on a phone, with the
+   arrow in its own tappable corner rather than a 12px glyph on the far edge */
+@media (max-width: 760px) {
+  .disclose {
+    padding-inline: 0;
+  }
+
+  .disclose__btn {
+    gap: 0.6rem;
+    min-height: 56px;
+    padding: 0.9rem 0;
+    font-size: 0.92rem;
+  }
+
+  .disclose__hint {
+    font-size: 0.66rem;
+  }
+
+  .disclose__help {
+    width: 17px;
+    height: 17px;
+  }
+
+  .disclose__icon {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* the placeholder goes once the panel is open: it has done its job, and a row
+   that still says "click here" over an open answer reads as broken */
+.disclose.is-open .disclose__hint {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.disclose.is-open .disclose__icon {
+  rotate: 90deg;
+}
+
+/* ------------------------------------------------------------
+   81. The booking form as a sheet on a phone
+   Round forty-one, their images 144 to 147: "Can we make the booking UI in
+   mobile like this? So it will look clean and premium on phones". The reference
+   is a travel app's three screens, and the device they share is not a colour or
+   a font: it is a sheet. A short picture band across the top with the screen's
+   title on it, then a white panel with rounded top corners lifted over the
+   band's foot, and the walk happens on the panel.
+
+   What is borrowed is the shape, not the app: no mountains, no "Booking Now"
+   price bar, no card fields. The band is the site's own ink blue with the
+   brand's lamp-glow gradient, the step's name is set on it, and the panel is the
+   form. On a phone the card stops looking like a form dropped on a page.
+
+   The card also gains the frame the reference has: a margin from the screen
+   edge, a 26px radius, and a shadow deep enough to sit on the page rather than
+   in it.
+   ------------------------------------------------------------ */
+
+@media (max-width: 760px) {
+  /* the band and the card are one object: two boxes in a column, the card
+     overlapping the band's foot by its own corner radius */
+  .booking-band {
+    padding-block: 0 1.6rem;
+  }
+
+  .booking-page .booking-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .sheet-band {
+    position: relative;
+    /* at the wrap's own inset, so the band and the panel under it share one
+       left edge rather than two that differ by a few pixels */
+    margin: 0;
+    padding: 1.35rem 1.2rem 2.6rem;
+    border-radius: 24px 24px 0 0;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 90% at 82% 0%, rgba(120, 200, 255, 0.55) 0%, rgba(120, 200, 255, 0) 58%),
+      linear-gradient(160deg, #0a63c9 0%, #004aad 52%, #002f6c 100%);
+    color: #ffffff;
+  }
+
+  /* a faint ring of light in the band's corner, so it is a surface and not a
+     flat block of blue */
+  .sheet-band::after {
+    content: '';
+    position: absolute;
+    right: -2.2rem;
+    top: -3rem;
+    width: 9rem;
+    height: 9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+      0 0 0 1.4rem rgba(255, 255, 255, 0.05),
+      0 0 0 2.8rem rgba(255, 255, 255, 0.03);
+  }
+
+  .sheet-band__copy {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .sheet-band__step {
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .sheet-band__copy strong {
+    font-size: 1.18rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .booking-page .booking-card {
+    position: relative;
+    z-index: 2;
+    margin: -1.15rem 0 0;
+    padding: 1.15rem 1.05rem 1.1rem;
+    border: 0;
+    border-radius: 24px 24px 20px 20px;
+    background: #ffffff;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.9) inset,
+      0 26px 60px -38px rgba(5, 32, 58, 0.55);
+    backdrop-filter: none;
+  }
+
+  /* the panel's own heading is now the band's job on this screen: the band says
+     the step, so the card starts at the field rather than repeating "Booking
+     request" a centimetre below it */
+  .booking-page .booking-head {
+    position: static;
+    margin: 0 0 0.85rem;
+    padding: 0 0 0.7rem;
+    border-bottom: 1px solid rgba(8, 40, 75, 0.1);
+    background: none;
+    backdrop-filter: none;
+  }
+
+  .booking-page .booking-head__title {
+    font-size: 1.02rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--on-light-mute, #5b7c8d);
+  }
+
+  /* the progress line reads as the sheet's own, not as a paragraph */
+  .booking-page .booking-progress {
+    margin: 0;
+  }
+
+  /* the fields sit on the panel rather than on glass */
+  .booking-page .booking-form .input,
+  .booking-page .booking-form .select,
+  .booking-page .booking-form .textarea {
+    background: #f6fafc;
+    border-color: rgba(8, 40, 75, 0.12);
+  }
+
+  .booking-page .booking-form .input:focus,
+  .booking-page .booking-form .select:focus,
+  .booking-page .booking-form .textarea:focus {
+    background: #ffffff;
+    border-color: var(--aq-600, #1077bb);
+    box-shadow: 0 0 0 3px rgba(16, 119, 187, 0.14);
+  }
+
+  /* the bar at the foot belongs to the sheet, so its ground is the panel's */
+  .booking-page .booking-form .submit-row {
+    margin-top: 1.2rem;
+    border-top: 1px solid rgba(8, 40, 75, 0.08);
+    background: #ffffff;
+    box-shadow: 0 -14px 26px -22px rgba(5, 32, 58, 0.5);
+  }
+
+  .booking-page .submit-row .btn {
+    border-radius: 999px;
+    box-shadow: 0 18px 34px -22px rgba(0, 74, 173, 0.8);
+  }
+
+  /* the summary under the form is a card of the same family, so the page does
+     not switch shape halfway down */
+  .booking-page .booking-aside .summary {
+    border-radius: 20px;
+    box-shadow: 0 22px 50px -40px rgba(5, 32, 58, 0.45);
+  }
+}
+
+/* ------------------------------------------------------------
+   82. The two card rows on a phone: the laptop design, seated properly
+   Round forty-one, their images 148 and 149, on both the samples band and the
+   disciplines band: "since we already updated them on the laptop and PC versions,
+   they should also look like those, but since we have a mobile version, make sure
+   that it sits properly on the mobile version. fix the padding and color
+   background consistency."
+
+   Four faults, all of them the phone inheriting a desktop composition:
+
+   (a) the heading sat at 1.1rem from the screen edge while the card beside it
+       started at 0.9rem, so the two never shared a left edge;
+   (b) the samples band kept the fan's white card behind the picture, so a phone
+       showed a white shelf under every photograph instead of the photograph
+       itself, which is why the band's ground and the card's ground did not
+       match;
+   (c) the cards were 78% of the row, so the second card was a slice with no
+       word of the first card's paragraph showing, and the group read as a
+       broken layout rather than a row to swipe;
+   (d) the dots under the samples band were left-aligned against a card that
+       starts 1.1rem in.
+
+   The row is now 82% cards on one gutter, the dots sit on the same left edge as
+   the questions above them, and the band's own ground and the card's ground are
+   the same white.
+   ------------------------------------------------------------ */
+
+@media (max-width: 760px) {
+  /* (a) one gutter for the eyebrow, the heading, the cards and the dots */
+  .styles-layout .styles-head,
+  .about-stack-head {
+    padding-inline: 0;
+  }
+
+  .styles-layout .styles-head__copy h2,
+  .about-stack-head h2 {
+    font-size: clamp(1.85rem, 7.4vw, 2.3rem);
+    line-height: 1.08;
+  }
+
+  .styles-layout .stack--samples {
+    margin-top: 1.3rem;
+  }
+
+  /* (b) a card on a phone is a photograph with words under it, and nothing
+        else: no white plate, no shadow, no padding inside a card that is only
+        line of type. The band's ground shows through, which is what makes the
+        band one colour. */
+  .stack--samples .stack-card,
+  .stack--disciplines .stack-card {
+    padding-bottom: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .stack--samples .stack__item,
+  .stack--disciplines .stack__item {
+    padding: 0;
+  }
+
+  .styles-layout .stack-card__media,
+  .stack--disciplines .stack-card__media {
+    padding: 0;
+    border-radius: 18px;
+  }
+
+  .styles-layout .stack-card__media .stack-card__photo,
+  .stack--disciplines .stack-card__media .stack-card__photo {
+    border-radius: 18px;
+    aspect-ratio: 1 / 1.06;
+    box-shadow: 0 22px 44px -32px rgba(6, 34, 62, 0.6);
+  }
+
+  /* the words under the picture: the same two faces the laptop shows, on the
+     band's own ground, at a reading size rather than a caption's */
+  .styles-layout .stack-card__panel,
+  .stack--disciplines .stack-card__panel {
+    width: 100%;
+    margin: 0.85rem 0 0;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    opacity: 1;
+    translate: none;
+  }
+
+  .styles-layout .stack-card__title,
+  .stack--disciplines .stack-card__title {
+    margin-bottom: 0.3rem;
+    font-size: 1.12rem;
+    line-height: 1.2;
+  }
+
+  .styles-layout .stack-card__desc,
+  .stack--disciplines .stack-card__desc {
+    margin-bottom: 0.6rem;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    /* two lines on a phone as on a laptop, so the three cards are one height
+       and the row does not step down as it scrolls */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* (c) the cards: 82% of the row, so two thirds of the next card shows and the
+        reader sees a row rather than a card with a slice of colour beside it */
+  .styles-layout .stack__item,
+  .styles-layout .stack--samples .stack__item,
+  .stack--disciplines .stack__item {
+    width: min(82%, 320px);
+  }
+
+  /* the pills on the photograph keep the laptop's insets */
+  .styles-layout .stack-card__label,
+  .stack--disciplines .stack-card__label {
+    left: 0.85rem;
+    bottom: 0.85rem;
+    padding: 0.5rem 0.85rem;
+  }
+
+  .styles-layout .stack-card__tag,
+  .stack--disciplines .stack-card__tag {
+    top: 0.85rem;
+    left: 0.85rem;
+  }
+
+  /* (d) the dots, on the questions' left edge */
+  .styles-layout .stack__foot {
+    margin-top: 1.05rem;
+    padding-inline: 0;
+  }
+
+  .styles-layout .stack__dots {
+    gap: 0.4rem;
+  }
+
+  .styles-layout .stack__dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .styles-layout .stack__dot.is-active {
+    width: 26px;
+  }
+}
+
+/* the disciplines row on a phone: the dots came back on the owner's word, and
+   the heading/lede pair above it uses the same gutter as the cards below */
+@media (max-width: 760px) {
+  .about-stack-head {
+    gap: 0.7rem;
+  }
+
+  .stack--disciplines .stack__foot {
+    margin-top: 1.05rem;
+  }
+
+  .stack--disciplines .stack__dots {
+    gap: 0.4rem;
+  }
+
+  .stack--disciplines .stack__dot {
+    width: 8px;
+    height: 8px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(11, 49, 69, 0.2);
+  }
+
+  .stack--disciplines .stack__dot.is-active {
+    width: 26px;
+    background: var(--aq-700, #004aad);
+  }
+}
+
+/* ------------------------------------------------------------
+   83. The pricing band is one object on a phone
+   Round forty-one, their image 150: "should have an outer card on the mobile
+   version and decrease slightly the height so it doesn't feel like it's taking
+   the whole screen."
+
+   The three cards were loose on the band's wash with the rush note floating
+   under them, and the Standard card was 1,000px tall because every inclusion was
+   shown in full. The panel is now the object: a white card with its own radius
+   and shadow around the row, its dots and the note, so the band reads as one
+   thing. The card's list is cut to three inclusions on a phone with the fade and
+   the "See all N inclusions" link that section 67 already put under each card,
+   which is what brings the height down without hiding anything permanently.
+   ------------------------------------------------------------ */
+
+.pricing-panel {
+  display: block;
+}
+
+@media (max-width: 1000px) {
+  .pricing-panel {
+    position: relative;
+    margin-inline: 0;
+    padding: 0.85rem 0.85rem 0.7rem;
+    border: 1px solid rgba(8, 40, 75, 0.1);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.66);
+    box-shadow: 0 26px 60px -44px rgba(5, 32, 58, 0.5);
+  }
+
+  /* the row keeps its bleed inside the panel: a card still peeks past the
+     panel's inner edge, which is what says the row scrolls */
+  .pricing-panel .plan-row__track {
+    margin-inline: -0.85rem;
+    padding-inline: 0.85rem;
+    padding-top: 0.35rem;
+  }
+
+  .pricing-panel .plan-row__dots {
+    margin: 0.55rem 0 0.15rem;
+  }
+
+  .pricing-panel .plan-note {
+    margin: 0.5rem 0 0;
+    padding-top: 0.7rem;
+    border-top: 1px solid rgba(8, 40, 75, 0.09);
+    font-size: 0.72rem;
+    line-height: 1.55;
+  }
+
+  /* three inclusions on a phone, then the link under the card. Four was still a
+     screen and a half of list inside a panel that is meant to be one screen. */
+  .pricing-panel .plan-row__item .plan__list li:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .pricing-panel {
+    padding: 0.7rem 0.7rem 0.6rem;
+    border-radius: 20px;
+  }
+
+  .pricing-panel .plan-row__track {
+    margin-inline: -0.7rem;
+    padding-inline: 0.7rem;
+  }
+
+  /* the card's own type comes down a step inside the panel, and its padding
+     with it, so the Standard card is about 700px rather than 1,000 */
+  .pricing-panel .plan {
+    padding: 1.15rem 1.1rem 1.2rem;
+  }
+
+  .pricing-panel .plan__summary {
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .pricing-panel .plan__list {
+    margin-top: 0.75rem;
+    gap: 0.35rem;
+  }
+
+  .pricing-panel .plan__list li {
+    font-size: 0.84rem;
+    line-height: 1.4;
+  }
+
+  .pricing-panel .plan__price {
+    font-size: 1.7rem;
+  }
+
+  .pricing-panel .plan__foot {
+    margin-top: 0.9rem;
+    padding-top: 0.8rem;
+  }
+}
+
+/* ------------------------------------------------------------
+   84. Sizing the phone rows by the floor, not the width
+   Section 82 set a width on the card items; section 64 laid the row out with
+   `flex: 1 1 0` and a `--stack-min` floor, so the floor is what decides how wide
+   a card is in an overflowing row and the width was ignored. The floor is set
+   here instead, on the two bands only, so the rest of the site keeps its own.
+   ------------------------------------------------------------ */
+
+@media (max-width: 760px) {
+  /* three cards and a peeking neighbour: 78% of the row shows one whole card
+     and a third of the next, which is the reference's proportion */
+  .styles-layout .stack--samples,
+  .stack--disciplines {
+    --stack-min: min(300px, 78%);
+  }
+
+  /* the row's foot was reserving room for a description panel that no longer
+     hangs over the card's edge */
+  .styles-layout .stack--samples .stack__row,
+  .stack--disciplines .stack__row {
+    padding-bottom: 0.35rem;
+    scroll-padding-left: 0;
+    scrollbar-width: none;
+  }
+
+  .styles-layout .stack--samples .stack__row::-webkit-scrollbar,
+  .stack--disciplines .stack__row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .styles-layout .stack--samples .stack__item,
+  .stack--disciplines .stack__item {
+    scroll-margin-left: 0;
+  }
+}
+
+/* the same seating one breakpoint up: a tablet had the fan's white card behind
+   every picture, which is a shelf under a photograph */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .stack--samples .stack-card,
+  .stack--disciplines .stack-card {
+    padding-bottom: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .styles-layout .stack-card__media,
+  .stack--disciplines .stack-card__media {
+    padding: 0;
+  }
+}

@@ -40,6 +40,11 @@ export default function CardStack({
   /* the samples band is a fan of full cards, one in front; the disciplines
      band is three flat cards that turn over. See sections 71 and 72. */
   fan = false,
+  /* Round forty-one. On a phone the flat rows (the /about disciplines band, and
+     any flat row) get the dots the samples band already had: the owner's image
+     149 shows a second card cut off at the screen edge with nothing saying it
+     can be swiped. `rail` is the same three dots for a scrolling row. */
+  rail = false,
   /* Round thirty-nine. Round thirty-eight removed the whole strip under the
      cards: two arrow circles and three dots. The owner's answer was that the
      dots are useful and only the rest was furniture: "bro this is useful on the
@@ -267,7 +272,7 @@ export default function CardStack({
           swiped, which is the gesture the row was built for. A hidden control
           that only repeats a gesture is furniture; the dots came back on the
           owner's word, the arrows did not. */}
-      {dots && count > 1 && (
+      {(dots || rail) && count > 1 && (
         <div className="stack__foot">
           <div className="stack__dots" role="tablist" aria-label={`${label}: choose one`}>
             {items.map((item, i) => (

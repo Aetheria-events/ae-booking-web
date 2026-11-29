@@ -555,6 +555,23 @@ export default function Booking() {
       <div className="theme-light leads-light booking-page">
         <div className="wrap booking-band">
           <div className="booking-grid">
+            {/* Round forty-one, their images 144 to 147. The phone reference is a
+                sheet: a short picture band at the top with the title on it, and
+                a white panel lifted over its foot that the walk happens in. The
+                card was a flat white box before, which on a phone read as a form
+                dumped on the page rather than an app. This band is decoration:
+                the title on it is a duplicate of the panel's, hidden from screen
+                readers, because the panel's heading is the real one. */}
+            {isPhone && !(status === 'done' && savedBooking) && (
+              <div className="sheet-band" aria-hidden="true">
+                <div className="sheet-band__copy">
+                  <span className="sheet-band__step">
+                    {step === REVIEW_STEP ? 'Almost done' : `Step ${step} of ${REVIEW_STEP}`}
+                  </span>
+                  <strong>{stepLabel(step)}</strong>
+                </div>
+              </div>
+            )}
             <div className="booking-card">
               {status === 'done' && savedBooking ? (
                 <div className="booking-success">

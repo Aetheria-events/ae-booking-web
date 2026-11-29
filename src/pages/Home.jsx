@@ -442,13 +442,20 @@ export default function Home() {
               same card at every width now: a row of three on a desktop, and the
               same cards side by side in a scroll-snap track on a phone, so the
               band keeps its height and nothing is dropped. */}
-          <PlanRow plans={packages} />
+          {/* Round forty-one, their image 150: on a phone the pricing cards sat
+              bare on the band's wash, with nothing holding them and the rush
+              note loose underneath. The panel is that holder: one card around
+              the row, its dots and the note, so the pricing reads as one object
+              on a phone. On a desktop the panel is not drawn at all. */}
+          <div className="pricing-panel">
+            <PlanRow plans={packages} />
 
-          <p className="plan-note">
-            Optional rush services: Express Rush ₱350 · Ultra-Express Same-Day ₱750 (Basic and
-            Standard only) · Re-Layout ₱500. All optional services are subject to availability and
-            approval by Aetheria Events.
-          </p>
+            <p className="plan-note">
+              Optional rush services: Express Rush ₱350 · Ultra-Express Same-Day ₱750 (Basic and
+              Standard only) · Re-Layout ₱500. All optional services are subject to availability
+              and approval by Aetheria Events.
+            </p>
+          </div>
         </div>
       </section>
 
