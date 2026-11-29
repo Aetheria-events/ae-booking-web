@@ -266,6 +266,24 @@ Each of these cost real time. None is hypothetical.
 - Mobile breathing room was applied site wide in round ten and eleven: panel inset plus inner padding, no content touching an edge at any of the three widths.
 - Round thirteen also settled the Cloudflare plan: deploy to Pages first, hide the `github.io` address by turning GitHub Pages off once that deploy is checked, and buy the domain when funds allow. The full decision list is in `docs/cloudflare.md`, including the one thing Cloudflare does not fix on its own.
 - Round fourteen swapped the Blush Hour sample link to the client's own Cloudflare address, `https://aetheriaevents-lilyquinzel-18.pages.dev/`, replacing the GitHub Pages copy under `Ae-rsvp`. The live Cloudflare Pages project is `aetheria-events.pages.dev`, deployed by manual zip upload, not by Git. Working procedure from this round: changes are built and zipped here, dropped in the Drive folder as `cloudflare-upload-<date>.zip`, and uploaded by hand in Cloudflare. GitHub is paused at the owner's request. The consequence to remember is that the `github.io` copy and the repository in general now lag behind what is served, and the Drive folder is the only archive of the source.
+- Round forty-four: no frame, and the card's own hierarchy.
+
+  Their words: "remove the outer card of the pricing cards in the home page", and "the visual hierarchy and look of the cards for sample digital event landing pages and pricing cards or package in homepage should look like this simple", against the Huawei store as the reference.
+
+  **The frame is gone.** Round forty-one put a white panel around the pricing row, its dots and the rush note, because three cards looked loose on the band's wash. The reference holds its row with nothing but the page's ground — a heading, then white cards 12px apart. The panel is removed from the markup and from the stylesheet; the row now bleeds to the screen edge on a phone and pads its own gutter, exactly as the samples row does, so a package card is measured against the screen instead of against a box that had already given up two gutters. The dots and the note stay.
+
+  **The hierarchy, read off the reference.** Its card is four things: the name at the top, one line under it, the picture as the largest object with air around it, and a foot row of small print on the left with the action on the right. What it does not have is a pill on the photograph, a badge above the card, or a caption under the title. Both of the home page's card families now follow that order.
+
+  - *The samples card* gains a lead above its picture: the name at 1rem semibold and one line of description, both on the white plate. The number pill comes off the photograph, the second copy of the heading under the picture is hidden on a phone, and the card's one action — the link that used to sit as a translucent pill on the photo — is now a solid brand-blue button at the foot of the plate, 44px.
+  - *The package card*'s foot becomes one row: the delivery line and the guest ceiling on the left, the solid dark "Book this plan" on the right, centred against them, divided from the list by a hairline. The badge that floated over the card's top edge sits inside the card. The price stays where the reference puts it, under the name at the top.
+
+  Both are mobile-only. On a laptop the lead is `display: none`, the pill stays on the photograph and the package foot keeps its desktop grid — checked, not assumed.
+
+  **Two faults the measurement caught in my own work, before they shipped:** the price is not a child of the package foot, so a grid area for it would have left the button alone in the left column; and the new lead had no base rule, so it would have printed a second title above every card on the desktop. Both fixed, both now asserted.
+
+  **Touch targets, finally all green.** The measurement now counts a transparent border, a fixed height, a line of text with its padding, and a marker that reaches past its circle. Four real ones were under 44px: the header's menu button (42), the site's primary button on its own hero (42), the sample card's new foot button (42), and the "how this works" plus on the desk photograph (26 with a 10px reach added). The carousel dots keep their 7px look inside a 44px press. Zero undersized targets at 390px.
+
+  Verified: 66 checks over seven routes at 320/375/390/430 plus a 1440 desktop parity pass, all green; both carousels step first → middle → last; no horizontal overflow anywhere; sub-12px type is down to 99 decorative instances.
 - Round forty-three: the mobile pass, measured rather than guessed.
 
   A brief rather than a screenshot: no horizontal overflow at 320/375/390/430, the samples carousel at 85 to 90 per cent with the next card peeking, package cards that do not clip their delivery line or their button, tighter rhythm, desktop untouched.

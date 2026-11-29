@@ -159,7 +159,17 @@ export default function CardStack({
                     the back is the words. Both are in the markup, which is what
                     keeps the text readable to a screen reader and findable by
                     the browser; only the face is hidden by CSS. */}
+                {/* Round forty-four, their image 155. The reference's card reads
+                    top to bottom: the name, the one line under it, the picture,
+                    and the price and action on one row at the foot. The name and
+                    the line move out of the panel and above the picture here;
+                    the panel below the picture keeps only what the reference puts
+                    at its foot. The same elements, in the reference's order. */}
                 <div className="stack-card__face stack-card__face--front">
+                  <div className="stack-card__lead">
+                    <h3 className="stack-card__title">{item.title}</h3>
+                    <p className="stack-card__desc">{item.desc ?? item.body}</p>
+                  </div>
                   <div className="stack-card__media">
                     <img
                       className="stack-card__photo"
@@ -218,8 +228,11 @@ export default function CardStack({
 
                 <div className="stack-card__face stack-card__face--back">
                   <div className="stack-card__panel">
-                    <h3 className="stack-card__title">{item.title}</h3>
-                    <p className="stack-card__desc">{item.desc ?? item.body}</p>
+                    {/* the wide/desktop card keeps its words under the picture,
+                        so the heading is repeated here for it; on a phone the
+                        lead above the picture is the only one shown */}
+                    <h3 className="stack-card__title stack-card__title--foot">{item.title}</h3>
+                    <p className="stack-card__desc stack-card__desc--foot">{item.desc ?? item.body}</p>
                     {/* In the fan the pill on the photo is the card's one
                         action, so the words under it are words and nothing
                         else: no second "view the sample" under a button that
