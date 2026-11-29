@@ -383,6 +383,11 @@ export default function Home() {
               cards takes the rest of the width so it can be showcased */}
           <div className="styles-layout">
             <div className="styles-head">
+              {/* Round thirty-four: "Open a full sample page" stood here and went
+                  to the same address as the three cards' own links, so the band
+                  offered four buttons for three destinations. The heading column
+                  is text now, as the owner asked, and each card carries its own
+                  one link. */}
               <div className="styles-head__copy">
                 <p className="eyebrow">Selected expressions</p>
                 <h2>
@@ -391,18 +396,7 @@ export default function Home() {
                   one signature.
                 </h2>
               </div>
-              <div className="styles-head__action">
-                <a
-                  href="https://sites.google.com/view/aetheriaevents/home?authuser=1"
-                  className="text-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Open a full sample page
-                  <ArrowRight />
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </div>
+
             </div>
 
             <CardStack items={styleCards} label="Three sample pages" className="stack--samples" />

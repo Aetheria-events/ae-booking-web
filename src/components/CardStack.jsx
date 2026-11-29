@@ -121,23 +121,16 @@ export default function CardStack({ items, className = '', label = 'Cards' }) {
                   <span className="stack-card__tag-name">{item.tag ?? item.title}</span>
                 </span>
 
-                {/* the label, over the foot of the picture. It is a link, so it
-                    cannot live inside a button: an anchor in a button is
-                    invalid. The picture had a button wrapper until this round,
-                    which existed only to bring a card to the front of the deck;
-                    with no deck, the card needs no surface button at all. */}
-                <a
-                  className="stack-card__label"
-                  href={item.href}
-                  target={item.href?.startsWith('http') ? '_blank' : undefined}
-                  rel={item.href?.startsWith('http') ? 'noopener noreferrer' : undefined}
-                >
-                  {item.label ?? item.meta}
+                {/* Round thirty-four: the pill on the photo is decoration only.
+                    It used to be a link as well, and below every card there is
+                    already a "View the sample" link to the same address, so each
+                    card asked for the same click twice. The owner pointed at both
+                    ("redundant button"): one link per card, the one in the card's
+                    own foot, and the pill just names the sample. */}
+                <span className="stack-card__label" aria-hidden="true">
+                  {item.label ?? item.tag}
                   <ArrowRight aria-hidden="true" />
-                  {item.href?.startsWith('http') && (
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  )}
-                </a>
+                </span>
               </div>
 
               {/* the description, half on the picture and half off the card's

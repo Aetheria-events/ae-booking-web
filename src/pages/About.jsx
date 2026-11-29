@@ -54,7 +54,6 @@ const disciplines = [
   {
     num: '01',
     tag: 'Design',
-    label: 'See packages',
     title: 'Design & art direction',
     body: 'Palette, typography and layout are composed for one celebration. Nothing is lifted from a template gallery, and nothing is reused from the last client.',
     meta: 'Every page, drawn to order',
@@ -69,7 +68,6 @@ const disciplines = [
   {
     num: '02',
     tag: 'Build',
-    label: 'See a sample',
     title: 'Build & RSVP',
     body: 'The page is tested on real phones before it is handed over, every link, every form, every screen. RSVPs land in a guest list you can read at a glance.',
     meta: 'Tested on real devices',
@@ -84,7 +82,6 @@ const disciplines = [
   {
     num: '03',
     tag: 'Care',
-    label: 'Privacy notice',
     title: 'Privacy & client care',
     body: 'A plain-language notice for guests, consent on every form, and a hard deletion date on day 36. One inbox answers every message, so nothing waits on an absent person.',
     meta: 'One inbox, one week, no chasing',
