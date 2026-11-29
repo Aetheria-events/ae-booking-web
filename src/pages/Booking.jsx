@@ -32,6 +32,8 @@ import {
   downloadVCard,
   formatLongDate,
 } from '../lib/files';
+import { deliverBooking, sheetRow, SHEET_COLUMNS } from '../lib/bookingSheet';
+import { STEPS, LAST_FIELD_STEP, REVIEW_STEP, stepLabel, validateBooking } from '../lib/bookingRules';
 import teamAvatar from '../assets/team-avatar.webp';
 import { usePageMeta } from '../lib/hooks';
 import { useIsPhone } from '../lib/mobile';
@@ -55,125 +57,6 @@ const rushOptions = [
     restrictedTo: ['basic', 'standard'],
   },
 ];
-
-const emailPattern = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
-
-// every request is written into the live booking sheet through the Apps Script
-// endpoint in brand.bookingEndpoint; the same columns are the sheet's header row
-const SHEET_COLUMNS = [
-  'Reference',
-  'Submitted',
-  'Package',
-  'Package price',
-  'Rush service',
-  'Rush price',
-  'Total',
-  'Event type',
-  'Event name',
-  'Event date',
-  'Venue',
-  'Guests',
-  'Contact name',
-  'Email',
-  'Mobile',
-  'Notes',
-];
-
-// the sheet is read in Manila, so timestamps are stamped in Manila, not UTC
-function manilaStamp(value) {
-  const date = value ? new Date(value) : new Date();
-  try {
-    return new Intl.DateTimeFormat('sv-SE', {
-      timeZone: 'Asia/Manila',
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false,
-    })
-      .format(date)
-      .replace(',', '');
-  } catch {
-    return date.toISOString().slice(0, 16).replace('T', ' ');
-  }
-}
-
-function sheetRow(booking) {
-  return [
-    booking.reference,
-    manilaStamp(booking.createdAt),
-    booking.packageName,
-    booking.packagePrice,
-    booking.rushName,
-    booking.rushPrice,
-    booking.total,
-    booking.eventType,
-    booking.eventName,
-    booking.eventDate,
-    booking.venue,
-    booking.guests,
-    booking.name,
-    booking.email,
-    booking.phone,
-    (booking.notes || '').replace(/[\t\r\n]+/g, ' '),
-  ].join('\t');
-}
-
-function bookingPayload(booking) {
-  return {
-    reference: booking.reference,
-    submitted: manilaStamp(booking.createdAt),
-    package: booking.packageName,
-    packagePrice: booking.packagePrice,
-    rush: booking.rushName,
-    rushPrice: booking.rushPrice,
-    total: booking.total,
-    eventType: booking.eventType,
-    eventName: booking.eventName,
-    eventDate: booking.eventDate,
-    venue: booking.venue,
-    guests: booking.guests,
-    name: booking.name,
-    email: booking.email,
-    phone: booking.phone,
-    notes: (booking.notes || '').replace(/[\t\r\n]+/g, ' '),
-  };
-}
-
-/**
- * Writes one request into the Google Sheet.
- * Resolves to 'sheet' when the row was accepted by the endpoint, 'copy' when the
- * row was put on the clipboard for a manual paste, 'download' when neither the
- * network nor the clipboard was available.
- */
-async function deliverBooking(booking) {
-  if (brand.bookingEndpoint) {
-    try {
-      await fetch(brand.bookingEndpoint, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(bookingPayload(booking)),
-        keepalive: true,
-      });
-      return 'sheet';
-    } catch {
-      /* offline or blocked, fall back to the clipboard below */
-    }
-  }
-
-  if (navigator.clipboard?.writeText) {
-    try {
-      await navigator.clipboard.writeText(sheetRow(booking));
-      return 'copy';
-    } catch {
-      /* clipboard blocked */
-    }
-  }
-
-  return 'download';
-}
 
 function isoDate(date) {
   const d = new Date(date);
@@ -250,16 +133,10 @@ export default function Booking() {
   const leadDays = form.eventDate ? daysUntil(form.eventDate) : null;
   const insideLeadTime = leadDays !== null && leadDays >= 0 && leadDays < selectedPackage.leadTime;
 
-  // Capacity is a ceiling, never a price (round twelve). The estimate is only a
-  // planning figure, so an oversized number warns and points at the right tier
-  // instead of blocking the request.
-  const guestEstimate = Number(form.guests);
+  // Capacity is a ceiling, never a price (round twelve), and since round
+  // forty-two it is a rule rather than a warning: `capacityFor` in `validate`
+  // refuses a guest count the chosen package cannot hold.
   const guestCeiling = selectedPackage.guestLimit;
-  const overCapacity =
-    Boolean(guestCeiling) && Number.isFinite(guestEstimate) && guestEstimate > guestCeiling;
-  const roomierPackage = overCapacity
-    ? packages.find((plan) => !plan.guestLimit || plan.guestLimit >= guestEstimate)
-    : null;
 
   const update = (key, value) => {
     setForm((previous) => ({ ...previous, [key]: value }));
@@ -285,30 +162,7 @@ export default function Booking() {
     });
   };
 
-  const validate = (values = form) => {
-    const next = {};
-    if (!values.eventType) next.eventType = 'Choose the kind of celebration.';
-    if (!values.eventName.trim()) next.eventName = 'Give the page a working title.';
-    if (!values.eventDate) next.eventDate = 'Choose your event date.';
-    else if (daysUntil(values.eventDate) !== null && daysUntil(values.eventDate) < 0)
-      next.eventDate = 'The date has already passed. Choose a future date.';
-    if (!values.venue.trim()) next.venue = 'Tell us the venue or city.';
-    if (values.guests) {
-      const guests = Number(values.guests);
-      if (!Number.isFinite(guests) || guests < 1 || guests > 5000)
-        next.guests = 'Enter a number between 1 and 5,000.';
-    }
-    if (!values.name.trim()) next.name = 'Add the name we should reply to.';
-    if (!values.email.trim()) next.email = 'We need an email address for the invoice.';
-    else if (!emailPattern.test(values.email.trim()))
-      next.email = 'That email address looks incomplete.';
-    const digits = values.phone.replace(/[^\d]/g, '');
-    if (!values.phone.trim()) next.phone = 'Add a mobile number for quick questions.';
-    else if (digits.length < 7 || digits.length > 15) next.phone = 'Enter a valid contact number.';
-    if (!values.consent) next.consent = 'Please agree to the privacy notice to continue.';
-    if (values.notes.length > 900) next.notes = 'Please keep notes under 900 characters.';
-    return next;
-  };
+  const validate = (values = form) => validateBooking(values);
 
   /* Round thirty-nine, second pass. The owner's comparison was Calendly: one
      question per screen, a button that says what happens next, and a review at
@@ -331,24 +185,11 @@ export default function Booking() {
      box they have not been shown. `optional` steps can be passed with the button
      too, because their one field is not required. The last screen sends; every
      one before it only moves. */
-  const STEPS = [
-    { n: 1, label: 'The celebration', fields: ['eventType', 'eventName'] },
-    { n: 2, label: 'When and where', fields: ['eventDate', 'venue', 'guests'] },
-    { n: 3, label: 'Your package', fields: ['package'] },
-    { n: 4, label: 'How soon', fields: ['rush'] },
-    { n: 5, label: 'Your details', fields: ['name', 'email', 'phone'] },
-    { n: 6, label: 'Anything else', fields: ['notes'], optional: true },
-    { n: 7, label: 'Consent', fields: ['consent'] },
-    { n: 8, label: 'Review', fields: [], review: true },
-  ];
-  const LAST_FIELD_STEP = 7;
-  const REVIEW_STEP = 8;
-  const stepLabel = (n) => STEPS.find((item) => item.n === n)?.label ?? '';
+  const stepFieldsFor = (value) => STEPS.find((item) => item.n === value)?.fields ?? [];
 
   const stepIsValid = (value) => {
     const all = validate();
-    const fields = STEPS.find((item) => item.n === value)?.fields ?? [];
-    return fields.every((key) => !all[key]);
+    return stepFieldsFor(value).every((key) => !all[key]);
   };
 
   const goToStep = (next) => {
@@ -366,9 +207,7 @@ export default function Booking() {
   const handleContinue = (event) => {
     event.preventDefault();
     const nextErrors = validate();
-    const missing = (STEPS.find((item) => item.n === step)?.fields ?? []).filter(
-      (key) => nextErrors[key],
-    );
+    const missing = stepFieldsFor(step).filter((key) => nextErrors[key]);
     if (missing.length > 0) {
       setErrors((previous) => {
         const next = { ...previous };
@@ -958,11 +797,7 @@ export default function Booking() {
                             onBlur={() => handleBlur('guests')}
                             aria-invalid={Boolean(errors.guests)}
                             aria-describedby={
-                              errors.guests
-                                ? 'booking-guests-error'
-                                : overCapacity
-                                  ? 'booking-guests-capacity'
-                                  : 'booking-guests-hint'
+                              errors.guests ? 'booking-guests-error' : 'booking-guests-hint'
                             }
                           />
                           {errors.guests && (
@@ -971,19 +806,7 @@ export default function Booking() {
                               {errors.guests}
                             </span>
                           )}
-                          {!errors.guests && overCapacity && (
-                            <span
-                              className="field__hint field__hint--warn"
-                              id="booking-guests-capacity"
-                              role="status"
-                            >
-                              <Warning aria-hidden="true" />
-                              {roomierPackage
-                                ? `${selectedPackage.name} covers ${guestCapacityShort(selectedPackage)}. For an event of this size, choose ${roomierPackage.name}.`
-                                : `${selectedPackage.name} covers ${guestCapacityShort(selectedPackage)}. Tell us the real number and we will suggest the right package.`}
-                            </span>
-                          )}
-                          {!errors.guests && !overCapacity && (
+                          {!errors.guests && (
                             <span className="field__hint" id="booking-guests-hint">
                               {guestCeiling
                                 ? `${guestCapacity(selectedPackage)} included. The RSVP closes once those places are filled.`

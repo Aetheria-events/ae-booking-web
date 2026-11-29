@@ -10464,3 +10464,878 @@ html.is-blackout .site-footer > .wrap {
     padding: 0;
   }
 }
+
+/* ------------------------------------------------------------
+   85. The phone's booking screen
+   Round forty-two. Their words: "the booking is bad, UI/UX makes it a
+   full mobile-responsive page. When they click booking, it should redirect them
+   to another separate page designed for mobile only."
+
+   `BookingPhone` is that screen: no page hero, no sidebar, no header, no footer.
+   A bar at the top with the way back, the question, the fields, and a bar at the
+   foot with the way forward. This block is its whole appearance.
+
+   The palette is the site's: the same ink blue and sky as everything else, on a
+   white ground, so it is a screen of this product rather than a third-party
+   form. Everything here is inside `.bp`, which no other page uses.
+   ------------------------------------------------------------ */
+
+.bp {
+  --bp-ink: #0b3145;
+  --bp-mute: #5b7c8d;
+  --bp-line: rgba(8, 40, 75, 0.12);
+  --bp-blue: #004aad;
+  --bp-sky: #1077bb;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  color: var(--bp-ink);
+  /* the screen's own scroll, so the bars stay put */
+  padding-bottom: 0;
+}
+
+/* ---- the top bar ---- */
+.bp-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 0.5rem;
+  padding: calc(0.5rem + env(safe-area-inset-top, 0px)) 0.9rem 0.5rem;
+  background: rgba(255, 255, 255, 0.94);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  backdrop-filter: saturate(160%) blur(12px);
+  border-bottom: 1px solid rgba(8, 40, 75, 0.07);
+}
+
+.bp-bar__back {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--bp-ink);
+  cursor: pointer;
+}
+
+.bp-bar__back svg {
+  width: 20px;
+  height: 20px;
+  rotate: 180deg;
+}
+
+.bp-bar__back:active {
+  background: rgba(8, 40, 75, 0.07);
+}
+
+.bp-bar__title {
+  justify-self: center;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bp-bar__count {
+  justify-self: end;
+  padding-right: 0.2rem;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--bp-mute);
+  font-variant-numeric: tabular-nums;
+}
+
+.bp-bar__spacer {
+  width: 44px;
+}
+
+/* the progress line sits under the bar and belongs to it */
+.bp-progress {
+  position: sticky;
+  top: calc(44px + 1rem + env(safe-area-inset-top, 0px));
+  z-index: 19;
+  height: 3px;
+  background: rgba(8, 40, 75, 0.07);
+}
+
+.bp-progress > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #1077bb, #004aad);
+  transition: width 0.4s var(--ease-out, ease);
+}
+
+/* ---- the question ---- */
+.bp-form {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.bp-head {
+  padding: 1.5rem 1.15rem 0.2rem;
+}
+
+.bp-head__eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bp-sky);
+}
+
+.bp-head__title {
+  margin: 0;
+  font-size: clamp(1.55rem, 7vw, 1.95rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  color: var(--bp-ink);
+}
+
+.bp-head__note {
+  margin: 0.5rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--bp-mute);
+}
+
+.bp-body {
+  flex: 1 1 auto;
+  padding: 1.15rem 1.15rem 1rem;
+}
+
+/* ---- the fields ---- */
+.bp-field + .bp-field {
+  margin-top: 1.05rem;
+}
+
+.bp-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--bp-ink);
+}
+
+.bp-label > span {
+  color: var(--bp-blue);
+}
+
+.bp-input {
+  display: block;
+  width: 100%;
+  min-height: 54px;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--bp-line);
+  border-radius: 14px;
+  background: #f6fafc;
+  font-family: inherit;
+  /* 16px: anything smaller makes iOS zoom the screen on focus */
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--bp-ink);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.bp-input::placeholder {
+  color: #93a9b6;
+}
+
+.bp-input:focus {
+  outline: none;
+  border-color: var(--bp-sky);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(16, 119, 187, 0.14);
+}
+
+.bp-textarea {
+  min-height: 8.5rem;
+  resize: vertical;
+}
+
+.bp-field.is-error .bp-input {
+  border-color: #c2410c;
+  background: #fff8f4;
+}
+
+.bp-hint {
+  margin: 0.4rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--bp-mute);
+}
+
+.bp-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+  margin: 0.4rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  font-weight: 500;
+  color: #b43403;
+}
+
+.bp-error svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 0.1rem;
+}
+
+.bp-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0.9rem 1.15rem 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 12px;
+  background: #fff4ec;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #8c3a06;
+}
+
+.bp-alert svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 0.05rem;
+}
+
+/* ---- the choices: one card each, full width, nothing squeezed ---- */
+.bp-options {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.bp-option {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.15rem 0.75rem;
+  min-height: 72px;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--bp-line);
+  border-radius: 16px;
+  background: #ffffff;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.bp-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bp-option__main {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.bp-option__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--bp-ink);
+}
+
+.bp-option__name em {
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(16, 119, 187, 0.12);
+  font-size: 0.6rem;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bp-sky);
+}
+
+.bp-option__meta {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--bp-mute);
+}
+
+.bp-option__price {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--bp-ink);
+  white-space: nowrap;
+}
+
+.bp-option__tick {
+  display: none;
+}
+
+.bp-option.is-on {
+  border-color: var(--bp-sky);
+  background: #f2f9fd;
+  box-shadow: 0 0 0 1px var(--bp-sky) inset;
+}
+
+.bp-option.is-on .bp-option__tick {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 0 15px 0 12px;
+  background: var(--bp-sky);
+  color: #ffffff;
+}
+
+.bp-option__tick svg {
+  width: 14px;
+  height: 14px;
+}
+
+.bp-option.is-off {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---- consent ---- */
+.bp-consent {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.bp-check {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: start;
+  gap: 0.7rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--bp-line);
+  border-radius: 16px;
+  background: #ffffff;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--bp-ink);
+}
+
+.bp-check input {
+  width: 22px;
+  height: 22px;
+  margin: 0.1rem 0 0;
+  accent-color: var(--bp-blue);
+}
+
+.bp-check.is-error {
+  border-color: #c2410c;
+  background: #fff8f4;
+}
+
+.bp-check--soft {
+  font-size: 0.8rem;
+  color: var(--bp-mute);
+}
+
+.bp-check a {
+  color: var(--bp-sky);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.bp-fine {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin: 0.4rem 0 0;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--bp-mute);
+}
+
+.bp-fine svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 0.1rem;
+}
+
+/* ---- review ---- */
+.bp-review dl {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+}
+
+.bp-review__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.6rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--bp-line);
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.bp-review__row dt {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bp-mute);
+}
+
+.bp-review__row dd {
+  margin: 0.2rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--bp-ink);
+}
+
+.bp-review__row dd > span {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.79rem;
+  font-weight: 400;
+  color: var(--bp-mute);
+}
+
+.bp-review__edit {
+  min-height: 40px;
+  padding: 0 0.8rem;
+  border: 1px solid rgba(8, 40, 75, 0.16);
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: 0.78rem;
+  color: var(--bp-blue);
+  cursor: pointer;
+}
+
+.bp-review__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.7rem;
+  padding: 1rem 1rem;
+  border-radius: 16px;
+  background: #f2f9fd;
+}
+
+.bp-review__total span {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bp-mute);
+}
+
+.bp-review__total strong {
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* ---- the foot bar: the only way forward, always on screen ---- */
+.bp-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  padding: 0.8rem 1.15rem calc(0.8rem + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid rgba(8, 40, 75, 0.08);
+  background: rgba(255, 255, 255, 0.96);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  backdrop-filter: saturate(160%) blur(12px);
+  box-shadow: 0 -14px 26px -24px rgba(5, 32, 58, 0.55);
+}
+
+.bp-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 54px;
+  padding: 0 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2fa4ff 0%, #0a63c9 52%, #004aad 100%);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 18px 34px -22px rgba(0, 74, 173, 0.85);
+}
+
+.bp-cta:disabled {
+  opacity: 0.6;
+}
+
+.bp-cta svg {
+  width: 18px;
+  height: 18px;
+}
+
+.bp-foot__note {
+  margin: 0.5rem 0 0;
+  font-size: 0.71rem;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--bp-mute);
+}
+
+/* ---- the receipt ---- */
+.bp-done {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  padding: 2rem 1.15rem 1rem;
+  text-align: center;
+}
+
+.bp-done__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 0.6rem;
+  border-radius: 999px;
+  background: #eaf6fc;
+  color: var(--bp-sky);
+}
+
+.bp-done__icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.bp-done h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.bp-done__ref {
+  margin: 0.3rem 0 0;
+  font-size: 0.82rem;
+  color: var(--bp-mute);
+}
+
+.bp-done__ref strong {
+  color: var(--bp-ink);
+  letter-spacing: 0.04em;
+}
+
+.bp-done__note {
+  margin: 0.6rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--bp-mute);
+}
+
+.bp-receipt {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+  margin: 1.4rem 0 0;
+  text-align: left;
+}
+
+.bp-receipt > div {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--bp-line);
+  border-radius: 16px;
+}
+
+.bp-receipt dt {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bp-mute);
+}
+
+.bp-receipt dd {
+  margin: 0.2rem 0 0;
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--bp-ink);
+}
+
+.bp-receipt dd span {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--bp-mute);
+}
+
+.bp-receipt__total {
+  font-size: 1.2rem !important;
+}
+
+.bp-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  margin-top: 1.4rem;
+  padding: 0 1.1rem;
+  border: 1px solid rgba(8, 40, 75, 0.16);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--bp-blue);
+  text-decoration: none;
+}
+
+/* ------------------------------------------------------------
+   86. The cards, seated: white plates on a light ground
+   Round forty-two, their images 151 to 157 (the Huawei store on a phone) and
+   their words: "the card still looks bad in mobile version... Look how the cards
+   are sitting comfortably, It doesn't look stretch, cramped, super big."
+
+   The reference's cards share five habits, and none of them is a colour:
+
+     - a white card on a pale ground, with 16 to 18px of page gutter and 12 to
+       14px between cards, so a row reads as a row of objects;
+     - the picture sits INSIDE the card, inset from its edge, with its own
+       radius — never bleeding to the card's border;
+     - a full-width feature card is the exception: one big picture, then its
+       words, then a button. The rail beside it is the same card at 86% width;
+     - type is set in three steps only: a bold name, a small grey line under it,
+       and the price or the action at the foot, right-aligned;
+     - nothing is stretched: the card's height comes from its contents, and the
+       picture is a fixed ratio, so no card is a tall column.
+
+   Round forty-one took the plate away and let the photograph sit on the band's
+   ground. That was the wrong reading of "background consistency": the band and
+   the card then had the same colour, so a card stopped being a card. The plate
+   is back, white on the pale band, with the picture inset — which is the
+   reference's composition and answers the owner's note exactly.
+   ------------------------------------------------------------ */
+
+@media (max-width: 760px) {
+  /* the gutters: 16px of page, 12px between cards */
+  .stack {
+    --stack-gap: 12px;
+  }
+
+  .styles-layout .stack--samples,
+  .stack--disciplines {
+    /* 84% of the row: one card and a real edge of the next, which is the
+       reference's proportion, and never the whole screen */
+    --stack-min: min(300px, 84%);
+  }
+
+  .styles-layout .stack--samples .stack__row,
+  .stack--disciplines .stack__row {
+    padding: 0.15rem 0.15rem 0.5rem;
+    scroll-padding-left: 0.15rem;
+  }
+
+  /* ---- the card: a white plate with the picture inset ---- */
+  .stack--samples .stack-card,
+  .stack--disciplines .stack-card {
+    display: flex;
+    flex-direction: column;
+    padding: 0.62rem 0.62rem 0.2rem;
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.9) inset,
+      0 18px 34px -30px rgba(5, 32, 58, 0.4);
+  }
+
+  .styles-layout .stack-card__media,
+  .stack--disciplines .stack-card__media {
+    padding: 0;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  /* a fixed ratio, a quarter wider than tall: the reference's picture band, and
+     short enough that the card is not a column */
+  .styles-layout .stack-card__media .stack-card__photo,
+  .stack--disciplines .stack-card__media .stack-card__photo,
+  .stack--samples .stack-card__media .stack-card__photo {
+    aspect-ratio: 4 / 3.3;
+    border-radius: 14px;
+    box-shadow: none;
+  }
+
+  .stack--samples .stack-card__media .stack-card__photo {
+    border-radius: 14px;
+  }
+
+  /* the words under the picture, inside the plate */
+  .styles-layout .stack-card__panel,
+  .stack--disciplines .stack-card__panel {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    margin: 0;
+    padding: 0.72rem 0.35rem 0.6rem;
+    background: none;
+    box-shadow: none;
+    opacity: 1;
+    translate: none;
+  }
+
+  .styles-layout .stack-card__title,
+  .stack--disciplines .stack-card__title {
+    margin: 0 0 0.22rem;
+    font-size: 1.02rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+
+  .styles-layout .stack-card__desc,
+  .stack--disciplines .stack-card__desc {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--on-light-mute, #5b7c8d);
+    /* two lines on the sample cards, so the three are one height; the
+       disciplines band keeps three, because its paragraphs name a discipline */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .stack--disciplines .stack-card__desc {
+    -webkit-line-clamp: 3;
+  }
+
+  /* the action: a solid button at the card's foot, the reference's "Buy Now" */
+  .stack--disciplines .stack-card__cta,
+  .styles-layout .stack-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 38px;
+    margin-top: 0.7rem;
+    padding: 0 0.9rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--aq-700, #004aad);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #ffffff;
+    text-decoration: none;
+  }
+
+  .stack--disciplines .stack-card__cta svg,
+  .styles-layout .stack-card__cta svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  /* the pill on the photograph: the sample card's one action, so it is a button
+     too, in the same family as the foot button above */
+  .styles-layout .stack-card__label {
+    left: 0.55rem;
+    bottom: 0.55rem;
+    gap: 0.35rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.96);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--aq-700, #004aad);
+    box-shadow: 0 10px 22px -16px rgba(6, 34, 62, 0.9);
+  }
+
+  .styles-layout .stack-card__label svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  /* the number pill, inset with the picture */
+  .styles-layout .stack-card__tag,
+  .stack--disciplines .stack-card__tag {
+    top: 0.5rem;
+    left: 0.5rem;
+    gap: 0.4rem;
+    padding: 0.26rem 0.68rem 0.26rem 0.3rem;
+  }
+
+  .styles-layout .stack-card__num,
+  .stack--disciplines .stack-card__num {
+    min-width: 21px;
+    height: 21px;
+    font-size: 0.55rem;
+  }
+
+  .styles-layout .stack-card__tag-name,
+  .stack--disciplines .stack-card__tag-name {
+    font-size: 0.53rem;
+    letter-spacing: 0.12em;
+  }
+
+  /* the dots, centred under the row as in the reference, and on the same gutter */
+  .styles-layout .stack__foot,
+  .stack--disciplines .stack__foot {
+    margin-top: 1.1rem;
+    /* the reference centres its page indicator under the row */
+    justify-content: center;
+  }
+}
+
+/* the feature card in the reference is one column: a big picture, then the
+   words, then a button on the right. The samples band's first card gets that
+   width on a wide phone only, so the row still reads as a row. */
+@media (min-width: 640px) and (max-width: 760px) {
+  .styles-layout .stack--samples,
+  .stack--disciplines {
+    --stack-min: min(360px, 62%);
+  }
+}
+
+/* ------------------------------------------------------------
+   87. The turned-over card gets its plate back too
+   Section 84 took the `padding-bottom` off `.stack-card`, which was right for a
+   card whose words sit in flow. The /about card is two faces stacked in a
+   three-dimensional box: the back face is absolutely placed with `inset: 0`, so
+   it can only show what the box reserves. Without the reserved foot the back
+   face was shorter than its own paragraph, and the words ran under the card's
+   rounded corner. On a phone the faces are one column and the foot is not
+   needed, so this is the desktop and tablet widths only.
+   ------------------------------------------------------------ */
+
+@media (min-width: 761px) {
+  .stack__item--flip .stack-card {
+    padding-bottom: 1.6rem;
+  }
+}

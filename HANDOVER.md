@@ -266,6 +266,23 @@ Each of these cost real time. None is hypothetical.
 - Mobile breathing room was applied site wide in round ten and eleven: panel inset plus inner padding, no content touching an edge at any of the three widths.
 - Round thirteen also settled the Cloudflare plan: deploy to Pages first, hide the `github.io` address by turning GitHub Pages off once that deploy is checked, and buy the domain when funds allow. The full decision list is in `docs/cloudflare.md`, including the one thing Cloudflare does not fix on its own.
 - Round fourteen swapped the Blush Hour sample link to the client's own Cloudflare address, `https://aetheriaevents-lilyquinzel-18.pages.dev/`, replacing the GitHub Pages copy under `Ae-rsvp`. The live Cloudflare Pages project is `aetheria-events.pages.dev`, deployed by manual zip upload, not by Git. Working procedure from this round: changes are built and zipped here, dropped in the Drive folder as `cloudflare-upload-<date>.zip`, and uploaded by hand in Cloudflare. GitHub is paused at the owner's request. The consequence to remember is that the `github.io` copy and the repository in general now lag behind what is served, and the Drive folder is the only archive of the source.
+- Round forty-two: /booking is two screens, a ceiling is a rule, and the cards are white plates again.
+
+  Three asks, and the first one was right about the cause.
+
+  **The booking screen.** "the booking is bad, UI/UX makes it a full mobile-responsive page. When they click booking, it should redirect them to another separate page designed for mobile only." That is exactly what it was: the desktop page — page hero, three-column grid, sidebar summary, form — with a phone CSS pass over it, which at 390px is a long document with a form somewhere in the middle.
+
+  `src/pages/BookingPhone.jsx` is now that separate screen. A sticky bar with the way back, the step's name and `3/8`; a progress hairline; one question set large (`What are we celebrating?`); the fields or the choice cards; and a sticky foot bar with the one way forward. No site header, no footer, no page hero, no sidebar, no lamp pill — `SiteLayout` and `App` render bare on this route, and only on a phone. Desktop never sees it.
+
+  The rules are in `src/lib/bookingRules.js` and the sheet machinery in `src/lib/bookingSheet.js`, both imported by both screens. Two forms each carrying their own copy of "what is valid" is how a package that holds 100 guests gets a 250-guest request through one of them.
+
+  **The capacity bug.** "when I test to choose a basic package with 250 guests, it allows me to proceed, which it should not." It did, because capacity was a warning that could be walked past. `capacityError` is now part of validation: the screen will not advance, the field goes red, and the message names the fix — "Basic holds up to 100 guests. For 250, choose Standard." Verified: Basic with 250 stays on step 2 with that error; the same event with 80 guests continues.
+
+  **The cards.** "the card still looks bad in mobile version... Look how the cards are sitting comfortably, It doesn't look stretch, cramped, super big." Their reference is the Huawei store, and its habits are measurable: a white card on a pale ground, 12px between cards, the photograph inset inside the card with its own 14px radius rather than bleeding to the edge, type in three steps only, and a card whose height comes from its contents.
+
+  Round forty-one had removed the card's plate, reading "background consistency" as "the band and the card should be the same colour". That was wrong: they became the same colour and a card stopped being a card. The plate is back — white on the pale band, the picture inset by 0.62rem at a 4:3.3 ratio, the words inside the plate, the action a solid blue pill at the foot — and the row is 84% wide so the next card is a real edge, not a slice. Dots centred under the row, as the reference does. Section 87 restores the reserved foot on the flip card for wide screens, because taking it away cut the back face short.
+
+  This round also began from a reset sandbox: the branch pointer was at the round-forty base while the content was not, so it was `git reset --mixed origin/<branch>` (contents untouched, 49 phantom files cleared) before anything was edited.
 - Round forty-one: the phone catches up with the laptop, and the booking form becomes a sheet.
 
   Five things from their images 143 to 150.
