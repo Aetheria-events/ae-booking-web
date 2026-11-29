@@ -266,6 +266,22 @@ Each of these cost real time. None is hypothetical.
 - Mobile breathing room was applied site wide in round ten and eleven: panel inset plus inner padding, no content touching an edge at any of the three widths.
 - Round thirteen also settled the Cloudflare plan: deploy to Pages first, hide the `github.io` address by turning GitHub Pages off once that deploy is checked, and buy the domain when funds allow. The full decision list is in `docs/cloudflare.md`, including the one thing Cloudflare does not fix on its own.
 - Round fourteen swapped the Blush Hour sample link to the client's own Cloudflare address, `https://aetheriaevents-lilyquinzel-18.pages.dev/`, replacing the GitHub Pages copy under `Ae-rsvp`. The live Cloudflare Pages project is `aetheria-events.pages.dev`, deployed by manual zip upload, not by Git. Working procedure from this round: changes are built and zipped here, dropped in the Drive folder as `cloudflare-upload-<date>.zip`, and uploaded by hand in Cloudflare. GitHub is paused at the owner's request. The consequence to remember is that the `github.io` copy and the repository in general now lag behind what is served, and the Drive folder is the only archive of the source.
+- Round forty-six: one card size, every card.
+
+  Their words: "Make sure the size of each card is proportion to each other (for example the height and width of the standard card and basic card should be same as basic card)."
+
+  Measured before guessing, and it was two different faults wearing one coat:
+
+  1. **The samples row was `align-items: flex-start`.** In a flex row that means each card is its own content height, and the three sample descriptions are 66, 62 and 56 characters — so at a fixed width one wraps to two lines and one does not, and the three plates came out three heights. The row now stretches.
+  2. **The pricing row was `stretch` but the card ignored it.** `.plan` is a flex column of intrinsic height, and nothing told it to fill its item, so Standard's seven inclusions set the item height and Basic and Premium stopped short of it. That is exactly the "Basic is shorter than Standard" in their screenshot. `.plan` now takes the item's full height and its foot is pushed to the base, so all three buttons share a line.
+
+  **The piece that took a second attempt:** with the card stretched, the samples plate's slack collected *below* the button, so three cards still had three button heights — the same fault, moved. The picture column now grows from a zero base (`flex: 1 1 0`), the picture keeps its ratio at the top of that column, and the button is pushed to the foot. Slack falls in the empty space between picture and button, where it reads as air rather than as a misalignment.
+
+  Both rails now also take their card width from one token, `--rail-card: 88vw`, so a sample plate and a package plate are the same 88% of the screen and the next card peeks by the same 47px at 390px. The two descriptions reserve two lines so the leads are identical.
+
+  **A gap in my own tooling, found while proving this:** the cascade reader could not match the `>` child combinator — it split on white space and returned false for any selector containing one, which silently excluded `.plan-row__item > .plan` from every check since it was written. It now parses the combinator. That is why an earlier round could assert the right property and still ship the wrong thing.
+
+  Verified: 66 checks at four widths plus desktop parity, the equal-size assertions, both carousels first → middle → last, no undersized targets, no horizontal overflow.
 - Round forty-five: the screenshots came back, and they caught two real bugs.
 
   The owner sent the rendered mobile page. Both faults were mine, from round forty-four, and neither was visible in the CSS — only in a render.

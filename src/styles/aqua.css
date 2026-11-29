@@ -12130,3 +12130,152 @@ html.is-blackout .site-footer > .wrap {
     border-radius: 50%;
   }
 }
+
+/* ------------------------------------------------------------
+   93. One card size, every card
+   Round forty-six. The owner's instruction is exact: "Make sure the size of each
+   card is proportion to each other (for example the height and width of the
+   standard card and basic card should be same as basic card)."
+
+   So the fault was measured rather than guessed, and it was two different
+   faults wearing the same coat:
+
+   1. **The samples row was `align-items: flex-start`.** In a flex row that
+      means every item is its own content height. Our three descriptions are 66,
+      62 and 56 characters, so at a fixed 86vw width one wraps to two lines and
+      one does not, and the three plates came out three heights. The row now
+      stretches, and every plate takes the row's height.
+
+   2. **The pricing row *was* `stretch` but the card ignored it.** `.plan` is a
+      flex column of intrinsic height, and nothing told it to fill the item, so
+      the tallest card (Standard, seven inclusions) set the item's height and the
+      other two plates stopped short of it — the visible "Basic is shorter than
+      Standard" in their screenshot. `.plan` now takes the item's full height,
+      and its foot is pushed to the bottom, so all three buttons share a baseline.
+
+   Both rows also now take their card width from one number, `--rail-card`, so a
+   sample plate and a package plate are the same proportion of the screen and
+   the next card peeks by the same amount in both bands.
+   ------------------------------------------------------------ */
+
+@media (max-width: 760px) {
+  :root {
+    /* 88vw shows one card whole and leaves 12% of the next one: the reference's
+       "card centred, the next one peeking on the right" */
+    --rail-card: 88vw;
+  }
+
+  /* ---- the samples band: three plates, one height ---- */
+  .stack--samples .stack__row,
+  .stack--disciplines .stack__row {
+    /* the rows are only as tall as their tallest card, which is what makes the
+       three match: one description wrapping to two lines used to make one card
+       taller than its neighbours */
+    align-items: stretch;
+  }
+
+  .stack--samples .stack__item,
+  .stack--disciplines .stack__item {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .stack--samples .stack-card,
+  .stack--disciplines .stack-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  /* the front face is the one on screen; it carries the column so the lead sits
+     at the top, the picture takes the slack and the button lands at the foot */
+  .stack--samples .stack-card__face--front,
+  .stack--disciplines .stack-card__face--front {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  /* two lines reserved for the one-line description: the site's three sample
+     descriptions are all under two lines at this width, so reserving both is
+     what keeps the three leads identical and the picture on one baseline */
+  .styles-layout .stack--samples .stack-card__lead .stack-card__desc,
+  .stack--disciplines .stack-card__lead .stack-card__desc {
+    min-height: 2.76em;
+  }
+
+  /* The picture column takes whatever height the card has left, and the action
+     sits at the bottom of it. This is the piece that makes three cards of
+     different word counts still put their buttons on one line: the picture
+     itself keeps its ratio and stays at the top of the column, the slack falls
+     between the picture and the button, and the button therefore lands at the
+     card's foot on all three. Without the media absorbing the slack the space
+     would collect *below* the button and the three buttons would sit at three
+     different heights — which is the fault being fixed. */
+  .stack--samples .stack-card__media,
+  .stack--disciplines .stack-card__media {
+    display: flex;
+    flex-direction: column;
+    /* grow from a zero base: the column takes all the card's leftover height,
+       which is what lets the action sit at the foot instead of floating */
+    flex: 1 1 0;
+    min-height: 0;
+  }
+
+  .stack--samples .stack-card__media .stack-card__photo,
+  .stack--disciplines .stack-card__media .stack-card__photo {
+    flex: 0 0 auto;
+  }
+
+  /* the action is pushed to the plate's foot on every card. The picture keeps
+     its own margin below it so the gap never closes to nothing. */
+  .styles-layout .stack--samples .stack-card__media .stack-card__label,
+  .stack--disciplines .stack-card__media .stack-card__label {
+    margin-top: auto;
+  }
+
+  .stack--samples .stack-card__media .stack-card__photo,
+  .stack--disciplines .stack-card__media .stack-card__photo {
+    margin-bottom: 0.75rem;
+  }
+
+  /* one width for both rails */
+  .styles-layout .stack--samples,
+  .stack--disciplines,
+  .stack--fan {
+    --stack-min: var(--rail-card);
+  }
+
+  .plan-row__item {
+    flex: 0 0 var(--rail-card);
+  }
+
+  /* ---- the pricing band: the card fills its item, the foot sits at the base ---- */
+  .plan-row__item > .plan {
+    height: 100%;
+  }
+
+  .plan-row__item .plan__foot {
+    /* the space a shorter card has left goes above the foot, not below the
+       button, so Basic's button is level with Standard's and Premium's */
+    margin-top: auto;
+  }
+
+  /* the featured badge keeps its place but not a whole line of height */
+  .plan-row__item .plan__badge {
+    margin: 0 0 0.45rem;
+    padding: 0.2rem 0.6rem;
+    /* a badge that says which package is recommended carries information, so
+       it keeps the 12px floor rather than dropping to a micro-label */
+    font-size: 0.75rem;
+  }
+
+  .plan-row__item .plan__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: 0.5rem;
+  }
+}
