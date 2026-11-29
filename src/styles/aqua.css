@@ -12185,6 +12185,9 @@ html.is-blackout .site-footer > .wrap {
     display: flex;
     flex-direction: column;
     width: 100%;
+    /* the row stretches the item; this is what passes that height down to the
+       plate so the picture column has something to fill */
+    height: 100%;
   }
 
   /* the front face is the one on screen; it carries the column so the lead sits
@@ -12217,10 +12220,13 @@ html.is-blackout .site-footer > .wrap {
   .stack--disciplines .stack-card__media {
     display: flex;
     flex-direction: column;
-    /* grow from a zero base: the column takes all the card's leftover height,
-       which is what lets the action sit at the foot instead of floating */
-    flex: 1 1 0;
-    min-height: 0;
+    /* `flex: 1 1 0` was wrong here and shipped for one round: a zero basis
+       contributes nothing to the card's own content height, so alongside
+       `min-height: 0` the column collapsed and the photograph disappeared
+       entirely — the blank white plate in the owner's screenshot. The basis has
+       to be `auto`, so the picture's own height counts toward the card and the
+       column only *grows* into slack that exists. */
+    flex: 1 1 auto;
   }
 
   .stack--samples .stack-card__media .stack-card__photo,

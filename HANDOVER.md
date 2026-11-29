@@ -266,6 +266,21 @@ Each of these cost real time. None is hypothetical.
 - Mobile breathing room was applied site wide in round ten and eleven: panel inset plus inner padding, no content touching an edge at any of the three widths.
 - Round thirteen also settled the Cloudflare plan: deploy to Pages first, hide the `github.io` address by turning GitHub Pages off once that deploy is checked, and buy the domain when funds allow. The full decision list is in `docs/cloudflare.md`, including the one thing Cloudflare does not fix on its own.
 - Round fourteen swapped the Blush Hour sample link to the client's own Cloudflare address, `https://aetheriaevents-lilyquinzel-18.pages.dev/`, replacing the GitHub Pages copy under `Ae-rsvp`. The live Cloudflare Pages project is `aetheria-events.pages.dev`, deployed by manual zip upload, not by Git. Working procedure from this round: changes are built and zipped here, dropped in the Drive folder as `cloudflare-upload-<date>.zip`, and uploaded by hand in Cloudflare. GitHub is paused at the owner's request. The consequence to remember is that the `github.io` copy and the repository in general now lag behind what is served, and the Drive folder is the only archive of the source.
+- Round forty-seven: the photograph that `flex: 1 1 0` deleted.
+
+  Their screenshot showed the selected-expressions card as an empty white plate: the name and its one line, then nothing, then the dots. No picture, no button.
+
+  **Cause, and it is entirely mine from round forty-six.** The picture column was given `flex: 1 1 0` with `min-height: 0` so that it could absorb slack and push the button to the card's foot. In a **column** flex container that is a trap: a zero flex-basis contributes nothing to the container's own content height, and `min-height: 0` removes the automatic floor, so the column resolved to exactly zero and took the photograph and the button with it. In a row, a zero basis is the normal way to share width; in a column it is a way to delete content.
+
+  The basis is now `auto`, so the photograph's own height counts toward the card and the column only grows into slack that actually exists. The plate additionally gets `height: 100%` so the row's stretch has something to pass down to the column. A comment in the stylesheet names the mistake so it is not repeated.
+
+  **Why the checks passed anyway:** they asserted `flex` contained `1` and that the photo kept its 4:3 ratio — both still true while the whole column was 0px tall. The check that would have caught it is "the column's basis is not zero", which now exists, written against the *serialised* value (`flex: 1 1 auto` compiles to `flex: auto`; `flex: 1 1 0` to `1 1 0px`), because the first version of the assertion tested the source spelling and failed on correct CSS.
+
+  The same suite now also reports the desktop path: a Wide matchMedia mode was added to `.audit/wide.mjs`, because every earlier check ran with `matchMedia` answering "not wide" — the `useWide` branch that decides the fan versus the row had never been exercised at all.
+
+  **On the reported desktop blank page:** the deployed site at aetheria-events.pages.dev was fetched and serves the full page (all eight sections, both card bands, the FAQ, the footer); the built bundle renders clean at 1440 in this environment with no console error and all content present; and Pages deploys are atomic with hashed asset URLs, so a stale bundle cannot half-load. The most likely cause is a cached document from before round forty-six plus a new hashed asset, which a hard refresh clears. Nothing in the code path was found to reproduce it, and that is stated plainly rather than papered over.
+
+  Verified: 66 checks at four widths plus desktop parity, the equal-size assertions, both carousels first → middle → last, no undersized targets, no horizontal overflow, and both phone and laptop render paths free of console errors.
 - Round forty-six: one card size, every card.
 
   Their words: "Make sure the size of each card is proportion to each other (for example the height and width of the standard card and basic card should be same as basic card)."
