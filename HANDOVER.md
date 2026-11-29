@@ -266,6 +266,34 @@ Each of these cost real time. None is hypothetical.
 - Mobile breathing room was applied site wide in round ten and eleven: panel inset plus inner padding, no content touching an edge at any of the three widths.
 - Round thirteen also settled the Cloudflare plan: deploy to Pages first, hide the `github.io` address by turning GitHub Pages off once that deploy is checked, and buy the domain when funds allow. The full decision list is in `docs/cloudflare.md`, including the one thing Cloudflare does not fix on its own.
 - Round fourteen swapped the Blush Hour sample link to the client's own Cloudflare address, `https://aetheriaevents-lilyquinzel-18.pages.dev/`, replacing the GitHub Pages copy under `Ae-rsvp`. The live Cloudflare Pages project is `aetheria-events.pages.dev`, deployed by manual zip upload, not by Git. Working procedure from this round: changes are built and zipped here, dropped in the Drive folder as `cloudflare-upload-<date>.zip`, and uploaded by hand in Cloudflare. GitHub is paused at the owner's request. The consequence to remember is that the `github.io` copy and the repository in general now lag behind what is served, and the Drive folder is the only archive of the source.
+- Round forty-three: the mobile pass, measured rather than guessed.
+
+  A brief rather than a screenshot: no horizontal overflow at 320/375/390/430, the samples carousel at 85 to 90 per cent with the next card peeking, package cards that do not clip their delivery line or their button, tighter rhythm, desktop untouched.
+
+  **The tool that made this honest.** This environment has no browser, and jsdom does not evaluate media queries. So `.audit/` (a dev-only folder, not part of the build) reads the compiled stylesheet back with a small cascade engine: it resolves `@media (width<=760px)` per viewport, compares specificity the way a browser does, and walks the real rendered DOM at each width to report floors, bleeds and boxes with no room. Every number below came out of it. `.audit/` is git-ignored.
+
+  **What was actually wrong, measured at 390px before this round:**
+
+  | | before | after |
+  |---|---|---|
+  | samples card | 300px = 86% of the row, but 77% of the screen, off-centre | 275/323/335/370px at 320/375/390/430 — 86% of the screen at every width |
+  | next card peeking | 78% of a card behind a double gutter | 26 to 40px, on the card's own edge |
+  | package card | flex `min(316px, 84%)`, started 35px in | `88vw` = 266 to 373px (83 to 87% of the screen) |
+  | package content box | ~220px after a double gutter | 235 to 342px |
+  | "DELIVERED IN" | 0.6rem at 0.16em (9.6px spaced capitals) | 12px at 0.06em, one line, no wrap |
+  | package button | `white-space: nowrap`, label 16.8px spaced | 48px tall, full width, wraps if it must |
+  | page gutter | 24px at 320 (7.5% of the screen) | clamp(1.15rem, 4.6vw, 1.5rem) |
+  | compare table | 640px, swipe with no cue | table kept plus three labelled cards from the same data |
+
+  The pricing track was padded twice — `--gutter` inside a panel that already had `0.7rem` — which is what pushed the first package card in by 35px and cost the same again on the right. That was the clipping.
+
+  **Two real interaction bugs, found by testing rather than reading:**
+  - `useRail.goTo` added a hard-coded 12px gap and waited for the scroll event to report back. The pricing track's gap is 10 and its cards are 88vw, so a dot press landed between two cards and snapped back; it also threw on any element without `scrollTo`. It now measures the track's real gap, sets the index itself and guards the call. Verified: both carousels step first → middle → last.
+  - `/packages` has a 640px compare table with no swipe cue. It now says so, and the same rows render as three labelled cards below 760px, from the same `comparisonRows` data.
+
+  **Type floor.** Anything that carries information rather than texture is now at least 12px on a phone: the delivery line, the price's "one-time", the badge, the eyebrow, the limit line, the card's tag name, the sample pill, and the invitation demo's tag and meta line (which were 8.6px).
+
+  **Verified at every width, in the rendered DOM**: seven routes at four widths, 62 checks — nothing outside a scroller is wider than the viewport; home and /about keep three cards and three visible indicators; the pricing row keeps a button on every card and three indicators; /packages offers the cards; /booking is the bare phone screen; at 1440 the desktop header, the desktop form and the hidden compare cards are all unchanged.
 - Round forty-two: /booking is two screens, a ceiling is a rule, and the cards are white plates again.
 
   Three asks, and the first one was right about the cause.

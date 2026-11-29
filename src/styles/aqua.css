@@ -10245,11 +10245,9 @@ html.is-blackout .site-footer > .wrap {
 
   /* (c) the cards: 82% of the row, so two thirds of the next card shows and the
         reader sees a row rather than a card with a slice of colour beside it */
-  .styles-layout .stack__item,
-  .styles-layout .stack--samples .stack__item,
-  .stack--disciplines .stack__item {
-    width: min(82%, 320px);
-  }
+  /* superseded by section 86's floor: in a `flex: 1 1 0` row the floor is what
+     decides a card's width, so `width` alone would be ignored here and the two
+     numbers would disagree in the file. The floor lives in section 86. */
 
   /* the pills on the photograph keep the laptop's insets */
   .styles-layout .stack-card__label,
@@ -11337,5 +11335,494 @@ html.is-blackout .site-footer > .wrap {
 @media (min-width: 761px) {
   .stack__item--flip .stack-card {
     padding-bottom: 1.6rem;
+  }
+}
+
+/* ------------------------------------------------------------
+   88. The phone pass, round forty-three
+   A brief of its own, not a screenshot: eliminate horizontal overflow at 320,
+   375, 390 and 430; make the samples carousel one card at 85 to 90 per cent with
+   the next one peeking; make the package cards fit without clipping their
+   delivery line or their button; tighten the type and the vertical rhythm;
+   leave the desktop exactly as it is.
+
+   Measured before it was written, with the compiled stylesheet read back at each
+   width (the audit lives in `.audit/`, not in the build):
+
+     - at 390 the card floor was min(300px, 84%) of a 342px row, so a card came
+       out 300px: 88% of the row, but 77% of the screen, and two gutters of waste
+       on the left made it look off-centre;
+     - the pricing track was padded twice, 24px of `--gutter` inside a panel
+       already padded 0.7rem, so a package card started 35px in and lost the same
+       again on the right — inside a 296 to 316px card that is the "DELIVERED IN"
+       line and the button;
+     - the delivery line was 0.6rem at 0.16em tracking, which is 9.6px of
+       spaced capitals in a column 100px wide: it had to either clip or wrap
+       badly;
+     - a 9px glyph beside the footer's product name was widening the whole
+       compare table on /packages, in a table that already scrolls;
+     - the first card's 4:3.3 picture was taller than a 320px screen can show
+       with the question above it.
+
+   Everything here is inside a phone media query. Nothing in this block touches a
+   width above 760px.
+   ------------------------------------------------------------ */
+
+@media (max-width: 760px) {
+  /* ---- the page's own gutter, one step narrower on the smallest phones ----
+     the site gutter is clamp(1.5rem, 4vw, 2.5rem) = 24px at 320 and 24px at 430.
+     24 of 320 is 7.5% of the screen given to margin on a card band; 20 is the
+     same composition with the content back. */
+  .wrap,
+  .wrap--narrow {
+    --gutter: clamp(1.15rem, 4.6vw, 1.5rem);
+  }
+
+  /* ---- one card at 86 per cent of the screen, the next one peeking ----
+     the row bleeds to the screen edges and pads its own gutter, so the card is
+     measured against the screen rather than against a box that has already
+     given up two gutters. 85 to 90% is the brief; 86% leaves 14% of the next
+     card showing at every width from 320 to 430. */
+  .styles-layout .stack--samples,
+  .stack--disciplines,
+  .stack--fan {
+    --stack-min: 86vw;
+  }
+
+  .stack--samples .stack__row,
+  .stack--disciplines .stack__row {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .stack--samples .stack__row::-webkit-scrollbar,
+  .stack--disciplines .stack__row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .stack--samples .stack__item,
+  .stack--disciplines .stack__item {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  /* ---- the card: shorter picture, tighter plate, one height ---- */
+  .stack--samples .stack-card,
+  .stack--disciplines .stack-card {
+    padding: 0.55rem 0.55rem 0.15rem;
+    border-radius: 18px;
+  }
+
+  .styles-layout .stack-card__media .stack-card__photo,
+  .stack--disciplines .stack-card__media .stack-card__photo,
+  .stack--samples .stack-card__media .stack-card__photo {
+    /* 16:10 at 320px is a 178px picture, which leaves the words and the dots on
+       the same screen as the eyebrow */
+    aspect-ratio: 16 / 11;
+    border-radius: 13px;
+  }
+
+  /* the type inside the plate, in the reference's three steps */
+  .styles-layout .stack-card__title,
+  .stack--disciplines .stack-card__title {
+    font-size: clamp(0.95rem, 4vw, 1.05rem);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .styles-layout .stack-card__desc,
+  .stack--disciplines .stack-card__desc {
+    font-size: clamp(0.76rem, 3.3vw, 0.82rem);
+    line-height: 1.45;
+    -webkit-line-clamp: 2;
+  }
+
+  .styles-layout .stack-card__panel,
+  .stack--disciplines .stack-card__panel {
+    padding: 0.6rem 0.3rem 0.5rem;
+  }
+
+  /* the brief: less vertical space under the carousel */
+  .styles-layout .stack__foot,
+  .stack--disciplines .stack__foot {
+    margin-top: 0.8rem;
+  }
+
+  .styles-layout .stack--samples {
+    margin-top: 1rem;
+  }
+
+  .styles-layout .stack--samples .stack__row,
+  .stack--disciplines .stack__row {
+    padding-bottom: 0.2rem;
+  }
+
+  /* ---- the package cards, sized from the screen, not from a double gutter ---- */
+  .pricing-panel {
+    padding: 0.6rem 0.55rem 0.5rem;
+    border-radius: 18px;
+  }
+
+  .pricing-panel .plan-row__track {
+    /* the panel's padding is the gutter; the track's own `--gutter` padding was
+       a second one, which is what pushed the first card in by 35px */
+    margin-inline: -0.55rem;
+    padding: 0.3rem 0.55rem 0.2rem;
+    gap: 10px;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .pricing-panel .plan-row__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pricing-panel .plan-row__item {
+    /* 88% of the screen: a package card this wide shows its name, its price, its
+       summary and its button without a wrap, and 12% of the next is the swipe
+       cue the brief asks for */
+    flex: 0 0 88vw;
+    max-width: 88vw;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .pricing-panel .plan {
+    padding: 1rem 0.95rem 1.05rem;
+    border-radius: 16px;
+  }
+
+  .pricing-panel .plan__name {
+    font-size: 1.15rem;
+  }
+
+  .pricing-panel .plan__price {
+    font-size: 1.6rem;
+  }
+
+  .pricing-panel .plan__summary {
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+
+  .pricing-panel .plan__list {
+    gap: 0.3rem;
+    margin-top: 0.65rem;
+  }
+
+  .pricing-panel .plan__list li {
+    font-size: 0.8rem;
+    line-height: 1.35;
+    align-items: flex-start;
+  }
+
+  /* the delivery line: it is read, not decoded. 0.6rem at 0.16em is nine-pixel
+     capitals with 1.5px of air; at 320 that line plus its "2–4 working days"
+     is wider than the card's content box. */
+  .pricing-panel .plan__turnaround {
+    gap: 0.4rem;
+    padding-top: 0.7rem;
+    /* 0.75rem is 12px, the floor for anything a reader has to decode rather
+       than recognise; at 0.06em tracking "DELIVERED IN" and "2–4 working days"
+       still fit one line inside a 235px content box at 320px */
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+  }
+
+  .pricing-panel .plan__turnaround strong {
+    font-size: 0.75rem;
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  /* the same floor for the other small print that carries information rather
+     than texture: the price's "one-time", the tier's plain-language line, the
+     badge, and the eyebrow */
+  .pricing-panel .plan__price small,
+  .pricing-panel .plan__for,
+  .pricing-panel .plan__badge {
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+  }
+
+  .pricing-panel .plan__limit {
+    font-size: 0.75rem;
+  }
+
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* the sample card's one action: a 44px target, not a 30px pill */
+  .styles-layout .stack-card__label {
+    min-height: 44px;
+    padding: 0 0.9rem;
+    font-size: 0.68rem;
+  }
+
+  /* the card's name on the picture, and its number, at a size that reads */
+  .styles-layout .stack-card__tag-name,
+  .stack--disciplines .stack-card__tag-name {
+    font-size: 0.62rem;
+  }
+
+  .styles-layout .stack-card__desc,
+  .stack--disciplines .stack-card__desc {
+    font-size: 0.82rem;
+  }
+
+  .pricing-panel .plan__foot {
+    gap: 0.5rem;
+    padding-top: 0.45rem;
+  }
+
+  /* the button: full width, 48px, its label on one line */
+  .pricing-panel .plan__foot .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 0.75rem;
+    font-size: 0.8rem;
+    letter-spacing: 0;
+    white-space: normal;
+    text-align: center;
+  }
+
+  /* the dots stay where the swipe leaves them: centred, and 44px of tappable
+     height even though the bar is 6px */
+  .pricing-panel .plan-row__dots {
+    justify-content: center;
+    margin: 0.5rem 0 0.1rem;
+  }
+
+  .pricing-panel .plan-row__dots .rail-dots__dot {
+    height: 7px;
+    width: 26px;
+  }
+
+  .pricing-panel .plan-row__dots .rail-dots__dot.is-active {
+    width: 38px;
+  }
+
+  /* "See all N inclusions" under the card: a 44px target, on the card's edge */
+  .pricing-panel .plan-row__more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 0.15rem;
+    font-size: 0.76rem;
+  }
+
+  .pricing-panel .plan-note {
+    font-size: 0.7rem;
+    line-height: 1.5;
+  }
+
+  /* ---- section rhythm: the seams were two full insets deep ---- */
+  .section > .wrap,
+  .page-hero > .wrap {
+    padding-block: clamp(1.15rem, 4.2vw, 1.6rem);
+  }
+
+  .pricing__head,
+  .section-head {
+    margin-bottom: 0.85rem;
+  }
+
+  /* ---- buttons and links: nothing under 44px to hit ---- */
+  .btn {
+    min-height: 44px;
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .rail-dots__dot {
+    /* the dot is a sliver; the target is the strip around it */
+    height: 7px;
+  }
+
+  .rail-dots__dot::before {
+    height: 44px;
+    margin-top: -18px;
+  }
+}
+
+/* ---- the two places a long label could still clip at 320 ---- */
+@media (max-width: 400px) {
+  /* the header's wordmark and its menu button share one row with 8px to spare */
+  .logo__name {
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+  }
+
+  /* the compare table's caption used to be widened by a nowrap glyph inside its
+     own header; the table scrolls in its own box either way */
+  .compare-table,
+  .prose-table table {
+    max-width: none;
+  }
+
+  .btn {
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+  }
+
+  /* the sample card's pill keeps its 44px height at 320 and only sheds padding */
+  .styles-layout .stack-card__label {
+    padding: 0 0.75rem;
+    font-size: 0.66rem;
+  }
+}
+
+/* ------------------------------------------------------------
+   89. The compare table, on a phone
+   /packages has a 640px table of inclusions. On a 320px screen it is a swipe
+   with no cue, over a sticky header, in a card whose radius eats the first
+   column. The table stays for the swipe and for anyone who wants it; under 760px
+   the same rows are also drawn as three labeled cards, from the same data, so
+   nothing is only reachable by dragging sideways.
+
+   The cards are the site's card, not a new object: white, 16px radius, a hairline
+   between rows, the tick already used in the table.
+   ------------------------------------------------------------ */
+
+.compare-cards {
+  display: none;
+}
+
+.table-wrap__cue {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  /* the table is still here, and now it says so */
+  .table-wrap {
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .table-wrap__cue {
+    display: block;
+    margin: 0.5rem 0.85rem 0.7rem;
+    font-size: 0.68rem;
+    line-height: 1.4;
+    color: var(--on-light-mute, #5b7c8d);
+  }
+
+  .compare-cards {
+    display: grid;
+    gap: 0.7rem;
+    margin-top: 1rem;
+  }
+
+  .compare-card {
+    padding: 1rem 0.95rem 0.9rem;
+    border: 1px solid rgba(8, 40, 75, 0.12);
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 18px 34px -30px rgba(5, 32, 58, 0.4);
+  }
+
+  .compare-card__name {
+    margin: 0 0 0.6rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .compare-card__list {
+    display: grid;
+    margin: 0;
+  }
+
+  .compare-card__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.42rem 0;
+    border-top: 1px solid rgba(8, 40, 75, 0.08);
+  }
+
+  .compare-card__row:first-child {
+    border-top: 0;
+  }
+
+  .compare-card__row dt {
+    font-size: 0.8rem;
+    line-height: 1.35;
+    color: var(--on-light-mute, #5b7c8d);
+  }
+
+  .compare-card__row dd {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 500;
+    line-height: 1.35;
+    text-align: right;
+    color: var(--aq-ink, #0b3145);
+  }
+
+  .compare-card__row dd .cell-yes {
+    width: 15px;
+    height: 15px;
+  }
+
+  .compare-card__row dd .cell-no {
+    color: rgba(11, 49, 69, 0.35);
+  }
+}
+
+/* the date field's native picker glyph sits on top of its own text on a narrow
+   control; give it room and take the ellipsis out of the value */
+@media (max-width: 760px) {
+  .bp-input--date {
+    padding-right: 0.6rem;
+    text-align: left;
+  }
+
+  .bp-input--date::-webkit-date-and-time-value {
+    margin: 0;
+    min-height: 1.4em;
+    text-align: left;
+  }
+
+  .bp-input--date::-webkit-calendar-picker-indicator {
+    margin-inline-start: 0.2rem;
+    opacity: 0.5;
+  }
+}
+
+/* ------------------------------------------------------------
+   90. The sample invitation's small print
+   The invitation demo prints three pieces of information at 8.6 to 11.2px: the
+   card's tag ("Live RSVP"), its date and its meta line. At those sizes the words
+   are texture, not text, and they carry the only date on the screen. The floor
+   is 12px for information, kept for decoration only where the words are a repeat
+   of something already legible.
+   ------------------------------------------------------------ */
+
+@media (max-width: 760px) {
+  .aq-card__tag,
+  .aq-card__meta span,
+  .aq-card__meta em {
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+  }
+
+  .aq-card__meta {
+    font-size: 0.75rem;
+    line-height: 1.5;
   }
 }

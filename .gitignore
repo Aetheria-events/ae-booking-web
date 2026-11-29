@@ -21,3 +21,4 @@ public/downloads/aetheria-events.zip
 
 # one-off upload zips, rebuilt each round
 /cloudflare-upload-*.zip
+.audit/

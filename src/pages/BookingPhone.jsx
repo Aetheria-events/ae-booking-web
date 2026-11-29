@@ -360,7 +360,7 @@ export default function BookingPhone() {
               <Field label="Event date" htmlFor="phone-eventDate" required error={errors.eventDate}>
                 <input
                   id="phone-eventDate"
-                  className="bp-input"
+                  className="bp-input bp-input--date"
                   type="date"
                   min={minDate}
                   value={form.eventDate}

@@ -78,14 +78,27 @@ export function useRail(itemCount) {
     };
   }, [measure]);
 
+  /* Round forty-three: the step is the card plus the track's real gap, and the
+     index is set as well as the scroll. It used to add a hard-coded 12px gap and
+     rely on the scroll event to report the new position, so a track whose gap is
+     not 12 (the pricing panel's is 10, and the card is 88vw) landed between two
+     cards and snapped back, and a track that cannot scroll here at all (jsdom,
+     or a reduced-motion browser that jumps) left the dots behind. `scrollTo` is
+     also guarded: an element that has no such method must not throw on a tap. */
   const goTo = useCallback((next) => {
     const track = trackRef.current;
     if (!track) return;
     const card = track.firstElementChild;
     if (!card) return;
-    const step = card.getBoundingClientRect().width + 12;
-    track.scrollTo({ left: step * next, behavior: 'smooth' });
-  }, []);
+    const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap || '12') || 12;
+    const step = card.getBoundingClientRect().width + gap;
+    setIndex(Math.min(itemCount - 1, Math.max(0, next)));
+    if (typeof track.scrollTo === 'function') {
+      track.scrollTo({ left: step * next, behavior: 'smooth' });
+    } else {
+      track.scrollLeft = step * next;
+    }
+  }, [itemCount]);
 
   return { trackRef, index, goTo };
 }

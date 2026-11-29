@@ -162,6 +162,45 @@ export default function Packages() {
                 ))}
               </tbody>
             </table>
+            {/* Round forty-three. A 640px table in a 320px screen is a swipe
+                with no way of knowing there is a swipe; the labels behind the
+                cells are already in the markup, so a phone gets the same table
+                as three labelled cards with nothing hidden. */}
+            <p className="table-wrap__cue" aria-hidden="true">
+              Swipe the table, or read it one package at a time below.
+            </p>
+          </div>
+
+          <div className="compare-cards">
+            {['Basic', 'Standard', 'Premium'].map((name, index) => (
+              <section className="compare-card" key={name}>
+                <h3 className="compare-card__name">{name}</h3>
+                <dl className="compare-card__list">
+                  {comparisonRows.map((row) => (
+                    <div className="compare-card__row" key={`${name}-${row.label}`}>
+                      <dt>{row.label}</dt>
+                      <dd>
+                        {row.values[index] === true && (
+                          <>
+                            <Check className="cell-yes" aria-hidden="true" />
+                            <span className="sr-only">Included</span>
+                          </>
+                        )}
+                        {row.values[index] === false && (
+                          <>
+                            <span className="cell-no" aria-hidden="true">
+                              &ndash;
+                            </span>
+                            <span className="sr-only">Not included</span>
+                          </>
+                        )}
+                        {typeof row.values[index] === 'string' && row.values[index]}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            ))}
           </div>
 
           {/* round twenty-six: three cards became one dropdown, so the table
