@@ -266,6 +266,17 @@ Each of these cost real time. None is hypothetical.
 - Mobile breathing room was applied site wide in round ten and eleven: panel inset plus inner padding, no content touching an edge at any of the three widths.
 - Round thirteen also settled the Cloudflare plan: deploy to Pages first, hide the `github.io` address by turning GitHub Pages off once that deploy is checked, and buy the domain when funds allow. The full decision list is in `docs/cloudflare.md`, including the one thing Cloudflare does not fix on its own.
 - Round fourteen swapped the Blush Hour sample link to the client's own Cloudflare address, `https://aetheriaevents-lilyquinzel-18.pages.dev/`, replacing the GitHub Pages copy under `Ae-rsvp`. The live Cloudflare Pages project is `aetheria-events.pages.dev`, deployed by manual zip upload, not by Git. Working procedure from this round: changes are built and zipped here, dropped in the Drive folder as `cloudflare-upload-<date>.zip`, and uploaded by hand in Cloudflare. GitHub is paused at the owner's request. The consequence to remember is that the `github.io` copy and the repository in general now lag behind what is served, and the Drive folder is the only archive of the source.
+- Round thirty-six: the pile, with the controls the owner actually sent.
+
+  Their image 136 is the same stack as round thirty-five's reference, sent again, plus the row of controls underneath. That is the fourth time this shape has been asked for, so the note is short and specific.
+
+  **What changed from round thirty-five**: the cards behind used to hang off the front card's *right edge* in a straight line, which put them beside it rather than behind and below it. They now sit behind and below: a card behind is at `left: var(--card-inset)` and `top: var(--card-drop)` from the front card's own corner, and each one further back multiplies both by its depth, so card 2 sits at (1, 1) and card 3 at (2, 2) of those two numbers. At 1440 that is a 302px front card, each card behind 135 further right and 92 lower, a five second cross-fade when a different card comes to the front.
+
+  **A card behind is a card, not a fragment.** It keeps its own white ground and a 178px band of its photograph at the top with its number-and-name pill, and it hides its paragraph, its label and its button. That is the fault in the owner's own reference, where a "VIEW SAMPLE" pill from the third card floats over the second card's photograph: nothing of a covered card is drawn except its head.
+
+  **The controls are the reference's**: two circles and the dots, under the group. The arrows were pointing the wrong way before (both point right; the previous one is now rotated so it points left), and the dots are 8px with a 26px active bar, per the picture.
+
+  The pile is scoped to the samples band. The disciplines band on /about keeps the three flat cards and the hover turn from section 72, because a pile there would leave two of three unreadable; a new guard-rail block (section 75) keeps the pile's rules off both that band and the phone row.
 - Round thirty-five: the stack, the flip, and four cards standing alone.
 
   **The samples band is a stack again, and this time it is built so it cannot drift.** Their reference (image 133) is three cards in depth: the front card holds the left of the group and is fully readable, the second steps back and right, the third further back, lower and darker. The owner has now asked for this shape three times across three rounds, so the note for the next person is the geometry, not the look.

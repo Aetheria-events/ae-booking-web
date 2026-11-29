@@ -32,7 +32,14 @@ import { ArrowRight } from './Icons';
 
 const GAP = 18; // px, the row's gap below the desktop breakpoint
 
-export default function CardStack({ items, className = '', label = 'Cards' }) {
+export default function CardStack({
+  items,
+  className = '',
+  label = 'Cards',
+  /* the samples band is a pile behind the front card; the disciplines band is
+     three flat cards that turn over. See section 75. */
+  pile = false,
+}) {
   const trackRef = useRef(null);
   const [active, setActive] = useState(0);
   const [index, setIndex] = useState(0);
@@ -104,7 +111,10 @@ export default function CardStack({ items, className = '', label = 'Cards' }) {
   };
 
   return (
-    <div className={`stack ${className}`.trim()} data-active={active}>
+    <div
+      className={`stack ${pile ? 'stack--pile' : ''} ${className}`.trim()}
+      data-active={active}
+    >
       <ul className="stack__row" ref={trackRef} aria-label={label} tabIndex={0} role="group">
         {items.map((item, i) => {
           // depth counts forward from the front card, so the front is 0, the
@@ -227,6 +237,7 @@ export default function CardStack({ items, className = '', label = 'Cards' }) {
               className="stack__step"
               onClick={() => (scrollable ? goTo(index - 1) : step(-1))}
               aria-label="Previous card"
+              data-dir="prev"
               disabled={scrollable ? edges.start : false}
             >
               <ArrowRight />

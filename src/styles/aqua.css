@@ -8628,37 +8628,39 @@ html.is-blackout .site-footer > .wrap {
 }
 
 /* ------------------------------------------------------------
-   71. The samples stack: one card in front, the others stepped back
-   Round thirty-five, their image 133. The reference is three cards in depth:
-   the front card holds the left of the group and is fully readable, the second
-   steps back and one step right, the third a step further and darker again.
-   Only the front card shows its words; the others are slivers behind it.
+   71. The samples band: one card in front, the others piled behind it
+   Round thirty-five, their images 133 and 136. The reference is one card in
+   front, fully lit, with the next card standing behind its right-hand edge,
+   shorter and lower, and the third lower again behind that. Round thirty-four's
+   attempt hung the cards off the front card's right edge in a line; the owner
+   sent the picture again, so this is the pile.
 
-   The one rule that makes this safe: the back cards are placed from the front
-   card's own right edge (`left: 100%`), not from the row's left or a percentage
-   of the row's width. The deck of rounds twenty-seven to thirty-one broke twice
-   because it moved cards with `translate`, the front card included, so the one
-   that had to stay put was the one being moved. Here the front card is the only
-   one in flow, at the left of the row, and its neighbours hang off it by two
-   numbers:
+   The failure the owner has photographed three times has one cause: every
+   earlier version positioned the *front* card, so the card that had to stay put
+   was the one being moved. Here the front card is the only one in flow, at the
+   left of the row, and its three numbers do all the work:
 
-     --card-peek   how far each back card slides right of the one in front
-     --card-drop   how far down it sits
+     --card-front   the width of every card in the pile
+     --card-inset   how far right each card behind sits
+     --card-drop    how far down it sits
 
-   The front card's picture and words can never be covered, because its
-   neighbours start at its edge. The group is the front card plus two peeks:
-   547px at 1440 in a band of 739.
+   A card behind is `left: var(--card-inset)`, `top: var(--card-drop)`, and each
+   one further back multiplies both by its depth, so the pile is an arithmetic
+   sequence rather than a set of solved offsets: card 2 at (1, 1), card 3 at
+   (2, 2). The row is as tall as the front card plus two drops, and it is as wide
+   as the front card plus two insets, both computed from the same numbers.
 
-   Only this band stacks. The disciplines band on /about keeps its three cards
-   side by side, because the owner asked for those to flip on hover instead
-   (section 72), and stacking them would make two of the three unreadable.
+   A card behind is only ever seen at its top and right sliver, so it shows its
+   number and its name in the pill and nothing else: no half paragraph, and no
+   second "View sample" button floating over another card's picture, which is
+   the fault in the owner's own reference.
    ------------------------------------------------------------ */
 
 @media (min-width: 1001px) {
   .styles-layout .stack {
-    --card-front: clamp(250px, 22vw, 330px);
-    --card-peek: clamp(70px, 8vw, 118px);
-    --card-drop: clamp(26px, 3.2vw, 46px);
+    --card-front: clamp(240px, 21vw, 318px);
+    --card-inset: clamp(84px, 9.4vw, 142px);
+    --card-drop: clamp(56px, 6.4vw, 96px);
     margin-top: clamp(0.6rem, 1.4vw, 1.2rem);
   }
 
@@ -8667,8 +8669,7 @@ html.is-blackout .site-footer > .wrap {
     display: block;
     height: auto;
     min-height: 0;
-    /* the front card's height, plus the drop of the last card behind it */
-    padding: 0 0 calc(var(--card-drop) * 2 + 0.4rem);
+    padding: 0 0 calc(var(--card-drop) * 2 + 0.3rem);
     overflow: visible;
   }
 
@@ -8676,7 +8677,7 @@ html.is-blackout .site-footer > .wrap {
   .styles-layout .stack--samples .stack__item {
     position: absolute;
     top: 0;
-    left: 100%;
+    left: 0;
     flex: none;
     width: var(--card-front);
     min-width: 0;
@@ -8688,8 +8689,6 @@ html.is-blackout .site-footer > .wrap {
       opacity 0.45s var(--ease);
     scale: 1;
     opacity: 1;
-    z-index: 1;
-    /* a covered card is still a target: pointing at it brings it forward */
     pointer-events: auto;
     cursor: pointer;
   }
@@ -8697,73 +8696,110 @@ html.is-blackout .site-footer > .wrap {
   .styles-layout .stack__item.is-front {
     position: relative;
     left: 0;
+    top: 0;
     z-index: 3;
     cursor: default;
   }
 
   .styles-layout .stack__item[data-depth='1'] {
-    z-index: 2;
-    left: calc(var(--card-front) + var(--card-peek));
+    left: var(--card-inset);
     top: var(--card-drop);
+    z-index: 2;
   }
 
   .styles-layout .stack__item[data-depth='2'] {
-    z-index: 1;
-    left: calc(var(--card-front) + (var(--card-peek) * 2));
+    left: calc(var(--card-inset) * 2);
     top: calc(var(--card-drop) * 2);
+    z-index: 1;
   }
 
-  /* depth is shown by light, not only by geometry */
+  /* depth reads as light as well as position, and a card behind is a card:
+     its own ground, so it does not look like a photograph floating loose */
+  .styles-layout .stack__item[data-depth='1'] .stack-card {
+    background: #ffffff;
+  }
+
+  .styles-layout .stack__item[data-depth='2'] .stack-card {
+    background: #ffffff;
+  }
+
   .styles-layout .stack__item[data-depth='1'] .stack-card__media {
-    filter: brightness(0.93);
+    filter: brightness(0.95);
   }
 
   .styles-layout .stack__item[data-depth='2'] .stack-card__media {
-    filter: brightness(0.84);
+    filter: brightness(0.88);
   }
 
-  /* the cards behind are slivers, so their words would be read as fragments */
-  .styles-layout .stack__item[data-depth='1'] .stack-card__panel,
-  .styles-layout .stack__item[data-depth='2'] .stack-card__panel {
-    opacity: 0;
-    visibility: hidden;
+  /* only the front card shows a picture and words. A card behind is a rail of
+     card with a number and a name on it, so nothing is cut off mid-sentence and
+     nothing overlaps the card in front of it. */
+  .styles-layout .stack__item[data-depth='1'] .stack-card__media,
+  .styles-layout .stack__item[data-depth='2'] .stack-card__media {
+    aspect-ratio: auto;
+    height: clamp(120px, 13vw, 178px);
+    overflow: hidden;
+    border-radius: inherit;
   }
 
-  /* the front card's two pills are sized for a 317px card */
-  .styles-layout .stack__item.is-front .stack-card__tag {
+  .styles-layout .stack__item[data-depth='1'] .stack-card__photo,
+  .styles-layout .stack__item[data-depth='2'] .stack-card__photo {
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+  }
+
+  /* the pills on a card behind stay where they are and read normally */
+  .styles-layout .stack__item[data-depth='1'] .stack-card__tag,
+  .styles-layout .stack__item[data-depth='2'] .stack-card__tag {
     top: 0.7rem;
     left: 0.7rem;
-    padding: 0.28rem 0.62rem 0.28rem 0.28rem;
-    gap: 0.4rem;
+  }
+
+  /* nothing else of a back card is shown while it is behind */
+  .styles-layout .stack__item[data-depth='1'] .stack-card__label,
+  .styles-layout .stack__item[data-depth='2'] .stack-card__label,
+  .styles-layout .stack__item[data-depth='1'] .stack-card__panel,
+  .styles-layout .stack__item[data-depth='2'] .stack-card__panel {
+    display: none;
+  }
+
+  /* the front card's pills, sized for a 318px card */
+  .styles-layout .stack__item.is-front .stack-card__tag {
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 0.3rem 0.66rem 0.3rem 0.3rem;
+    gap: 0.42rem;
   }
 
   .styles-layout .stack__item.is-front .stack-card__num {
-    width: 24px;
-    height: 24px;
-    font-size: 0.6rem;
+    width: 26px;
+    height: 26px;
+    font-size: 0.62rem;
   }
 
   .styles-layout .stack__item.is-front .stack-card__tag-name {
-    font-size: 0.6rem;
+    font-size: 0.62rem;
     letter-spacing: 0.09em;
   }
 
   .styles-layout .stack__item.is-front .stack-card__label {
-    left: 0.7rem;
-    bottom: 0.7rem;
-    padding: 0.44rem 0.8rem;
-    font-size: 0.62rem;
+    left: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.46rem 0.85rem;
+    font-size: 0.64rem;
   }
 
-  .styles-layout .stack__item .stack-card__title {
-    font-size: 1.16rem;
+  .styles-layout .stack__item.is-front .stack-card__title {
+    font-size: 1.2rem;
   }
 
-  .styles-layout .stack__item .stack-card__desc {
-    font-size: 0.82rem;
+  .styles-layout .stack__item.is-front .stack-card__desc {
+    font-size: 0.84rem;
     line-height: 1.5;
   }
 
+  /* a covered card is still a target: pointing at it brings it forward */
   .styles-layout .stack-card__bring {
     position: absolute;
     inset: 0;
@@ -8771,13 +8807,13 @@ html.is-blackout .site-footer > .wrap {
     height: 100%;
     border: 0;
     border-radius: inherit;
-    background: rgba(8, 40, 75, 0.04);
+    background: rgba(8, 40, 75, 0.03);
     cursor: pointer;
     z-index: 2;
   }
 
   .styles-layout .stack-card__bring:hover {
-    background: rgba(8, 40, 75, 0.1);
+    background: rgba(8, 40, 75, 0.09);
   }
 
   .styles-layout .stack-card__bring:focus-visible {
@@ -8785,16 +8821,47 @@ html.is-blackout .site-footer > .wrap {
     outline-offset: 3px;
   }
 
-  /* one control strip under the group: dots and the two arrows */
+  /* the controls: arrows on the left, dots beside them, as in the reference */
   .styles-layout .stack__foot {
     justify-content: flex-start;
-    gap: 1.2rem;
-    margin-top: 0.5rem;
+    gap: 1.6rem;
+    margin-top: calc(var(--card-drop) * 2 + 1.1rem);
+  }
+
+  .styles-layout .stack__controls {
+    order: 1;
+    gap: 0.5rem;
   }
 
   .styles-layout .stack__dots {
     order: 2;
+    gap: 0.42rem;
+    margin-top: 0;
   }
+
+  .styles-layout .stack__dot {
+    width: 8px;
+    height: 8px;
+    background: rgba(11, 49, 69, 0.18);
+  }
+
+  .styles-layout .stack__dot.is-active {
+    width: 26px;
+    background: var(--aq-600, #1077bb);
+  }
+
+  .styles-layout .stack__step {
+    width: 42px;
+    height: 42px;
+    border-color: rgba(11, 49, 69, 0.12);
+    box-shadow: 0 10px 24px -18px rgba(8, 40, 75, 0.6);
+  }
+}
+
+/* the arrow glyph points right; the previous one has to point left */
+.stack__step[data-dir='prev'] svg,
+.stack__step:first-child svg {
+  rotate: 180deg;
 }
 
 /* the bring-to-front button has no job on a phone, where every card in the row
@@ -9082,5 +9149,77 @@ html.is-blackout .site-footer > .wrap {
 @media (max-width: 1000px) {
   .stack__item--flip .stack-card__face--back .stack-card__cta {
     pointer-events: auto;
+  }
+}
+
+/* ------------------------------------------------------------
+   75. The pile is the samples band only
+   The pile above is scoped to `.styles-layout` (the samples band on the home
+   page). The disciplines band on /about keeps its three flat cards and its
+   turn-over from section 72, because a pile there would leave two of the three
+   unreadable, and the owner asked for those to flip.
+
+   This block is only the guard rail: it makes sure that on a phone, where the
+   pile does not exist, a sample card is a plain card again and its words are
+   under its picture rather than hidden by the pile rules.
+   ------------------------------------------------------------ */
+
+@media (max-width: 1000px) {
+  .stack--pile .stack__item {
+    position: static;
+    width: auto;
+    max-width: none;
+    flex: 1 1 0;
+    cursor: default;
+  }
+
+  .stack--pile .stack-card__media {
+    height: auto;
+    aspect-ratio: auto;
+  }
+
+  .stack--pile .stack-card__panel,
+  .stack--pile .stack-card__label {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .stack--pile .stack-card__tag {
+    top: 0.85rem;
+    left: 0.85rem;
+  }
+}
+
+/* a flipped /about card must not inherit the pile's dimming */
+.stack__item--flip .stack-card__media {
+  filter: none;
+}
+
+@media (min-width: 1001px) {
+  .stack--disciplines .stack__item {
+    position: static;
+    width: var(--stack-card, auto);
+    max-width: none;
+    flex: 1 1 0;
+  }
+
+  .stack--disciplines .stack-card {
+    background: none;
+  }
+
+  .stack--disciplines .stack__item .stack-card__panel {
+    display: flex;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* the flip card's fronts and backs own their own layout (section 72) */
+  .stack--disciplines .stack__item .stack-card__face--back .stack-card__panel {
+    display: flex;
+  }
+
+  .stack--disciplines .stack__item .stack-card__face--front .stack-card__panel {
+    display: none;
   }
 }

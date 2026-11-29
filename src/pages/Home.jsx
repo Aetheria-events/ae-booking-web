@@ -399,7 +399,12 @@ export default function Home() {
 
             </div>
 
-            <CardStack items={styleCards} label="Three sample pages" className="stack--samples" />
+            <CardStack
+              items={styleCards}
+              label="Three sample pages"
+              className="stack--samples"
+              pile
+            />
           </div>
         </div>
       </section>
