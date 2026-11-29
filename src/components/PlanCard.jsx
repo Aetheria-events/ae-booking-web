@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { formatPeso, guestCapacity } from '../data/site';
-import { Check, Minus, Users } from './Icons';
+import { ArrowRight, Check, Minus, Users } from './Icons';
 
 export default function PlanCard({ plan, compact = false, ctaLabel = 'Choose this plan' }) {
   const features = compact ? plan.features.slice(0, 4) : plan.features;
@@ -39,6 +39,24 @@ export default function PlanCard({ plan, compact = false, ctaLabel = 'Choose thi
           </li>
         ))}
       </ul>
+
+      {/* Round forty-nine. The owner's image 171: the "View more" link was
+          rendered as a white band *under* each pricing card rather than inside
+          it, because it was a sibling of the card in the row, not a child. It
+          moves in here, where it can sit in the card's own space and share the
+          card's fill — and where it can be styled as part of the card instead of
+          as a strip below it. Hidden on a desktop by the existing rule; on a
+          phone it is the second way into the package. */}
+      {ctaLabel === 'Book this plan' && (
+        <Link
+          className="plan__more"
+          to={`/packages#pkg-${plan.id}`}
+          aria-label={`View more about the ${plan.name} package`}
+        >
+          <span className="plan__more-label">View more</span>
+          <ArrowRight aria-hidden="true" />
+        </Link>
+      )}
 
       <div className="plan__foot">
         <Link

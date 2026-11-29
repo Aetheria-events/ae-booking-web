@@ -12494,3 +12494,151 @@ html.is-blackout .site-footer > .wrap {
     border-color: transparent;
   }
 }
+
+/* ------------------------------------------------------------
+   96. The card is white, its foot has no rule, and "View more" is inside it
+   Round forty-nine. Four instructions in one message, and each of them was a
+   real fault visible in the owner's screenshots:
+
+   1. "the card color looks identical to the background make it white" — the
+      pricing card sat on a pale band with `background: rgba(255,255,255,.6)`,
+      which is a whisper of white over a pale blue and reads as the page itself.
+      On a phone the card is now solid white, with a shadow that lifts it off
+      the band. (The featured card keeps its deep blue fill — that one is a
+      deliberate design object, not a washed-out panel.)
+   2. "why did u put line on the bottom of each card, now it looks bad, remove
+      it" — the ruler was `border-top` on the foot. It is gone.
+   3. and 4. the white strip under every card: the "View more" link was a sibling
+      of the card in the row, so it painted as a band below the plate. It is a
+      child of the card now (`PlanCard` renders it), so it sits inside the card's
+      own space and takes the card's fill.
+   ------------------------------------------------------------ */
+
+@media (max-width: 1000px) {
+  /* a white card, not a translucent one */
+  .plan-row__item .plan {
+    background: #ffffff;
+    border-color: rgba(8, 40, 75, 0.1);
+    box-shadow: 0 18px 36px -30px rgba(5, 32, 58, 0.45);
+  }
+
+  /* The featured card keeps its deep fill — it is a design object, not a
+     washed-out panel. This has to restate the paint: the white rule above is
+     `.plan-row__item .plan`, which outranks the bare `.plan--featured`, and
+     without this the recommended package would have gone white too. */
+  .plan-row__item .plan--featured {
+    border-color: transparent;
+    box-shadow: none;
+    background:
+      radial-gradient(120% 80% at 78% 0%, rgba(56, 182, 255, 0.55) 0%, rgba(56, 182, 255, 0) 58%),
+      linear-gradient(168deg, #1a6fd0 0%, #004aad 42%, #00306e 100%);
+  }
+
+  /* no ruler across the card. The foot's separation is the space, not a line. */
+  .plan-row__item .plan__foot {
+    border-top: 0;
+  }
+
+  /* the guest ceiling and the delivery line still close the list, quietly */
+  .plan-row__item .plan__limits {
+    border-top: 0;
+  }
+
+  /* ---- "View more": inside the card, under the foot ---- */
+  .plan__more {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.4rem;
+    /* its own row inside the card, at the card's own padding */
+    margin: 0.9rem 0 0;
+    padding: 0.55rem 0 0.15rem;
+    min-height: 44px;
+    color: var(--aq-700, #004aad);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+  }
+
+  .plan__more svg {
+    width: 13px;
+    height: 13px;
+    transition: translate 0.3s var(--ease);
+  }
+
+  .plan__more:hover svg,
+  .plan__more:focus-visible svg {
+    translate: 3px 0;
+  }
+
+  /* on the deep card the link goes white */
+  .plan--featured .plan__more {
+    color: #ffffff;
+  }
+
+  /* the old outside-the-card link is retired; this keeps a stray one hidden if
+     any markup still renders it */
+  .plan-row__more {
+    display: none !important;
+  }
+}
+
+/* on a desktop the link is not needed: all three cards are open on /packages
+   and every inclusion is already visible in the grid */
+@media (min-width: 1001px) {
+  .plan__more {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------
+   97. The left edge of the rail
+   Round forty-nine, their image 170: "why the center image is cut on the left
+   although the card is peaking on the right which is good, I want you to fix
+   that cut thing on the left (in this image it's the ivory, it should be a
+   complete card with the other card peeking next)."
+
+   This one is a bug I introduced two rounds ago and it is worth spelling out,
+   because the cause is not where it looks. When the price cards came out of
+   their outer panel, I removed the panel's padding from section 83 but left two
+   rules that still assumed it:
+
+   - `.stack__row` was still given `margin-inline: calc(var(--gutter) * -1)` and
+     `padding-inline: var(--gutter)`, i.e. a full screen-edge bleed;
+   - `.stack__item` was still given `scroll-margin-left: var(--gutter)`, which
+     tells the snap to stop one gutter *before* the content box.
+
+   Together those put the first card's left edge one gutter outside the page's
+   own margin — the card starts at the screen edge and its left border is gone
+   behind it. The right side looked right only because the next card's edge was
+   doing the work.
+
+   The row now starts at the content edge and pads only the small optical inset
+   the card's own shadow needs, and the snap lands on that same edge. Both rails
+   share it, so both bands start level with the headings above them.
+   ------------------------------------------------------------ */
+
+@media (max-width: 760px) {
+  .stack--samples .stack__row,
+  .stack--disciplines .stack__row,
+  .plan-row__track {
+    /* no screen-edge bleed: the row is the content column */
+    margin-inline: 0;
+    padding-inline: 0;
+    scroll-padding-left: 0;
+  }
+
+  .stack--samples .stack__item,
+  .stack--disciplines .stack__item,
+  .plan-row__item {
+    /* and the snap lands on the card's left edge, not a gutter before it */
+    scroll-margin-left: 0;
+  }
+
+  .plan-row__track {
+    /* the pricing row keeps a hair of room for the card's shadow */
+    padding-top: 0.3rem;
+    padding-bottom: 0.2rem;
+  }
+}

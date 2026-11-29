@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from './Icons';
 import { useRail } from '../lib/mobile';
 import PlanCard from './PlanCard';
 
@@ -31,27 +30,6 @@ export default function PlanRow({ plans, label = 'Packages' }) {
         {plans.map((plan) => (
           <li className="plan-row__item" key={plan.id}>
             <PlanCard plan={plan} ctaLabel="Book this plan" />
-            {/* Round thirty-three: on a phone the full eleven-line inclusion
-                list is a long scroll for a page that only needs to say what a
-                package costs. The card is unchanged in design; below 1001px the
-                list is cut after three items.
-
-                Round forty-eight, their image 167: "add a 'view more' label and
-                then an arrow beside it so that the spaces inside the pricing
-                cards can be utilized, and when clicked, it will redirect them to
-                the pricing and package tab of the correct card that they've
-                chosen." So the link moves inside the card's dead space, under
-                the cut list, and its destination is the reader's own package
-                rather than the top of the comparison table. `#pkg-<id>` is the
-                anchor each plan card carries on /packages. */}
-            <Link
-              className="plan-row__more"
-              to={`/packages#pkg-${plan.id}`}
-              aria-label={`View more about the ${plan.name} package`}
-            >
-              <span className="plan-row__more-label">View more</span>
-              <ArrowRight aria-hidden="true" />
-            </Link>
           </li>
         ))}
       </ul>
