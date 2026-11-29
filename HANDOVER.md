@@ -266,6 +266,20 @@ Each of these cost real time. None is hypothetical.
 - Mobile breathing room was applied site wide in round ten and eleven: panel inset plus inner padding, no content touching an edge at any of the three widths.
 - Round thirteen also settled the Cloudflare plan: deploy to Pages first, hide the `github.io` address by turning GitHub Pages off once that deploy is checked, and buy the domain when funds allow. The full decision list is in `docs/cloudflare.md`, including the one thing Cloudflare does not fix on its own.
 - Round fourteen swapped the Blush Hour sample link to the client's own Cloudflare address, `https://aetheriaevents-lilyquinzel-18.pages.dev/`, replacing the GitHub Pages copy under `Ae-rsvp`. The live Cloudflare Pages project is `aetheria-events.pages.dev`, deployed by manual zip upload, not by Git. Working procedure from this round: changes are built and zipped here, dropped in the Drive folder as `cloudflare-upload-<date>.zip`, and uploaded by hand in Cloudflare. GitHub is paused at the owner's request. The consequence to remember is that the `github.io` copy and the repository in general now lag behind what is served, and the Drive folder is the only archive of the source.
+- Round thirty-nine: the dots are back on the home band, and a phone can get through the booking form.
+
+  **The dots.** Round thirty-eight removed the whole strip on both pages at the owner's word. Their correction: "bro this is useful on the home page don't remove it only this part." What came back is the three dots under the samples fan, and only that. The arrow circles stay gone, and /about has no strip of any kind. The dots are worth their place for a reason the arrows never had: they are the only way to reach the third card from the keyboard, since the card behind is covered by the card in front.
+
+  **The phone booking form.** Their report: "in mobile view the booking form is not proceeding. The clickable button and fill out box is not user friendly." The first half was a real dead end, not a styling complaint. The submit row was written inside the third fieldset. A phone shows one fieldset at a time (section 51), so in steps one and two the Continue button was on the page but inside `display: none`, and the visible step had no way forward at all. The row now sits after the three fieldsets, a direct child of the form, so it is on screen at every step. Verified in the rendered DOM: step 1 fills and continues to 2, step 2 to 3, and the label turns into "Send booking request" on the last step.
+
+  The friendliness half is section 78 of `aqua.css`, all of it phone only:
+
+  - every field is full width, one per row, 52px tall, 16px type (the iOS zoom floor), white ground, a stronger border and a 14px radius;
+  - the label is a label: sentence case, 0.82rem, above the box, instead of 10px of tracked capitals;
+  - the three package choices are one full-width card per row instead of three 100px columns, each 58px tall with its price on the same line and its ceiling under it;
+  - the consent and marketing checkboxes are 22px in a 52px bordered strip, so neither the box nor its words is a pinpoint;
+  - the step chips are 44px targets;
+  - the button is full width, 54px tall, 0.95rem and not in capitals, and the submit row is sticky to the foot of the screen with the safe-area inset, so the way forward is never scrolled away from the step it belongs to.
 - Round thirty-eight: the strip under the cards is gone, and the turned card is brand blue.
 
   Two pictures and two lines. Images 139 and 140 are the control strip under the sample cards on the home page (two arrow circles, then three dots) and under the discipline cards on /about (three dots, two arrow circles at the far right), and the instruction was "REMOVE IT".

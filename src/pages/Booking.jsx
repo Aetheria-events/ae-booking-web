@@ -1209,42 +1209,43 @@ export default function Booking() {
                         </span>
                       </div>
 
-                      <div className="submit-row">
-                        {/* On a phone the same button moves the form on one step
-                            at a time; on the last step it sends, which is what
-                            the label says. A desktop keeps one submit button,
-                            because it shows the whole form at once. */}
-                        <button
-                          type="submit"
-                          className="btn btn--gold btn--lg"
-                          disabled={status === 'sending'}
-                        >
-                          {status === 'sending'
-                            ? 'Sending your request…'
-                            : isPhone && step < 3
-                              ? 'Continue'
-                              : 'Send booking request'}
-                          {status !== 'sending' && <ArrowRight />}
-                        </button>
-                        {isPhone && step < 3 && (
-                          <p className="form-note">
-                            Step {step} of 3. Nothing is sent until the last step, so you can go
-                            back and change any answer.
-                          </p>
-                        )}
-                        {(isPhone ? step === 3 : true) && (
-                          <p className="form-note">
-                            Your details go straight into the Aetheria booking sheet. No payment is
-                            taken now and nothing is charged online.
-                          </p>
-                        )}
-                        {isPhone && step > 1 && (
-                          <button type="button" className="booking-back" onClick={handleStepBack}>
-                            Back to {step === 2 ? 'the celebration' : 'your details'}
-                          </button>
-                        )}
-                      </div>
                     </fieldset>
+
+                    <div className="submit-row">
+                      {/* On a phone the same button moves the form on one step
+                          at a time; on the last step it sends, which is what
+                          the label says. A desktop keeps one submit button,
+                          because it shows the whole form at once. */}
+                      <button
+                        type="submit"
+                        className="btn btn--gold btn--lg"
+                        disabled={status === 'sending'}
+                      >
+                        {status === 'sending'
+                          ? 'Sending your request…'
+                          : isPhone && step < 3
+                            ? 'Continue'
+                            : 'Send booking request'}
+                        {status !== 'sending' && <ArrowRight />}
+                      </button>
+                      {isPhone && step < 3 && (
+                        <p className="form-note">
+                          Step {step} of 3. Nothing is sent until the last step, so you can go
+                          back and change any answer.
+                        </p>
+                      )}
+                      {(isPhone ? step === 3 : true) && (
+                        <p className="form-note">
+                          Your details go straight into the Aetheria booking sheet. No payment is
+                          taken now and nothing is charged online.
+                        </p>
+                      )}
+                      {isPhone && step > 1 && (
+                        <button type="button" className="booking-back" onClick={handleStepBack}>
+                          Back to {step === 2 ? 'the celebration' : 'your details'}
+                        </button>
+                      )}
+                    </div>
                   </form>
                 </>
               )}

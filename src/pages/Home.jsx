@@ -404,6 +404,7 @@ export default function Home() {
               label="Three sample pages"
               className="stack--samples"
               fan
+              dots
             />
           </div>
         </div>

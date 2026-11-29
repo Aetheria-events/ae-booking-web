@@ -9306,21 +9306,53 @@ html.is-blackout .site-footer > .wrap {
    three dots) and under the discipline cards on /about (three dots, two arrow
    circles at the far right), and the instruction was one line: "REMOVE IT".
 
-   The markup for it is gone as well (CardStack no longer renders a
-   `.stack__foot`), so this block is the belt to that braces: a strip that is
-   not in the page cannot be re-added by an old rule, and a stale cached bundle
-   cannot bring one back.
+   Round thirty-nine corrected it: the dots are useful, the arrow circles are
+   not. "bro this is useful on the home page don't remove it only this part."
+   So the samples band keeps three dots, the disciplines band on /about has no
+   strip at all, and the arrows are gone from both (`.stack__controls` no longer
+   exists in the markup, and this rule keeps it out if it ever comes back).
 
-   Nothing is lost by the removal. On a laptop all three cards are on screen and
-   a press on a covered card brings it forward; on a phone the row is swiped,
-   which is the gesture the row was built for. A control that only repeats a
-   gesture is furniture.
+   The dots are also the only way to reach a card that is behind, from the
+   keyboard as well as by finger, which is the reason they earn their place
+   where the arrows did not.
    ------------------------------------------------------------ */
 
-.stack__foot,
-.stack__dots,
 .stack__controls {
   display: none !important;
+}
+
+/* the strip under the samples band: three dots, left, the reference's shape,
+   with no circles beside them */
+.styles-layout .stack__foot {
+  margin-top: 1.15rem;
+  justify-content: flex-start;
+}
+
+.styles-layout .stack__dots {
+  gap: 0.42rem;
+}
+
+.styles-layout .stack__dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(11, 49, 69, 0.2);
+  cursor: pointer;
+  transition:
+    width 0.35s var(--ease-out),
+    background 0.3s var(--ease);
+}
+
+.styles-layout .stack__dot.is-active {
+  width: 26px;
+  background: var(--aq-700, #004aad);
+}
+
+.styles-layout .stack__dot:focus-visible {
+  outline: 2px solid var(--aq-500, #38b6ff);
+  outline-offset: 3px;
 }
 
 /* ------------------------------------------------------------
@@ -9343,5 +9375,191 @@ html.is-blackout .site-footer > .wrap {
       #00408f 46%,
       #002f6c 100%
     );
+  }
+}
+
+/* ------------------------------------------------------------
+   78. A phone can get through the booking form
+   Round thirty-nine. The owner's report: "in mobile view the booking form is
+   not proceeding. The clickable button and fill out box is not user friendly."
+
+   Two faults, and the first one explains the second.
+
+   (a) The submit row lived inside the third fieldset. On a phone the form shows
+       one fieldset at a time (section 51), so in steps one and two the Continue
+       button was on the page but inside `display: none`, and the visible step
+       had no way forward at all. The row now sits after the three fieldsets, so
+       it belongs to no step and is on screen at every one. That is the fix; the
+       rest of this block is the friendliness.
+
+   (b) Targets. A 16px field with 0.8rem of padding is a 44px box on a phone,
+       which is the smallest a finger reliably hits, and the fields sat in a
+       two-column row at 390px, so each was 160px wide. On a phone every field
+       is now full width, the label is plain sentence case at a legible size, the
+       box is taller, and the package choices are one per row rather than three
+       cramped columns. The button is full width, 52px tall and sticky to the
+       foot of the screen, so it is never scrolled away from the step it belongs
+       to.
+   ------------------------------------------------------------ */
+
+@media (max-width: 760px) {
+  /* ---- one field per row, and a box a thumb can land in ---- */
+  .booking-form .form-row {
+    display: block;
+  }
+
+  .booking-form .form-row > .field + .field {
+    margin-top: 1.05rem;
+  }
+
+  .booking-form .input,
+  .booking-form .select,
+  .booking-form .textarea {
+    min-height: 52px;
+    padding: 0.95rem 1rem;
+    border-radius: 14px;
+    border-color: rgba(8, 40, 75, 0.28);
+    background: #ffffff;
+    font-size: 16px;
+  }
+
+  .booking-form .textarea {
+    min-height: 8rem;
+  }
+
+  /* the label is read before the box is tapped, so it is set as a label, not
+     as 10px of tracked capitals */
+  .booking-form .field__label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    color: var(--aq-ink, #0b3145);
+  }
+
+  .booking-form .field__label .req {
+    color: var(--aq-700, #004aad);
+  }
+
+  .booking-form .field__hint {
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  /* ---- the package choices: one card per row, each a full-width target ---- */
+  .booking-form .choice-grid--package {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .booking-form .choice-grid--package .choice {
+    width: 100%;
+  }
+
+  .booking-form .choice-grid--package .choice__box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.15rem 0.6rem;
+    min-height: 58px;
+    padding: 0.85rem 1rem;
+    border-radius: 14px;
+    text-align: left;
+  }
+
+  .booking-form .choice-grid--package .choice__name {
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+    white-space: normal;
+  }
+
+  .booking-form .choice-grid--package .choice__price {
+    font-size: 0.95rem;
+  }
+
+  .booking-form .choice-grid--package .choice__capacity {
+    flex-basis: 100%;
+    font-size: 0.74rem;
+    color: var(--on-light-mute, #5b7c8d);
+  }
+
+  /* ---- the checkbox rows: a 52px strip, the box no longer a 13px dot ---- */
+  .booking-form .check {
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid rgba(8, 40, 75, 0.14);
+    border-radius: 14px;
+    background: #ffffff;
+    font-size: 0.86rem;
+    line-height: 1.45;
+  }
+
+  .booking-form .check input[type='checkbox'] {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin-top: 0.1rem;
+    accent-color: var(--aq-700, #004aad);
+  }
+
+  /* ---- the way forward: full width, thumb height, and it follows the step ---- */
+  .booking-form .submit-row {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    display: grid;
+    gap: 0.6rem;
+    margin: 1.4rem 0 0;
+    padding: 0.9rem 0 calc(0.9rem + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(
+      to top,
+      var(--aq-100, #eaf6fa) 62%,
+      rgba(234, 246, 250, 0)
+    );
+  }
+
+  .booking-form .submit-row .btn {
+    width: 100%;
+    min-height: 54px;
+    justify-content: center;
+    border-radius: 14px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .booking-form .submit-row .btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .booking-form .submit-row .form-note {
+    order: 3;
+    margin: 0;
+    font-size: 0.74rem;
+    line-height: 1.45;
+    text-align: center;
+  }
+
+  .booking-form .submit-row .booking-back {
+    order: 2;
+    min-height: 44px;
+    font-size: 0.84rem;
+  }
+
+  /* ---- the step chips: a full-width target each, not a word to aim at ---- */
+  .booking-steps {
+    gap: 0.4rem;
+  }
+
+  .booking-step {
+    min-height: 44px;
+    padding: 0.55rem 0.8rem;
+    font-size: 0.8rem;
   }
 }

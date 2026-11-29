@@ -40,6 +40,13 @@ export default function CardStack({
   /* the samples band is a fan of full cards, one in front; the disciplines
      band is three flat cards that turn over. See sections 71 and 72. */
   fan = false,
+  /* Round thirty-nine. Round thirty-eight removed the whole strip under the
+     cards: two arrow circles and three dots. The owner's answer was that the
+     dots are useful and only the rest was furniture: "bro this is useful on the
+     home page don't remove it only this part." So the dots are back on the
+     samples fan, the arrow circles stay gone, and /about has no strip at all.
+     `dots` rather than a boolean, because the disciplines band wants none. */
+  dots = false,
 }) {
   const trackRef = useRef(null);
   /* the fan and the row are different machinery: the row scrolls, the fan does
@@ -258,7 +265,25 @@ export default function CardStack({
           page, REMOVE IT". Nothing is lost by it. On a laptop every card is on
           screen and a press on one brings it forward; on a phone the row is
           swiped, which is the gesture the row was built for. A hidden control
-          that only repeats a gesture is furniture. */}
+          that only repeats a gesture is furniture; the dots came back on the
+          owner's word, the arrows did not. */}
+      {dots && count > 1 && (
+        <div className="stack__foot">
+          <div className="stack__dots" role="tablist" aria-label={`${label}: choose one`}>
+            {items.map((item, i) => (
+              <button
+                key={`dot-${item.key ?? item.title}`}
+                type="button"
+                role="tab"
+                className={`stack__dot${i === index ? ' is-active' : ''}`}
+                aria-selected={i === index}
+                aria-label={item.title}
+                onClick={() => (wide ? bring(i) : goTo(i))}
+              />
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
