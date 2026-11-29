@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { ArrowRight } from './Icons';
 import { useRail } from '../lib/mobile';
 import PlanCard from './PlanCard';
 
@@ -30,6 +31,15 @@ export default function PlanRow({ plans, label = 'Packages' }) {
         {plans.map((plan) => (
           <li className="plan-row__item" key={plan.id}>
             <PlanCard plan={plan} ctaLabel="Book this plan" />
+            {/* Round thirty-three: on a phone the full eleven-line inclusion
+                list is a long scroll for a page that only needs to say what a
+                package costs. The card is unchanged in design; below 1001px the
+                list is cut after four items and this link carries the reader to
+                the full comparison on /packages. */}
+            <Link className="plan-row__more" to="/packages#compare">
+              See all {plan.features.length} inclusions
+              <ArrowRight aria-hidden="true" />
+            </Link>
           </li>
         ))}
       </ul>

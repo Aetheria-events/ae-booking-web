@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import privacyCare from '../assets/privacy-care.webp';
+import Disclose from '../components/Disclose';
 import { ArrowRight, Lock, Mail, Shield } from '../components/Icons';
 import { brand } from '../data/site';
 import { useConsent } from '../lib/consent';
@@ -108,42 +109,46 @@ export default function Privacy() {
 
               <h2 id="collect">3. Information we collect</h2>
               <p>We collect only what the service needs:</p>
-              <table>
-                <caption>Personal information collected through this site</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Who</th>
-                    <th scope="col">What we collect</th>
-                    <th scope="col">Why</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Clients (booking form)</td>
-                    <td>
-                      Full name, email address, mobile number, event type, event date, venue or city,
-                      estimated guest count and any notes you choose to add.
-                    </td>
-                    <td>To prepare a quotation, confirm capacity and deliver your event page.</td>
-                  </tr>
-                  <tr>
-                    <td>Guests (RSVP form)</td>
-                    <td>
-                      Name, email address, RSVP status, number of guests, optional message, and table
-                      assignment recorded by the host.
-                    </td>
-                    <td>To record your reply, confirm your seat and prepare the seating plan.</td>
-                  </tr>
-                  <tr>
-                    <td>Website visitors</td>
-                    <td>
-                      Your privacy preference, stored in your own browser. If you allow it,
-                      anonymous, aggregated analytics events.
-                    </td>
-                    <td>To remember your choice and improve the site.</td>
-                  </tr>
-                </tbody>
-              </table>
+              <Disclose label="Show the table of what we collect">
+              <div className="prose-table">
+                <table>
+                  <caption>Personal information collected through this site</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Who</th>
+                      <th scope="col">What we collect</th>
+                      <th scope="col">Why</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Clients (booking form)</td>
+                      <td>
+                        Full name, email address, mobile number, event type, event date, venue or city,
+                        estimated guest count and any notes you choose to add.
+                      </td>
+                      <td>To prepare a quotation, confirm capacity and deliver your event page.</td>
+                    </tr>
+                    <tr>
+                      <td>Guests (RSVP form)</td>
+                      <td>
+                        Name, email address, RSVP status, number of guests, optional message, and table
+                        assignment recorded by the host.
+                      </td>
+                      <td>To record your reply, confirm your seat and prepare the seating plan.</td>
+                    </tr>
+                    <tr>
+                      <td>Website visitors</td>
+                      <td>
+                        Your privacy preference, stored in your own browser. If you allow it,
+                        anonymous, aggregated analytics events.
+                      </td>
+                      <td>To remember your choice and improve the site.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              </Disclose>
               <div className="callout">
                 <strong>What we never ask for.</strong> We do not collect health information
                 (including dietary restrictions or allergies), government ID numbers, payment card

@@ -34,6 +34,7 @@ import {
 } from '../lib/files';
 import teamAvatar from '../assets/team-avatar.webp';
 import { usePageMeta } from '../lib/hooks';
+import { useIsPhone } from '../lib/mobile';
 import { useToast } from '../lib/toast';
 
 const STORAGE_KEY = 'aetheria.bookings.v1';
@@ -223,6 +224,19 @@ export default function Booking() {
   const [showErrorSummary, setShowErrorSummary] = useState(false);
   const formRef = useRef(null);
 
+  /* Round thirty-three: one step at a time on a phone.
+     The form has three fieldsets and, on a phone, they were one long column:
+     package, rush, date, venue, guests, name, email, mobile, notes, consent,
+     submit. The owner asked for the page to move on when a step is done
+     ("the next page will load and appear... up until they finish the booking")
+     rather than asking for a long scroll. The layout is the same three fieldsets
+     on every screen; this is only a way of showing one at a time below 760px,
+     which is decided in CSS from `data-step`, so a desktop still sees all
+     three and no JavaScript is needed to lay the page out. */
+  const isPhone = useIsPhone();
+  const [step, setStep] = useState(1);
+  const stepRef = useRef(null);
+
   const selectedPackage = packages.find((plan) => plan.id === form.package) || packages[1];
   const selectedRush = rushOptions.find((option) => option.id === form.rush) || rushOptions[0];
   const total = selectedPackage.price + selectedRush.price;
@@ -286,13 +300,68 @@ export default function Booking() {
     }
     if (!values.name.trim()) next.name = 'Add the name we should reply to.';
     if (!values.email.trim()) next.email = 'We need an email address for the invoice.';
-    else if (!emailPattern.test(values.email.trim())) next.email = 'That email address looks incomplete.';
+    else if (!emailPattern.test(values.email.trim()))
+      next.email = 'That email address looks incomplete.';
     const digits = values.phone.replace(/[^\d]/g, '');
     if (!values.phone.trim()) next.phone = 'Add a mobile number for quick questions.';
     else if (digits.length < 7 || digits.length > 15) next.phone = 'Enter a valid contact number.';
     if (!values.consent) next.consent = 'Please agree to the privacy notice to continue.';
     if (values.notes.length > 900) next.notes = 'Please keep notes under 900 characters.';
     return next;
+  };
+
+  /* the fields each step owns, so "Continue" can check only what has been
+     shown. The last step keeps the whole form, because consent lives there and
+     nothing before it can be skipped. */
+  const STEP_FIELDS = {
+    1: ['eventType', 'eventName', 'eventDate', 'venue', 'guests'],
+    2: ['name', 'email', 'phone', 'notes'],
+    3: ['consent'],
+  };
+
+  const stepIsValid = (value) => {
+    const all = validate();
+    return STEP_FIELDS[value].every((key) => !all[key]);
+  };
+
+  const goToStep = (next) => {
+    setStep(next);
+    setShowErrorSummary(false);
+    // the card is taller than the viewport's remaining space once the header is
+    // in view, so the step change scrolls to its own top rather than the page's
+    const anchor = stepRef.current;
+    if (anchor) {
+      const top = anchor.getBoundingClientRect().top + window.scrollY - 84;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  };
+
+  const handleContinue = (event) => {
+    event.preventDefault();
+    const nextErrors = validate();
+    const missing = STEP_FIELDS[step].filter((key) => nextErrors[key]);
+    if (missing.length > 0) {
+      setErrors((previous) => {
+        const next = { ...previous };
+        missing.forEach((key) => {
+          next[key] = nextErrors[key];
+        });
+        return next;
+      });
+      setShowErrorSummary(true);
+      const el = document.getElementById(`booking-${missing[0]}`);
+      if (el) {
+        el.focus();
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      return;
+    }
+    if (step < 3) goToStep(step + 1);
+    else handleSubmit(event);
+  };
+
+  const handleStepBack = () => {
+    if (step > 1) goToStep(step - 1);
   };
 
   const handleBlur = (key) => {
@@ -361,7 +430,11 @@ export default function Booking() {
     setRowCopied(delivery === 'copy');
     setStatus('done');
     notify(
-      delivery === 'sheet' ? 'Request sent' : delivery === 'copy' ? 'Booking row ready' : 'Request saved',
+      delivery === 'sheet'
+        ? 'Request sent'
+        : delivery === 'copy'
+          ? 'Booking row ready'
+          : 'Request saved',
       {
         detail:
           delivery === 'sheet'
@@ -374,9 +447,7 @@ export default function Booking() {
     window.scrollTo({ top: 160, behavior: 'smooth' });
   };
 
-  const emailBody = savedBooking
-    ? encodeURIComponent(bookingSummaryText(savedBooking))
-    : '';
+  const emailBody = savedBooking ? encodeURIComponent(bookingSummaryText(savedBooking)) : '';
   const emailHref = savedBooking
     ? `mailto:${brand.email}?subject=${encodeURIComponent(
         `Booking request ${savedBooking.reference}, ${savedBooking.eventName}`,
@@ -433,8 +504,8 @@ export default function Booking() {
                   <span className="chip">Consent built in</span>
                 </div>
                 <p className="small">
-                  Prefer to talk first? Email{' '}
-                  <a href={`mailto:${brand.email}`}>{brand.email}</a> or call during {brand.hours}.
+                  Prefer to talk first? Email <a href={`mailto:${brand.email}`}>{brand.email}</a> or
+                  call during {brand.hours}.
                 </p>
               </div>
             </div>
@@ -456,8 +527,8 @@ export default function Booking() {
                       {delivery === 'sheet' ? 'Request received.' : 'One more step.'}
                     </h2>
                     <p>
-                      Thank you, {(savedBooking.name.split(' ')[0] || 'friend').trim()}. Your request
-                      for <strong>{savedBooking.eventName}</strong> on{' '}
+                      Thank you, {(savedBooking.name.split(' ')[0] || 'friend').trim()}. Your
+                      request for <strong>{savedBooking.eventName}</strong> on{' '}
                       {formatLongDate(savedBooking.eventDate)} is{' '}
                       {delivery === 'sheet'
                         ? 'saved in the Aetheria booking sheet. The team reads it the same working day.'
@@ -559,7 +630,8 @@ export default function Booking() {
                           durationHours: 2,
                         });
                         notify('Date held', {
-                          detail: 'aetheria-event-hold.ics is in your downloads. This is a hold, not a confirmation.',
+                          detail:
+                            'aetheria-event-hold.ics is in your downloads. This is a hold, not a confirmation.',
                         });
                       }}
                     >
@@ -601,6 +673,7 @@ export default function Booking() {
                         setSavedBooking(null);
                         setErrors({});
                         setShowErrorSummary(false);
+                        setStep(1);
                         setForm((previous) => ({
                           ...previous,
                           eventName: '',
@@ -618,23 +691,60 @@ export default function Booking() {
                 </div>
               ) : (
                 <>
-                  <div className="booking-head">
+                  <div className="booking-head" ref={stepRef}>
                     <h2 className="booking-head__title">Booking request</h2>
-                    <div className="booking-steps" aria-hidden="true">
-                      <span className="booking-step">
-                        <b>1</b> The celebration
-                      </span>
-                      <span className="booking-step">
-                        <b>2</b> Your details
-                      </span>
-                      <span className="booking-step">
-                        <b>3</b> Consent
-                      </span>
+                    {/* The three chips were decoration for the three fieldsets
+                        below them. On a phone they are the progress bar: they
+                        say which of the three steps is on screen, how many are
+                        left, and the ones already done can be tapped to go back
+                        and change an answer. On a desktop every fieldset is
+                        visible at once, so they stay plain labels. */}
+                    <div
+                      className="booking-steps"
+                      data-current={step}
+                      aria-hidden={isPhone ? undefined : 'true'}
+                      role={isPhone ? 'group' : undefined}
+                      aria-label={isPhone ? `Step ${step} of 3` : undefined}
+                    >
+                      {[
+                        [1, 'The celebration'],
+                        [2, 'Your details'],
+                        [3, 'Consent'],
+                      ].map(([number, label]) =>
+                        isPhone ? (
+                          <button
+                            key={number}
+                            type="button"
+                            className={`booking-step${number === step ? ' is-current' : ''}${number < step ? ' is-done' : ''}`}
+                            aria-current={number === step ? 'step' : undefined}
+                            onClick={() => number < step && goToStep(number)}
+                            disabled={number > step}
+                          >
+                            <b>{number < step ? '✓' : number}</b> {label}
+                          </button>
+                        ) : (
+                          <span key={number} className="booking-step">
+                            <b>{number}</b> {label}
+                          </span>
+                        ),
+                      )}
                     </div>
+                    {isPhone && (
+                      <p className="booking-progress">
+                        Step {step} of 3
+                        <span className="booking-progress__track" aria-hidden="true">
+                          <span style={{ width: `${(step / 3) * 100}%` }} />
+                        </span>
+                      </p>
+                    )}
                   </div>
 
                   {showErrorSummary && Object.keys(errors).length > 0 && (
-                    <div className="notice notice--light" role="alert" style={{ marginBottom: '1.2rem' }}>
+                    <div
+                      className="notice notice--light"
+                      role="alert"
+                      style={{ marginBottom: '1.2rem' }}
+                    >
                       <span className="notice__icon" aria-hidden="true">
                         <Warning />
                       </span>
@@ -645,8 +755,14 @@ export default function Booking() {
                     </div>
                   )}
 
-                  <form ref={formRef} noValidate onSubmit={handleSubmit}>
-                    <fieldset className="fieldset">
+                  <form
+                    ref={formRef}
+                    noValidate
+                    onSubmit={isPhone ? handleContinue : handleSubmit}
+                    data-step={step}
+                    className={isPhone ? 'booking-form booking-form--stepped' : 'booking-form'}
+                  >
+                    <fieldset className="fieldset" data-step="1">
                       <legend className="fieldset__legend">
                         <span aria-hidden="true">1</span>
                         The celebration
@@ -672,7 +788,15 @@ export default function Booking() {
                               />
                               <span className="choice__box">
                                 <span className="choice__name">{plan.name}</span>
-                                <span className="choice__price">{formatPeso(plan.price)}</span>
+                                {/* on a phone the three cards are only ~100px
+                                    wide, so the price and the ceiling are one
+                                    line instead of two stacked ones; the
+                                    capacity is also the least important of the
+                                    three and is spelled out in the hint below */}
+                                <span className="choice__price">
+                                  {formatPeso(plan.price)}
+                                  <span className="choice__cap">{guestCapacityShort(plan)}</span>
+                                </span>
                                 <span className="choice__capacity">{guestCapacityShort(plan)}</span>
                               </span>
                               {plan.featured && <span className="choice__flag">Most booked</span>}
@@ -698,7 +822,9 @@ export default function Booking() {
                             onChange={(event) => update('eventType', event.target.value)}
                             onBlur={() => handleBlur('eventType')}
                             aria-invalid={Boolean(errors.eventType)}
-                            aria-describedby={errors.eventType ? 'booking-eventType-error' : undefined}
+                            aria-describedby={
+                              errors.eventType ? 'booking-eventType-error' : undefined
+                            }
                           >
                             {eventTypes.map((type) => (
                               <option key={type} value={type}>
@@ -727,7 +853,9 @@ export default function Booking() {
                             onChange={(event) => update('eventName', event.target.value)}
                             onBlur={() => handleBlur('eventName')}
                             aria-invalid={Boolean(errors.eventName)}
-                            aria-describedby={errors.eventName ? 'booking-eventName-error' : undefined}
+                            aria-describedby={
+                              errors.eventName ? 'booking-eventName-error' : undefined
+                            }
                             autoComplete="off"
                           />
                           {errors.eventName && (
@@ -754,7 +882,9 @@ export default function Booking() {
                             onBlur={() => handleBlur('eventDate')}
                             aria-invalid={Boolean(errors.eventDate)}
                             aria-describedby={
-                              errors.eventDate ? 'booking-eventDate-error' : 'booking-eventDate-hint'
+                              errors.eventDate
+                                ? 'booking-eventDate-error'
+                                : 'booking-eventDate-hint'
                             }
                           />
                           {errors.eventDate ? (
@@ -853,7 +983,11 @@ export default function Booking() {
                           <span className="field__label" id="rush-label">
                             Delivery speed
                           </span>
-                          <div className="choice-grid choice-grid--tight" role="radiogroup" aria-labelledby="rush-label">
+                          <div
+                            className="choice-grid choice-grid--tight"
+                            role="radiogroup"
+                            aria-labelledby="rush-label"
+                          >
                             {rushOptions.map((option) => {
                               const disabled =
                                 option.restrictedTo && !option.restrictedTo.includes(form.package);
@@ -869,10 +1003,16 @@ export default function Booking() {
                                   />
                                   <span className="choice__box">
                                     <span className="choice__name">
-                                      {option.id === 'none' ? 'Standard' : option.id === 'express' ? 'Express' : 'Ultra'}
+                                      {option.id === 'none'
+                                        ? 'Standard'
+                                        : option.id === 'express'
+                                          ? 'Express'
+                                          : 'Ultra'}
                                     </span>
                                     <span className="choice__price">
-                                      {option.price === 0 ? 'Included' : `+${formatPeso(option.price)}`}
+                                      {option.price === 0
+                                        ? 'Included'
+                                        : `+${formatPeso(option.price)}`}
                                     </span>
                                   </span>
                                 </label>
@@ -889,7 +1029,7 @@ export default function Booking() {
                       </div>
                     </fieldset>
 
-                    <fieldset className="fieldset">
+                    <fieldset className="fieldset" data-step="2">
                       <legend className="fieldset__legend">
                         <span aria-hidden="true">2</span>
                         Your details
@@ -960,7 +1100,9 @@ export default function Booking() {
                           onChange={(event) => update('phone', event.target.value)}
                           onBlur={() => handleBlur('phone')}
                           aria-invalid={Boolean(errors.phone)}
-                          aria-describedby={errors.phone ? 'booking-phone-error' : 'booking-phone-hint'}
+                          aria-describedby={
+                            errors.phone ? 'booking-phone-error' : 'booking-phone-hint'
+                          }
                         />
                         {errors.phone ? (
                           <span className="field__error" id="booking-phone-error">
@@ -986,7 +1128,9 @@ export default function Booking() {
                           onChange={(event) => update('notes', event.target.value)}
                           onBlur={() => handleBlur('notes')}
                           aria-invalid={Boolean(errors.notes)}
-                          aria-describedby={errors.notes ? 'booking-notes-error' : 'booking-notes-hint'}
+                          aria-describedby={
+                            errors.notes ? 'booking-notes-error' : 'booking-notes-hint'
+                          }
                           maxLength={1000}
                         />
                         {errors.notes ? (
@@ -1003,7 +1147,7 @@ export default function Booking() {
                       </div>
                     </fieldset>
 
-                    <fieldset className="fieldset">
+                    <fieldset className="fieldset" data-step="3">
                       <legend className="fieldset__legend">
                         <span aria-hidden="true">3</span>
                         Privacy &amp; consent
@@ -1028,8 +1172,8 @@ export default function Booking() {
                             <Link to="/terms" target="_blank" rel="noreferrer">
                               Service Terms
                             </Link>{' '}
-                            and I agree that Aetheria Events may process these details to respond
-                            to this booking. <span className="req">*</span>
+                            and I agree that Aetheria Events may process these details to respond to
+                            this booking. <span className="req">*</span>
                           </span>
                         </label>
                         {errors.consent && (
@@ -1047,7 +1191,9 @@ export default function Booking() {
                           />
                           <span>
                             Send me occasional design notes from Aetheria Events.{' '}
-                            <span className="field__opt">Optional, you can unsubscribe anytime.</span>
+                            <span className="field__opt">
+                              Optional, you can unsubscribe anytime.
+                            </span>
                           </span>
                         </label>
                       </div>
@@ -1064,14 +1210,39 @@ export default function Booking() {
                       </div>
 
                       <div className="submit-row">
-                        <button type="submit" className="btn btn--gold btn--lg" disabled={status === 'sending'}>
-                          {status === 'sending' ? 'Sending your request…' : 'Send booking request'}
+                        {/* On a phone the same button moves the form on one step
+                            at a time; on the last step it sends, which is what
+                            the label says. A desktop keeps one submit button,
+                            because it shows the whole form at once. */}
+                        <button
+                          type="submit"
+                          className="btn btn--gold btn--lg"
+                          disabled={status === 'sending'}
+                        >
+                          {status === 'sending'
+                            ? 'Sending your request…'
+                            : isPhone && step < 3
+                              ? 'Continue'
+                              : 'Send booking request'}
                           {status !== 'sending' && <ArrowRight />}
                         </button>
-                        <p className="form-note">
-                          Your details go straight into the Aetheria booking sheet. No payment is
-                          taken now and nothing is charged online.
-                        </p>
+                        {isPhone && step < 3 && (
+                          <p className="form-note">
+                            Step {step} of 3. Nothing is sent until the last step, so you can go
+                            back and change any answer.
+                          </p>
+                        )}
+                        {(isPhone ? step === 3 : true) && (
+                          <p className="form-note">
+                            Your details go straight into the Aetheria booking sheet. No payment is
+                            taken now and nothing is charged online.
+                          </p>
+                        )}
+                        {isPhone && step > 1 && (
+                          <button type="button" className="booking-back" onClick={handleStepBack}>
+                            Back to {step === 2 ? 'the celebration' : 'your details'}
+                          </button>
+                        )}
                       </div>
                     </fieldset>
                   </form>
@@ -1104,7 +1275,9 @@ export default function Booking() {
                   <span>
                     {selectedRush.id === 'none' ? 'Standard delivery' : selectedRush.name}
                   </span>
-                  <span>{selectedRush.price === 0 ? 'Included' : formatPeso(selectedRush.price)}</span>
+                  <span>
+                    {selectedRush.price === 0 ? 'Included' : formatPeso(selectedRush.price)}
+                  </span>
                 </div>
                 <div className="summary__row summary__row--muted">
                   <span>Delivery</span>
@@ -1144,8 +1317,8 @@ export default function Booking() {
               <div className="booking-help">
                 <h3>Your Aetheria team</h3>
                 <p>
-                  Every request is read by the digital fulfillment team and answered from one inbox, so nothing
-                  sits waiting while someone is out of office.
+                  Every request is read by the digital fulfillment team and answered from one inbox,
+                  so nothing sits waiting while someone is out of office.
                 </p>
                 <div className="booking-help__person">
                   <span className="booking-help__avatar">
@@ -1159,7 +1332,9 @@ export default function Booking() {
                     />
                   </span>
                   <div style={{ minWidth: 0 }}>
-                    <strong style={{ display: 'block', color: 'var(--on-light)', fontSize: '0.9rem' }}>
+                    <strong
+                      style={{ display: 'block', color: 'var(--on-light)', fontSize: '0.9rem' }}
+                    >
                       Aetheria digital fulfillment
                     </strong>
                     <span style={{ fontSize: '0.76rem', color: 'var(--on-light-mute)' }}>
@@ -1190,7 +1365,8 @@ export default function Booking() {
                         note: 'Aetheria Events · digital invitations, RSVP pages and private guest dashboards.',
                       });
                       notify('Contact saved', {
-                        detail: 'aetheria-events.vcf is in your downloads. Open it to add the team to your phone.',
+                        detail:
+                          'aetheria-events.vcf is in your downloads. Open it to add the team to your phone.',
                       });
                     }}
                   >
@@ -1202,7 +1378,10 @@ export default function Booking() {
 
               <div className="booking-help">
                 <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <Shield style={{ width: 16, height: 16, color: 'var(--gold-600)' }} aria-hidden="true" />
+                  <Shield
+                    style={{ width: 16, height: 16, color: 'var(--gold-600)' }}
+                    aria-hidden="true"
+                  />
                   What we collect
                 </h3>
                 <p>
@@ -1219,13 +1398,16 @@ export default function Booking() {
 
               <div className="booking-help">
                 <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <Users style={{ width: 16, height: 16, color: 'var(--gold-600)' }} aria-hidden="true" />
+                  <Users
+                    style={{ width: 16, height: 16, color: 'var(--gold-600)' }}
+                    aria-hidden="true"
+                  />
                   Need a custom scope?
                 </h3>
                 <p style={{ marginBottom: 0 }}>
                   Multi-day events, gated venues and custom features fit the Premium package. Write
-                  to{' '}
-                  <a href={`mailto:${brand.email}`}>{brand.email}</a> and we will draft the scope.
+                  to <a href={`mailto:${brand.email}`}>{brand.email}</a> and we will draft the
+                  scope.
                 </p>
               </div>
             </aside>

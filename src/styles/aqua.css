@@ -8051,3 +8051,444 @@ html.is-blackout .site-footer > .wrap {
     font-size: 0.82rem;
   }
 }
+
+/* ------------------------------------------------------------
+   66. The phone pass, round thirty-three
+   The owner's screenshots this round were all taken on a phone, and they show
+   three different faults that share one cause: the desktop composition, made
+   narrower. Nothing here changes a desktop.
+
+   (a) Booking. The form was one column of three fieldsets, so choosing a
+       package, naming the event and agreeing to the notice were a long scroll
+       apart. Below 761px it now shows one step at a time, driven by
+       `data-step` on the form, with a progress bar and Continue and Back where
+       the submit button was. The fieldsets themselves are untouched.
+   (b) Legal pages. The contents strip rendered *inside* the article, over the
+       first two paragraphs, and the collection table was three fixed columns
+       in a 300px card, which is why it read one word per line. The strip is out
+       of the flow above the card and scrolls sideways as chips; the tables are
+       behind a "Show" toggle, so the prose is not interrupted and the table is
+       a table when it is opened.
+   (c) Fields. Every input was 0.95rem, which iOS Safari zooms on focus. A form
+       that zooms under the finger is the classic 2018 phone-layout fault still
+       shipping in 2026; 16px is the fix, and it applies to the phone only.
+   ------------------------------------------------------------ */
+
+@media (max-width: 760px) {
+  /* ---- fields do not zoom under the finger ---- */
+  .input,
+  .select,
+  .textarea,
+  .input[type='date'] {
+    font-size: 16px;
+    padding: 0.8rem 0.9rem;
+  }
+
+  .textarea {
+    min-height: 7.5rem;
+  }
+
+  /* ---- legal pages ---- */
+  .legal-grid {
+    display: block;
+    padding-inline: 0;
+    padding-top: 0;
+  }
+
+  /* the contents strip: out of the card, above it, sideways when it needs to */
+  .legal-grid > .legal-toc,
+  .legal-toc {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+    margin: 0 calc(var(--gutter) * -1) 1rem;
+    padding: 0.15rem var(--gutter) 0.6rem;
+    border: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .legal-toc::-webkit-scrollbar {
+    display: none;
+  }
+
+  .legal-toc__title {
+    display: none;
+  }
+
+  .legal-toc a {
+    flex: 0 0 auto;
+    padding: 0.42rem 0.8rem;
+    border: 1px solid var(--line-dark);
+    border-radius: 999px;
+    font-size: 0.76rem;
+    white-space: nowrap;
+  }
+
+  .legal-body {
+    padding: 1.1rem 1rem 1.3rem;
+    border-radius: 18px;
+  }
+
+  .legal-body .prose {
+    font-size: 0.94rem;
+  }
+
+  .legal-body .prose h2 {
+    margin-top: 2rem;
+    padding-top: 1.2rem;
+    scroll-margin-top: 76px;
+  }
+
+  /* a table in prose is a table, not three columns of single words: it keeps
+     its own columns and scrolls inside its own box. Splitting the thead and
+     tbody into separate display:table boxes would be simpler and wrong, because
+     a header that is its own table does not share the body's column widths. */
+  .prose-table {
+    margin: 0.8rem 0 1.2rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    border: 1px solid var(--line-dark-soft);
+    border-radius: 14px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .prose-table table {
+    min-width: 520px;
+    margin: 0;
+    border-collapse: collapse;
+  }
+
+  .legal-body .prose th,
+  .legal-body .prose td {
+    padding: 0.7rem 0.75rem;
+    vertical-align: top;
+    overflow-wrap: normal;
+  }
+
+  .disclose__panel .prose table,
+  .disclose .prose table {
+    margin: 0.6rem 0 0.2rem;
+  }
+
+  /* ---- booking: one step at a time ---- */
+  .booking-card {
+    padding: 1.1rem 1rem 1.2rem;
+  }
+
+  .booking-head {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    margin: -1.1rem -1rem 1rem;
+    padding: 0.8rem 1rem 0.7rem;
+    background: rgba(247, 252, 254, 0.94);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line-dark-soft);
+  }
+
+  .booking-head__title {
+    font-size: 1.2rem;
+  }
+
+  /* the chips: three equal steps, the current one solid, the done ones tappable */
+  .booking-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.3rem;
+    width: 100%;
+    margin-top: 0.55rem;
+  }
+
+  .booking-step {
+    justify-content: center;
+    padding: 0.4rem 0.35rem;
+    border-radius: 10px;
+    font-size: 0.56rem;
+    letter-spacing: 0.06em;
+    text-align: center;
+    background: #fff;
+    color: var(--on-light-mute);
+  }
+
+  .booking-step.is-current {
+    border-color: transparent;
+    background: var(--blue-600, #1077bb);
+    color: #fff;
+  }
+
+  .booking-step.is-current b {
+    color: #fff;
+  }
+
+  .booking-step.is-done {
+    border-color: rgba(16, 119, 187, 0.35);
+    color: var(--blue-600, #1077bb);
+    background: rgba(16, 119, 187, 0.07);
+    cursor: pointer;
+  }
+
+  .booking-step:disabled {
+    opacity: 1;
+  }
+
+  .booking-progress {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    margin: 0.1rem 0 0;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--on-light-mute);
+  }
+
+  .booking-progress__track {
+    flex: 1 1 auto;
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(11, 49, 69, 0.12);
+    overflow: hidden;
+  }
+
+  .booking-progress__track > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--blue-600, #1077bb);
+    transition: width 0.4s var(--ease-out);
+  }
+
+  /* only the current fieldset is on the page */
+  .booking-form--stepped > .fieldset {
+    display: none;
+  }
+
+  .booking-form--stepped[data-step='1'] > .fieldset[data-step='1'],
+  .booking-form--stepped[data-step='2'] > .fieldset[data-step='2'],
+  .booking-form--stepped[data-step='3'] > .fieldset[data-step='3'] {
+    display: grid;
+    animation: step-in 0.32s var(--ease-out) both;
+  }
+
+  /* the divider between fieldsets belongs to the scroll, not to a step */
+  .booking-form--stepped > .fieldset + .fieldset {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  @keyframes step-in {
+    from {
+      opacity: 0;
+      translate: 0 10px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  .submit-row {
+    gap: 0.55rem;
+  }
+
+  .submit-row .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .booking-back {
+    padding: 0.2rem 0;
+    border: 0;
+    background: none;
+    font-size: 0.78rem;
+    color: var(--on-light-mute);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  /* the summary follows the form on a phone, as a receipt for the step just
+     completed; it is not pinned, because a pinned block would sit on top of the
+     Continue button at the foot of each step */
+  .booking-aside {
+    margin-top: 1.2rem;
+  }
+}
+
+/* the step-in motion is decoration; it must not run for someone who asked not
+   to see movement */
+@media (prefers-reduced-motion: reduce) {
+  .booking-form--stepped[data-step] > .fieldset {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------
+   67. A shorter price card on a phone, and the way to the full one
+   The owner's first screenshot this round is the home page pricing on a phone:
+   the Standard card runs past the fold and the other two are a sideways swipe
+   away, so what a phone shows is one package and no comparison.
+
+   The card keeps its design. Below 1001px its inclusion list is cut to four
+   lines with a fade, and "See all N inclusions" sits under the card and goes to
+   the comparison on /packages, where the full list, the fee table and the notes
+   live. A reader on a phone gets a card they can read in one screen and a
+   labelled way to the detail, instead of a card that never ends.
+   ------------------------------------------------------------ */
+
+.plan-row__more {
+  display: none;
+}
+
+@media (max-width: 1000px) {
+  .plan-row__item {
+    position: relative;
+    display: block;
+  }
+
+  .plan-row__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.65rem;
+    padding-bottom: 0.1rem;
+    border-bottom: 1px solid rgba(16, 119, 187, 0.3);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--aq-600, #1077bb);
+    text-decoration: none;
+  }
+
+  .plan-row__more svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  /* Four inclusions, then a fade rather than a hard cut. A length-based clamp
+     is used, not a height: the list is a grid of wrapping rows, so a fixed
+     height would slice the fourth line in half at one width and hide the fifth
+     at another. `li:nth-child(n + 5)` is exact at every phone width. */
+  .plan-row__item .plan__list li:nth-child(n + 5) {
+    display: none;
+  }
+
+  .plan-row__item .plan__list {
+    position: relative;
+    -webkit-mask-image: linear-gradient(to bottom, #000 82%, rgba(0, 0, 0, 0.15) 100%);
+    mask-image: linear-gradient(to bottom, #000 82%, rgba(0, 0, 0, 0.15) 100%);
+  }
+
+  /* the card's own foot already ends in a button; the link is under the card,
+     so the card is not a link and a button at once */
+  .plan-row__item .plan__foot {
+    margin-top: auto;
+  }
+}
+
+/* the packages page itself shows the whole card at every width, because that is
+   the page the link above goes to */
+@media (max-width: 1000px) {
+  .plan-grid .plan__list {
+    max-height: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* ------------------------------------------------------------
+   68. The booking page's own phone hero
+   Two screenshots of this round were of the booking form, and the fault they
+   share is above the form: a page hero with a title, a lede, a breadcrumb and a
+   three-row "How it works" panel, so the first field starts a screen and a half
+   down. A form on a phone should begin on the first screen.
+
+   The hero keeps its heading (a reader arriving from a link needs to know what
+   the page is) and drops the rest: the lede, the panel and the pills are already
+   repeated in the sidebar and in the steps themselves.
+   ------------------------------------------------------------ */
+
+@media (max-width: 760px) {
+  .page-hero:has(+ .booking-page) {
+    padding-block: 1.1rem 0.6rem;
+  }
+
+  .page-hero:has(+ .booking-page) .page-hero__inner {
+    display: block;
+  }
+
+  .page-hero:has(+ .booking-page) .page-hero__inner > div:first-child > .page-hero__lede,
+  .page-hero:has(+ .booking-page) .page-hero__aside {
+    display: none;
+  }
+
+  .page-hero:has(+ .booking-page) h1 {
+    margin-top: 0.3rem;
+    font-size: clamp(1.75rem, 8vw, 2.15rem);
+    line-height: 1.1;
+  }
+
+  .booking-band {
+    padding-block: 0.7rem 1.6rem;
+  }
+}
+
+/* ------------------------------------------------------------
+   69. The package chooser on a phone
+   Three package cards stay in a row on a phone, because a package is a choice
+   between three things and stacking them makes it a list. At 390px each card is
+   about 100px wide, so "Standard" was breaking in two and the price and the
+   guest ceiling took two lines each. The phone now shows the name in one line
+   and the price with the ceiling beside it; the ceiling keeps its own line
+   further up, where there is room for it.
+   ------------------------------------------------------------ */
+
+@media (max-width: 760px) {
+  .choice-grid--package {
+    gap: 0.35rem;
+  }
+
+  .choice-grid--package .choice__box {
+    padding: 0.6rem 0.45rem 0.55rem;
+    gap: 0.1rem;
+    border-radius: 12px;
+  }
+
+  .choice-grid--package .choice__name {
+    font-size: 0.9rem;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .choice-grid--package .choice__price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.25rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .choice-grid--package .choice__cap {
+    font-size: 0.56rem;
+    font-weight: 400;
+    color: var(--on-light-mute);
+    white-space: nowrap;
+  }
+
+  /* the separate capacity line is the one that goes, not the information */
+  .choice-grid--package .choice__capacity {
+    display: none;
+  }
+
+  .choice__flag {
+    position: static;
+    justify-self: start;
+    margin-bottom: 0.15rem;
+    font-size: 0.44rem;
+  }
+}
