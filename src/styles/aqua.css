@@ -12285,3 +12285,212 @@ html.is-blackout .site-footer > .wrap {
     column-gap: 0.5rem;
   }
 }
+
+/* ------------------------------------------------------------
+   94. The phone card, rebuilt around its photograph again
+   Round forty-eight, their images 166 and 168. The phone card had drifted a long
+   way from the reference it was meant to copy, and the drift is all mechanical:
+
+   - the plate was **88vw of a 390px screen with `.wrap` gutters on both sides**,
+     so its right edge landed past the viewport and the card read as cut off;
+   - the photograph came after the words, so the words were cut by the screen
+     edge with nothing to hold them;
+   - the plate was a fixed content height, so a card with a long description or
+     a wrapping list showed every pixel of its picture and then overflowed.
+
+   The reference (their image 168) is the opposite order and the opposite
+   logic: **name, then one line, then the picture as the largest object, then the
+   action at the foot**, and the card is sized by its contents rather than
+   clipped to a height.
+
+   So on a phone the card is: the lead above the picture, the picture at its own
+   ratio with its own width, and the action under it — all inside `--rail-card`,
+   which is now measured against the **row** rather than the screen, so the next
+   card's edge is always visible on the right.
+   ------------------------------------------------------------ */
+
+@media (max-width: 760px) {
+  /* The card is 88% of the *row*, not of the screen. The row is already inside
+     the page's gutters, so a screen-relative width overflows them by exactly one
+     gutter — which is the cut card in their screenshot. */
+  :root {
+    --rail-card: 88%;
+  }
+
+  /* the row pads a little past its own edge so the peek is a card edge, not a
+     clipped corner */
+  .stack--samples .stack__row,
+  .stack--disciplines .stack__row {
+    padding-inline: 0;
+  }
+
+  .styles-layout .stack--samples,
+  .stack--disciplines,
+  .stack--fan {
+    --stack-min: var(--rail-card);
+  }
+
+  .plan-row__item {
+    flex: 0 0 var(--rail-card);
+    max-width: var(--rail-card);
+  }
+
+  /* ---- the samples card: lead, picture, action, nothing clipped ---- */
+  .stack--samples .stack-card,
+  .stack--disciplines .stack-card {
+    /* no fixed height and no clipping: the plate grows to whatever its words
+       and its picture need */
+    height: auto;
+    overflow: visible;
+  }
+
+  /* The lead is the phone's copy of the name and the one line, so the copy in
+     the words face is kept for screen readers and removed from the picture. */
+  .stack-card__face--back .stack-card__panel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* the picture keeps its ratio and takes the card's full inner width; it is
+     never stretched to fill, so it can never look cramped */
+  .stack--samples .stack-card__media,
+  .stack--disciplines .stack-card__media {
+    display: block;
+    flex: none;
+    padding: 0;
+  }
+
+  .stack--samples .stack-card__media .stack-card__photo,
+  .stack--disciplines .stack-card__media .stack-card__photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 13px;
+    margin: 0;
+  }
+
+  /* the action sits under the picture at the plate's foot */
+  .styles-layout .stack--samples .stack-card__media .stack-card__label,
+  .stack--disciplines .stack-card__media .stack-card__label {
+    margin-top: 0.8rem;
+  }
+
+  /* the lead is title + one line, tight, as the reference sets it */
+  .stack-card__lead {
+    padding: 0 0 0.6rem;
+  }
+
+  /* two lines reserved so the three plates still match each other */
+  .styles-layout .stack--samples .stack-card__lead .stack-card__desc,
+  .stack--disciplines .stack-card__lead .stack-card__desc {
+    min-height: 2.7em;
+  }
+
+  /* ---- the package card: no gold rule, and the dead space earns its keep ---- */
+  .plan-row__item .plan--featured,
+  .plan-row__item .plan {
+    /* the featured card carried a 55%-alpha sky border, which at phone size is
+       the gold-looking hairline in their screenshot. The card is already
+       distinguished by its deep fill; the outline is not needed and reads as a
+       stray line. */
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  .plan-row__item .plan--featured {
+    border-color: transparent;
+  }
+}
+
+/* ------------------------------------------------------------
+   95. "View more", inside the package card
+   Round forty-eight, their image 167: "add a 'view more' label and then an arrow
+   beside it so that the spaces inside the pricing cards can be utilized, and
+   when clicked, it will redirect them to the pricing and package tab of the
+   correct card that they've chosen."
+
+   The link already existed, but it sat *outside* the card, under it, on the
+   band's ground — so it competed with the card's own button and left the tall
+   space between the cut list and the foot empty. It moves inside the card, into
+   that space, as a quiet text link with an arrow. The primary action stays
+   "Book this plan"; this is the secondary one, and it goes to the reader's own
+   package rather than the top of the comparison.
+   ------------------------------------------------------------ */
+
+@media (max-width: 1000px) {
+  .plan-row__item {
+    /* the link is a child of the item, not of the card, so the item has to lay
+       it out as part of the plate */
+    position: relative;
+  }
+
+  .plan-row__more {
+    /* sits in the card's dead space: full width, on the plate's own left edge,
+       with the arrow pushed to the right */
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.45rem;
+    /* the card's inner padding, so the label lines up with the inclusions */
+    margin: -0.15rem 0.95rem 0;
+    padding: 0.55rem 0.95rem 0.7rem;
+    border-bottom: 0;
+    border-top: 1px solid rgba(8, 40, 75, 0.07);
+    background: #ffffff;
+    color: var(--aq-700, #004aad);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-decoration: none;
+    /* a 44px target, and it fills the space it was given */
+    min-height: 44px;
+    border-radius: 0 0 16px 16px;
+  }
+
+  /* the featured card's fill runs under the link too, or the plate would show a
+     white band under a deep-blue card */
+  .plan-row__item:has(.plan--featured) .plan-row__more {
+    margin-top: 0;
+    border-top-color: rgba(255, 255, 255, 0.16);
+    background: #003a8c;
+    color: #ffffff;
+  }
+
+  .plan-row__more svg {
+    width: 13px;
+    height: 13px;
+    transition: translate 0.3s var(--ease);
+  }
+
+  .plan-row__more:hover svg,
+  .plan-row__more:focus-visible svg {
+    translate: 3px 0;
+  }
+}
+
+/* the plate's own bottom padding is the link's now; without this the link's
+   white band and the card's padding would leave a seam */
+@media (max-width: 760px) {
+  .plan-row__item .plan {
+    padding-bottom: 0;
+  }
+
+  .plan-row__item .plan__foot {
+    /* the foot's rule and spacing close the list, and the link follows it */
+    margin-bottom: 0.35rem;
+  }
+
+  /* the featured card has no outline: the deep fill is the distinction */
+  .plan-row__item .plan--featured {
+    border-color: transparent;
+  }
+}

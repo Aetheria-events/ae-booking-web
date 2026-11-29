@@ -52,8 +52,16 @@ export default function Packages() {
       <section className="theme-light leads-light pricing">
         <div className="wrap">
           <div className="plan-grid">
+            {/* Round forty-eight: each plan carries an anchor, because the
+                home page's "View more" now points at the one package the reader
+                chose rather than at the top of the comparison. */}
             {packages.map((plan, index) => (
-              <Reveal className="plan-grid__cell" key={plan.id} delay={index * 80}>
+              <Reveal
+                className="plan-grid__cell"
+                id={`pkg-${plan.id}`}
+                key={plan.id}
+                delay={index * 80}
+              >
                 <PlanCard plan={plan} />
               </Reveal>
             ))}

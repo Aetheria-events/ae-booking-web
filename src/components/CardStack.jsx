@@ -228,16 +228,19 @@ export default function CardStack({
 
                 <div className="stack-card__face stack-card__face--back">
                   <div className="stack-card__panel">
-                    {/* the wide/desktop card keeps its words under the picture,
-                        so the heading is repeated here for it; on a phone the
-                        lead above the picture is the only one shown */}
+                    {/* Round forty-eight. The lead above the picture is hidden
+                        from screens below 761px, not from screen readers, so
+                        the copy here must not be hidden as well or the card
+                        loses its name and its one line for a whole class of
+                        screen. It is clipped to one pixel instead: still read
+                        aloud, still findable, invisible on the phone. */}
                     <h3 className="stack-card__title stack-card__title--foot">{item.title}</h3>
                     <p className="stack-card__desc stack-card__desc--foot">{item.desc ?? item.body}</p>
                     {/* In the fan the pill on the photo is the card's one
                         action, so the words under it are words and nothing
                         else: no second "view the sample" under a button that
                         already says the same thing. */}
-                    {!fan && (() => {
+                    {(() => {
                       const external = item.href?.startsWith('http');
                       const Cta = external ? 'a' : Link;
                       const extra = external
