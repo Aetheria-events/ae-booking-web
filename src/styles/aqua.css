@@ -8626,3 +8626,461 @@ html.is-blackout .site-footer > .wrap {
     aspect-ratio: 4 / 4.5;
   }
 }
+
+/* ------------------------------------------------------------
+   71. The samples stack: one card in front, the others stepped back
+   Round thirty-five, their image 133. The reference is three cards in depth:
+   the front card holds the left of the group and is fully readable, the second
+   steps back and one step right, the third a step further and darker again.
+   Only the front card shows its words; the others are slivers behind it.
+
+   The one rule that makes this safe: the back cards are placed from the front
+   card's own right edge (`left: 100%`), not from the row's left or a percentage
+   of the row's width. The deck of rounds twenty-seven to thirty-one broke twice
+   because it moved cards with `translate`, the front card included, so the one
+   that had to stay put was the one being moved. Here the front card is the only
+   one in flow, at the left of the row, and its neighbours hang off it by two
+   numbers:
+
+     --card-peek   how far each back card slides right of the one in front
+     --card-drop   how far down it sits
+
+   The front card's picture and words can never be covered, because its
+   neighbours start at its edge. The group is the front card plus two peeks:
+   547px at 1440 in a band of 739.
+
+   Only this band stacks. The disciplines band on /about keeps its three cards
+   side by side, because the owner asked for those to flip on hover instead
+   (section 72), and stacking them would make two of the three unreadable.
+   ------------------------------------------------------------ */
+
+@media (min-width: 1001px) {
+  .styles-layout .stack {
+    --card-front: clamp(250px, 22vw, 330px);
+    --card-peek: clamp(70px, 8vw, 118px);
+    --card-drop: clamp(26px, 3.2vw, 46px);
+    margin-top: clamp(0.6rem, 1.4vw, 1.2rem);
+  }
+
+  .styles-layout .stack__row {
+    position: relative;
+    display: block;
+    height: auto;
+    min-height: 0;
+    /* the front card's height, plus the drop of the last card behind it */
+    padding: 0 0 calc(var(--card-drop) * 2 + 0.4rem);
+    overflow: visible;
+  }
+
+  .styles-layout .stack__item,
+  .styles-layout .stack--samples .stack__item {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    flex: none;
+    width: var(--card-front);
+    min-width: 0;
+    max-width: var(--card-front);
+    margin: 0;
+    transition:
+      left 0.5s var(--ease-out),
+      top 0.5s var(--ease-out),
+      opacity 0.45s var(--ease);
+    scale: 1;
+    opacity: 1;
+    z-index: 1;
+    /* a covered card is still a target: pointing at it brings it forward */
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  .styles-layout .stack__item.is-front {
+    position: relative;
+    left: 0;
+    z-index: 3;
+    cursor: default;
+  }
+
+  .styles-layout .stack__item[data-depth='1'] {
+    z-index: 2;
+    left: calc(var(--card-front) + var(--card-peek));
+    top: var(--card-drop);
+  }
+
+  .styles-layout .stack__item[data-depth='2'] {
+    z-index: 1;
+    left: calc(var(--card-front) + (var(--card-peek) * 2));
+    top: calc(var(--card-drop) * 2);
+  }
+
+  /* depth is shown by light, not only by geometry */
+  .styles-layout .stack__item[data-depth='1'] .stack-card__media {
+    filter: brightness(0.93);
+  }
+
+  .styles-layout .stack__item[data-depth='2'] .stack-card__media {
+    filter: brightness(0.84);
+  }
+
+  /* the cards behind are slivers, so their words would be read as fragments */
+  .styles-layout .stack__item[data-depth='1'] .stack-card__panel,
+  .styles-layout .stack__item[data-depth='2'] .stack-card__panel {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  /* the front card's two pills are sized for a 317px card */
+  .styles-layout .stack__item.is-front .stack-card__tag {
+    top: 0.7rem;
+    left: 0.7rem;
+    padding: 0.28rem 0.62rem 0.28rem 0.28rem;
+    gap: 0.4rem;
+  }
+
+  .styles-layout .stack__item.is-front .stack-card__num {
+    width: 24px;
+    height: 24px;
+    font-size: 0.6rem;
+  }
+
+  .styles-layout .stack__item.is-front .stack-card__tag-name {
+    font-size: 0.6rem;
+    letter-spacing: 0.09em;
+  }
+
+  .styles-layout .stack__item.is-front .stack-card__label {
+    left: 0.7rem;
+    bottom: 0.7rem;
+    padding: 0.44rem 0.8rem;
+    font-size: 0.62rem;
+  }
+
+  .styles-layout .stack__item .stack-card__title {
+    font-size: 1.16rem;
+  }
+
+  .styles-layout .stack__item .stack-card__desc {
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .styles-layout .stack-card__bring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: inherit;
+    background: rgba(8, 40, 75, 0.04);
+    cursor: pointer;
+    z-index: 2;
+  }
+
+  .styles-layout .stack-card__bring:hover {
+    background: rgba(8, 40, 75, 0.1);
+  }
+
+  .styles-layout .stack-card__bring:focus-visible {
+    outline: 2px solid var(--aq-500, #38b6ff);
+    outline-offset: 3px;
+  }
+
+  /* one control strip under the group: dots and the two arrows */
+  .styles-layout .stack__foot {
+    justify-content: flex-start;
+    gap: 1.2rem;
+    margin-top: 0.5rem;
+  }
+
+  .styles-layout .stack__dots {
+    order: 2;
+  }
+}
+
+/* the bring-to-front button has no job on a phone, where every card in the row
+   is already fully visible */
+@media (max-width: 1000px) {
+  .stack-card__bring {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------
+   72. The disciplines band: three cards that turn over
+   Round thirty-five, their image 134. The three cards on /about are side by
+   side and must stay that way; the owner asked for them to turn on hover so the
+   writing behind the photograph can be read without the band getting taller.
+   They keep the website's own type, so the back face is the same title, the same
+   description and the same link, only on a dark ground instead of a photo.
+
+   Three details make a flip work rather than merely animate:
+
+   - the card has to turn about its own centre, so the article needs
+     `transform-style: preserve-3d` and a `perspective` on its parent, and both
+     faces need `backface-visibility: hidden`;
+   - the back face has to be rotated in advance, so it faces the reader when the
+     card is turned, and not mirrored;
+   - the words have to stay in the document. They are, in both faces; only the
+     CSS hides one, so nothing is lost to a screen reader or to search, and the
+     link on the back is still there to be followed.
+
+   It is hover only, on a real pointer, plus focus for the keyboard: a phone has
+   no hover, and a card that turned on tap would hide its own photo, so below
+   1001px the band is the flat row and the words are under every picture.
+   ------------------------------------------------------------ */
+
+.stack__item--flip .stack-card__face {
+  transition: transform 0.65s var(--ease-out);
+}
+
+.stack__item--flip .stack-card__face--back {
+  position: absolute;
+  inset: 0;
+}
+
+/* the name on the photograph, with the type the rest of the site uses */
+.stack-card__name {
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 3.1rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: -0.015em;
+  color: #fff;
+  text-shadow: 0 1px 14px rgba(3, 20, 35, 0.6);
+}
+
+@media (min-width: 1001px) {
+  .stack--disciplines .stack__row {
+    perspective: 1600px;
+  }
+
+  .stack__item--flip .stack-card {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.65s var(--ease-out);
+  }
+
+  .stack__item--flip .stack-card__face {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: inherit;
+    overflow: hidden;
+  }
+
+  .stack__item--flip .stack-card__face--front {
+    position: relative;
+  }
+
+  .stack__item--flip .stack-card__face--back {
+    position: absolute;
+    inset: 0;
+    transform: rotateY(180deg);
+  }
+
+  /* the back is a card of its own: dark ground, white type, one link */
+  .stack__item--flip .stack-card__face--back .stack-card__panel {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.55rem;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 1.4rem 1.3rem;
+    border-radius: inherit;
+    background: linear-gradient(160deg, #0d2b47 0%, #0a1f35 62%, #0b2740 100%);
+    color: #fff;
+  }
+
+  .stack__item--flip .stack-card__face--back .stack-card__title {
+    color: #fff;
+    font-size: 1.24rem;
+  }
+
+  .stack__item--flip .stack-card__face--back .stack-card__desc {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.84rem;
+    line-height: 1.6;
+    margin-bottom: 0.2rem;
+  }
+
+  .stack__item--flip .stack-card__face--back .stack-card__cta {
+    align-self: flex-start;
+    color: #ffd79a;
+    border-bottom-color: rgba(255, 215, 154, 0.4);
+  }
+
+  /* the turn itself: on hover, and on keyboard focus inside the card */
+  .stack__item--flip .stack-card:hover,
+  .stack__item--flip .stack-card:focus-within {
+    transform: rotateY(180deg);
+  }
+
+  /* while the front is facing the reader the back is not reachable by tab,
+     so the card does not offer a link that cannot be seen */
+  .stack__item--flip .stack-card__face--back a {
+    pointer-events: none;
+  }
+
+  .stack__item--flip .stack-card:hover .stack-card__face--back a,
+  .stack__item--flip .stack-card:focus-within .stack-card__face--back a {
+    pointer-events: auto;
+  }
+}
+
+/* a phone gets no flip: the words go under the picture, always visible */
+@media (max-width: 1000px) {
+  .stack__item--flip .stack-card__face--back {
+    position: static;
+    /* the words are longer than the picture is tall at 390px, so the card grows
+       rather than clipping the last line of the paragraph */
+    overflow: visible;
+  }
+
+  .stack__item--flip .stack-card__face--front .stack-card__name {
+    display: none;
+  }
+
+  .stack__item--flip .stack-card__face--back .stack-card__panel {
+    display: block;
+  }
+}
+
+/* ------------------------------------------------------------
+   73. The terms cards stand on their own
+   Round thirty-five, their image 135. The four plain-language cards (Cancellation,
+   Revisions, Liability, Data retention) were correct on their own, but each one
+   sat inside a second card: `.terms-strip` drew a border, a radius and a
+   translucent background around all four, so the band read as a box of boxes,
+   and the section's left half was covered by that box.
+
+   The wrapper keeps its job (a two-by-two grid that the four cards sit in), and
+   loses every appearance: no border, no radius, no fill, no padding. The cards
+   inside are now the only objects, at the same type and the same border.
+   ------------------------------------------------------------ */
+
+.terms-strip {
+  border: 0;
+  border-radius: 0;
+  background: none !important;
+  padding: 0;
+  /* the section already spaces its own blocks; the strip was adding a second
+     top margin on top of the column beside it */
+  margin-top: 0;
+  /* two columns of two, square on a desktop, stacked on a phone */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.7rem, 1.4vw, 1rem);
+}
+
+.terms-strip__item {
+  padding: 1.35rem 1.45rem;
+  border: 1px solid var(--line-dark-soft, rgba(11, 49, 69, 0.14));
+  border-radius: 16px;
+  background: #ffffff96;
+}
+
+.terms-strip__item strong {
+  font-family: var(--font-display);
+  font-size: 1.34rem;
+  font-weight: 400;
+  color: var(--blue-700, #0f6fd1);
+}
+
+.terms-strip__item span {
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--on-light-dim, #33556a);
+}
+
+@media (max-width: 760px) {
+  .terms-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .terms-strip__item {
+    padding: 1rem 1.05rem;
+  }
+
+  .terms-strip__item strong {
+    font-size: 1.16rem;
+  }
+}
+
+/* ------------------------------------------------------------
+   74. One card shape, two faces
+   The fronts and backs from sections 71 and 72 share a frame: the radius comes
+   from `.stack-card`, the faces inherit it, and on a phone the back face sits in
+   the card's own flow under the picture rather than on top of it. This block
+   only has to say that, so a card never grows a second border or a second
+   shadow when it is turned over.
+   ------------------------------------------------------------ */
+
+.stack-card__face {
+  border-radius: inherit;
+  min-width: 0;
+}
+
+.stack__item--flip .stack-card__face--front .stack-card__media {
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+/* the front face on a flipping card is only the picture: the words live on the
+   back, and the name on the photo says which card it is */
+.stack__item--flip .stack-card__face--front .stack-card__photo {
+  aspect-ratio: 4 / 4.5;
+}
+
+@media (max-width: 1000px) {
+  /* on a phone the two faces are one column: picture, then words */
+  .stack__item--flip .stack-card {
+    display: block;
+  }
+
+  .stack__item--flip .stack-card__face--back .stack-card__panel {
+    width: 100%;
+    margin: 0.95rem 0 0;
+    padding: 0;
+    background: none;
+    color: var(--aq-ink, #0b3145);
+  }
+
+  .stack__item--flip .stack-card__face--back .stack-card__title {
+    color: var(--aq-ink, #0b3145);
+  }
+
+  .stack__item--flip .stack-card__face--back .stack-card__desc {
+    color: var(--text-dim, #33556a);
+  }
+
+  .stack__item--flip .stack-card__face--back .stack-card__cta {
+    color: var(--aq-600, #1077bb);
+  }
+}
+
+/* A flip card's front carries its name once: the number pill at the top and the
+   title at the foot. The "VIEW SAMPLE"-style pill would be a third label for one
+   card, and the card's action lives on the back. */
+.stack__item--flip .stack-card__label {
+  display: none;
+}
+
+@media (min-width: 1001px) {
+  .stack__item--flip .stack-card__name {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    font-size: 1.16rem;
+  }
+}
+
+/* The phone row's cards are the flat row from section 64: their faces are one
+   column, and the card's name sits under the picture with its own link. */
+@media (max-width: 1000px) {
+  .stack__item--flip .stack-card__face--back .stack-card__cta {
+    pointer-events: auto;
+  }
+}
