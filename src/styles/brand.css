@@ -267,7 +267,6 @@ h6 {
 .callout,
 .summary,
 .plan,
-.event-card,
 .event-detail,
 .consent-block,
 .consent-widget,
@@ -1085,33 +1084,6 @@ h6 {
 
 .event-bar__note {
   color: var(--text-mute);
-}
-
-.event-card {
-  background: rgba(255, 255, 255, 0.72);
-  border-color: rgba(255, 255, 255, 0.8);
-}
-
-.event-card__names {
-  color: var(--navy-900);
-}
-
-.event-card__meta,
-.event-card__plate {
-  color: var(--text-mute);
-}
-
-.event-card__window {
-  background: var(--sky-100);
-}
-
-.event-card__chip {
-  background: rgba(255, 255, 255, 0.85);
-  color: var(--blue-600);
-}
-
-.event-card__monogram {
-  color: #fff;
 }
 
 .event-kicker {

@@ -58,6 +58,31 @@ export const guestCapacity = (plan) =>
 export const guestCapacityShort = (plan) =>
   plan.guestLimit ? `up to ${new Intl.NumberFormat('en-PH').format(plan.guestLimit)} guests` : 'unlimited guests';
 
+// What each tier's RSVP actually does, in the owner's own words. Round
+// twenty-six: these three notes used to be a card row under the comparison
+// table; they now sit behind one dropdown so the table itself stays the only
+// thing in that section.
+export const packageNotes = [
+  {
+    id: 'dashboard',
+    title: 'Dashboard, explained',
+    body:
+      'In Standard and Premium, view each RSVP, accept or decline, assign seating and monitor attendance. Each decision sends one email to the guest.',
+  },
+  {
+    id: 'basic',
+    title: 'Basic, explained',
+    body:
+      'RSVPs arrive in the guest list; the client confirms with guests directly. The page still includes the privacy notice and consent capture.',
+  },
+  {
+    id: 'footer',
+    title: 'Footer',
+    body:
+      'A discreet “Powered by Aetheria” footer appears on the landing page in all packages.',
+  },
+];
+
 export const packages = [
   {
     id: 'basic',
@@ -110,7 +135,7 @@ export const packages = [
     guestLimit: null,
     turnaround: '4–6 working days',
     leadTime: 14,
-    summary: 'For gated celebrations and ambitious ideas: custom design, QR invitations and a bespoke domain.',
+    summary: 'For gated celebrations and ambitious ideas: custom design, QR invitations and your own domain.',
     features: [
       'Everything in the Standard package',
       'Email invitation with QR code for secured events',

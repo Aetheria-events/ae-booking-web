@@ -323,7 +323,10 @@
 .pricing__head {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  /* start, not flex-end: the right-hand paragraph is taller than the
+     heading, so bottom alignment pushed the eyebrow ~190px down the card
+     and left a hole above it. */
+  align-items: flex-start;
   justify-content: space-between;
   gap: 1.5rem;
   margin-bottom: clamp(2rem, 4vw, 3rem);
@@ -524,7 +527,7 @@
   height: 38px;
   flex: none;
   border-radius: 50%;
-  border: 1px solid rgba(165, 129, 63, 0.45);
+  border: 1px solid rgba(0, 74, 173, 0.45);
   font-family: var(--font-display);
   font-size: 1rem;
   color: var(--gold-600);
@@ -605,7 +608,7 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  border: 1px solid rgba(165, 129, 63, 0.45);
+  border: 1px solid rgba(0, 74, 173, 0.45);
   font-size: 0.66rem;
   color: var(--gold-600);
   font-weight: 500;
@@ -625,32 +628,20 @@
 
 /* ---------------- legal pages ---------------- */
 
-.legal-hero {
-  padding-top: clamp(2.5rem, 5vw, 4rem);
-  padding-bottom: clamp(1rem, 2.5vw, 2rem);
-}
-
+/* The legal hero's geometry now lives in aqua.css (round nineteen): a card
+   holding the copy, with the photograph bleeding out to the right edge. The
+   old grid and the 236px left offset that aligned it with the prose column
+   are gone, because the hero no longer shares the prose column's measure. */
 .legal-hero {
   position: relative;
   z-index: 4;
+  padding-top: clamp(2rem, 4vw, 3rem);
   padding-bottom: clamp(1.5rem, 3vw, 2.4rem);
 }
 
 .legal-hero h1 {
   font-size: clamp(2.5rem, 5.5vw, 4.4rem);
   max-width: 20ch;
-}
-
-/* align the hero with the prose column below it */
-.legal-hero__inner {
-  max-width: 720px;
-}
-
-@media (min-width: 901px) {
-  .legal-hero__inner {
-    max-width: none;
-    margin-left: calc(236px + 4rem);
-  }
 }
 
 .legal-updated {
@@ -688,8 +679,8 @@
 }
 
 .legal-toc {
-  position: sticky;
-  top: 100px;
+  /* the sticky behaviour is set at 1181px in aqua.css; a bare sticky here
+     would also apply to the chip strip on tablet, where it is not wanted */
   display: grid;
   gap: 0.1rem;
   padding-top: 0.4rem;
@@ -817,7 +808,7 @@
 .prose .callout {
   margin: 1.4rem 0;
   padding: 1rem 1.15rem;
-  border: 1px solid rgba(165, 129, 63, 0.3);
+  border: 1px solid rgba(0, 74, 173, 0.3);
   border-left: 3px solid var(--gold-600);
   border-radius: 0 12px 12px 0;
   background: rgba(0, 74, 173, 0.09);

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import Accordion from '../components/Accordion';
-import { ArrowRight, Check, Clock, FileText, Shield, Sparkle, Users } from '../components/Icons';
+import Disclose from '../components/Disclose';
+import { ArrowRight, Check, Clock } from '../components/Icons';
 import PlanCard from '../components/PlanCard';
 import Reveal from '../components/Reveal';
 import SectionHead from '../components/SectionHead';
@@ -9,8 +10,8 @@ import {
   brand,
   comparisonRows,
   formatPeso,
-  guestCapacity,
   homeFaqs,
+  packageNotes,
   packages,
 } from '../data/site';
 import { usePageMeta } from '../lib/hooks';
@@ -31,7 +32,7 @@ export default function Packages() {
             <span>Packages</span>
           </nav>
 
-          <div className="page-hero__inner">
+          <div className="page-hero__inner page-hero__inner--stacked">
             <div>
               <p className="eyebrow">Packages &amp; pricing</p>
               <h1>
@@ -44,38 +45,6 @@ export default function Packages() {
                 honestly if a different tier suits your event better.
               </p>
             </div>
-
-            <div className="page-hero__aside">
-              <div className="hero-panel">
-                <p className="hero-panel__label">At a glance</p>
-                <ul className="hero-panel__rows">
-                  {packages.map((plan) => (
-                    <li key={plan.id}>
-                      <span className="glance">
-                        <span className="glance__name">
-                          {plan.name}
-                          {plan.featured && <em>Most booked</em>}
-                        </span>
-                        <small className="glance__capacity">{guestCapacity(plan)}</small>
-                      </span>
-                      <strong>{formatPeso(plan.price)}</strong>
-                    </li>
-                  ))}
-                </ul>
-                <div className="pill-row">
-                  <span className="chip chip--gold">
-                    <Sparkle style={{ width: 12, height: 12 }} aria-hidden="true" />
-                    One-time fees
-                  </span>
-                  <span className="chip">No hidden charges</span>
-                  <span className="chip">2 revision rounds</span>
-                </div>
-                <p className="small">
-                  All prices are in Philippine pesos and inclusive of the package as described in
-                  the Service Level Agreement. Optional services are billed only after approval.
-                </p>
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -83,8 +52,16 @@ export default function Packages() {
       <section className="theme-light leads-light pricing">
         <div className="wrap">
           <div className="plan-grid">
+            {/* Round forty-eight: each plan carries an anchor, because the
+                home page's "View more" now points at the one package the reader
+                chose rather than at the top of the comparison. */}
             {packages.map((plan, index) => (
-              <Reveal className="plan-grid__cell" key={plan.id} delay={index * 80}>
+              <Reveal
+                className="plan-grid__cell"
+                id={`pkg-${plan.id}`}
+                key={plan.id}
+                delay={index * 80}
+              >
                 <PlanCard plan={plan} />
               </Reveal>
             ))}
@@ -107,28 +84,6 @@ export default function Packages() {
               <Check aria-hidden="true" />
               “Powered by Aetheria” footer on every package
             </span>
-          </div>
-
-          <div className="terms-strip">
-            <div className="terms-strip__item">
-              <strong>2–4 days</strong>
-              <span>Delivery for Basic and Standard, counted in working days after payment and Asset Freeze.</span>
-            </div>
-            <div className="terms-strip__item">
-              <strong>4–6 days</strong>
-              <span>Delivery for Premium, which includes custom design, QR invitations and a custom site name.</span>
-            </div>
-            <div className="terms-strip__item">
-              <strong>7 / 14 days</strong>
-              <span>Recommended booking lead time before the event for Basic/Standard and Premium respectively.</span>
-            </div>
-            <div className="terms-strip__item">
-              <strong>100 / 300 / ∞</strong>
-              <span>
-                Guests included: up to 100 on Basic, up to 300 on Standard, unlimited on Premium.
-                The RSVP closes once those places are filled.
-              </span>
-            </div>
           </div>
         </div>
       </section>
@@ -215,39 +170,59 @@ export default function Packages() {
                 ))}
               </tbody>
             </table>
+            {/* Round forty-three. A 640px table in a 320px screen is a swipe
+                with no way of knowing there is a swipe; the labels behind the
+                cells are already in the markup, so a phone gets the same table
+                as three labelled cards with nothing hidden. */}
+            <p className="table-wrap__cue" aria-hidden="true">
+              Swipe the table, or read it one package at a time below.
+            </p>
           </div>
 
-          <div className="assurance-grid" style={{ marginTop: '2rem' }}>
-            <div className="assurance">
-              <span className="assurance__icon" aria-hidden="true">
-                <Users />
-              </span>
-              <span className="assurance__title">Dashboard, explained</span>
-              <p className="assurance__body">
-                In Standard and Premium, view each RSVP, accept or decline, assign seating and
-                monitor attendance. Each decision sends one email to the guest.
-              </p>
-            </div>
-            <div className="assurance">
-              <span className="assurance__icon" aria-hidden="true">
-                <Shield />
-              </span>
-              <span className="assurance__title">Basic, explained</span>
-              <p className="assurance__body">
-                RSVPs arrive in the guest list; the client confirms with guests directly. The page
-                still includes the privacy notice and consent capture.
-              </p>
-            </div>
-            <div className="assurance">
-              <span className="assurance__icon" aria-hidden="true">
-                <FileText />
-              </span>
-              <span className="assurance__title">Footer</span>
-              <p className="assurance__body">
-                A discreet “Powered by Aetheria” footer appears on the landing page in all packages.
-              </p>
-            </div>
+          <div className="compare-cards">
+            {['Basic', 'Standard', 'Premium'].map((name, index) => (
+              <section className="compare-card" key={name}>
+                <h3 className="compare-card__name">{name}</h3>
+                <dl className="compare-card__list">
+                  {comparisonRows.map((row) => (
+                    <div className="compare-card__row" key={`${name}-${row.label}`}>
+                      <dt>{row.label}</dt>
+                      <dd>
+                        {row.values[index] === true && (
+                          <>
+                            <Check className="cell-yes" aria-hidden="true" />
+                            <span className="sr-only">Included</span>
+                          </>
+                        )}
+                        {row.values[index] === false && (
+                          <>
+                            <span className="cell-no" aria-hidden="true">
+                              &ndash;
+                            </span>
+                            <span className="sr-only">Not included</span>
+                          </>
+                        )}
+                        {typeof row.values[index] === 'string' && row.values[index]}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            ))}
           </div>
+
+          {/* round twenty-six: three cards became one dropdown, so the table
+              is the only object in this section */}
+          <Disclose label="How each tier handles RSVPs" className="compare__notes">
+            <dl className="notes-list">
+              {packageNotes.map((note) => (
+                <div className="notes-list__row" key={note.id}>
+                  <dt>{note.title}</dt>
+                  <dd>{note.body}</dd>
+                </div>
+              ))}
+            </dl>
+          </Disclose>
         </div>
       </section>
 

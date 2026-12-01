@@ -14,7 +14,7 @@ import {
   Warning,
 } from '../components/Icons';
 import Logo from '../components/Logo';
-import benZaPortrait from '../assets/ben-za-portrait.webp';
+import intimateCouple from '../assets/intimate-couple.webp';
 import benZaWide from '../assets/ben-za.webp';
 import gardenReception from '../assets/garden-reception.webp';
 import glasshouseCouple from '../assets/glasshouse-couple.webp';
@@ -155,76 +155,59 @@ export default function EventDemo() {
       <main id="main">
         {/* ---------------- invitation hero ---------------- */}
         <section className="event-hero">
-          <div className="event-wrap--narrow">
+          <div className="event-wrap">
             <span className="sample-flag">
               <span className="dot" aria-hidden="true" />
               Sample event site
             </span>
 
-            <p className="event-kicker">{event.kicker}</p>
-            <h1 className="event-title">
-              {event.bride} <span className="amp">&amp;</span> {event.groom}
-            </h1>
-            <p className="event-title__sub">
-              request the pleasure of your company at the celebration of their marriage
-            </p>
-            <p className="event-date">
-              <span>{event.dateLabel}</span>
-              <span className="dot-sep" aria-hidden="true" />
-              <span>{event.venue}</span>
-            </p>
+            {/* One band, not a card of stacked parts: the couple close up,
+                the monogram on the glass above them, and the date and the
+                single way in underneath, over the photograph itself. This is
+                the owner's reference (image-66) followed in our own palette.
+                The photograph carries no tint; the only darkening is a soft
+                gradient in the lower third, where the words sit. */}
+            <div className="event-hero__band">
+              <img
+                className="event-hero__film"
+                src={intimateCouple}
+                alt={`${event.bride} and ${event.groom} standing close, forehead to forehead, in a glass-walled pavilion`}
+                width="2200"
+                height="1228"
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+              />
 
-            <div className="event-stage">
-              <span className="event-stage__halo" aria-hidden="true" />
-              <div className="event-stage__watermark" aria-hidden="true">
-                <Logo as="span" />
-              </div>
-
-              <article className="event-card">
-                <div className="event-card__window">
-                  <img
-                    className="event-card__photo"
-                    src={benZaPortrait}
-                    alt={`${event.bride} and ${event.groom} walking hand in hand through a glass-walled hall`}
-                    width="1100"
-                    height="1034"
-                    loading="eager"
-                    decoding="async"
-                  />
-                  <span className="event-card__chip">{event.type}</span>
-                  <div className="event-card__monogram" aria-hidden="true">
-                    <span>{event.monogram}</span>
-                  </div>
-                </div>
-                <div className="event-card__plate">
-                  <p className="event-card__names">
-                    {event.bride} <span className="amp">&amp;</span> {event.groom}
-                  </p>
-                  <p className="event-card__meta">
-                    {event.dateShort} · Casa Lumen, Makati
-                  </p>
-                </div>
-              </article>
-
-              <div className="event-save">
-                <span className="event-save__icon" aria-hidden="true">
-                  <Users style={{ width: 17, height: 17 }} />
-                </span>
-                <span className="event-save__text">
-                  <strong>Save contact</strong>
-                  <span>{brand.team}</span>
-                </span>
-                <button type="button" className="event-save__btn" onClick={saveContact}>
-                  <Download aria-hidden="true" />
-                  Save to phone
-                </button>
+              <div className="event-hero__over">
+                <p className="event-hero__monogram" aria-hidden="true">
+                  {event.monogram}
+                </p>
+                <h1 className="event-hero__names">
+                  {event.bride} <span className="amp">&amp;</span> {event.groom}
+                </h1>
+                <p className="event-hero__banddate">
+                  <span className="sr-only">The wedding of {event.bride} and {event.groom} · </span>
+                  {event.dateShort}
+                </p>
+                <a className="event-hero__rsvp" href="#rsvp">
+                  RSVP
+                  <ArrowRight aria-hidden="true" />
+                </a>
               </div>
             </div>
 
-            <Countdown
-              target={event.isoDate}
-              label={`Countdown to ${event.bride} and ${event.groom}'s wedding`}
-            />
+            <div className="event-hero__count">
+              <Countdown
+                target={event.isoDate}
+                label={`Countdown to ${event.bride} and ${event.groom}'s wedding`}
+              />
+            </div>
+
+            {/* round twenty-eight, image 1: this bar sat directly under the
+                countdown and crowded it, which is the one thing on a sample
+                invitation a guest actually looks at. Its job is still done, by
+                the same button in the support block further down the page. */}
           </div>
         </section>
 
@@ -282,7 +265,7 @@ export default function EventDemo() {
 
         {/* ---------------- the evening ---------------- */}
         <section className="event-section" aria-labelledby="evening-title">
-          <div className="event-wrap event-two-col">
+          <div className="event-wrap--narrow event-two-col">
             <div>
               <p className="eyebrow">The evening</p>
               <h2 id="evening-title">One long, candlelit table.</h2>
@@ -410,7 +393,7 @@ export default function EventDemo() {
 
         {/* ---------------- rsvp ---------------- */}
         <section className="event-section" id="rsvp" aria-labelledby="rsvp-title">
-          <div className="event-wrap--narrow">
+          <div className="event-wrap">
             <div className="event-section__head">
               <p className="eyebrow">Kindly reply</p>
               <h2 id="rsvp-title">Will you join us?</h2>
@@ -656,6 +639,22 @@ export default function EventDemo() {
             <p className="meta" style={{ color: 'var(--e-dim)', marginBottom: 0 }}>
               {event.bride} &amp; {event.groom}
             </p>
+
+            {/* the save-contact action, moved out of the hero where it crowded
+                the countdown, to the quiet note at the end of the page */}
+            <div className="event-save event-save--note">
+              <span className="event-save__icon" aria-hidden="true">
+                <Users style={{ width: 17, height: 17 }} />
+              </span>
+              <span className="event-save__text">
+                <strong>Save contact</strong>
+                <span>{brand.team}</span>
+              </span>
+              <button type="button" className="event-save__btn" onClick={saveContact}>
+                <Download aria-hidden="true" />
+                Save to phone
+              </button>
+            </div>
           </div>
         </section>
       </main>

@@ -97,6 +97,14 @@ export const Sparkle = (props) => (
   </svg>
 );
 
+export const Question = (props) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>
+    <circle cx="12" cy="12" r="9" {...stroke} />
+    <path d="M9.6 9.2a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.7v.3" {...stroke} />
+    <path d="M12 16.8h.01" {...stroke} />
+  </svg>
+);
+
 export const Warning = (props) => (
   <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>
     <path d="M12 4.2 21 19.5H3L12 4.2Z" {...stroke} />

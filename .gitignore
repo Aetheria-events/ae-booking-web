@@ -14,3 +14,11 @@ public/downloads/aetheria-events.zip
 
 # One-off direct upload artifact for Cloudflare Pages, built from dist
 /aetheria-events-site.zip
+
+# built artifacts for the Drive handover, rebuilt each round
+/aetheria-events.zip
+/Aetheria-Events-website.html
+
+# one-off upload zips, rebuilt each round
+/cloudflare-upload-*.zip
+.audit/

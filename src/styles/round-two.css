@@ -73,15 +73,13 @@
    4. Glass everywhere - no bare page showing through a section
    ------------------------------------------------------------ */
 
+/* Round twenty-four: the page is composed, not boxed.
+   Every section used to sit inside one big glass card, so the whole site
+   read as a stack of panels with cards inside them. The owner's reference
+   is the opposite: a plain page, one wide banner at the top, and the only
+   cards are the small ones that hold a picture or a number. So the outer
+   panel is gone everywhere and the sections sit directly on the page. */
 .section > .wrap {
-  background: var(--glass-fill);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-xl);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-  box-shadow:
-    var(--shadow-glass),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
   padding: clamp(1.5rem, 3.2vw, 3rem);
 }
 
@@ -89,16 +87,9 @@
   margin-top: 0;
 }
 
+/* page heroes get the same treatment: the heading sits on the page */
 .page-hero > .wrap {
-  background: var(--glass-fill);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-xl);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-  box-shadow:
-    var(--shadow-glass),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  padding: clamp(1.6rem, 3.4vw, 3.2rem);
+  padding: clamp(2.6rem, 5vw, 4.4rem) 0 clamp(1.4rem, 2.4vw, 2.2rem);
 }
 
 /* cinch the gaps between panels - the page shouldn't show through in wide bands */
@@ -284,23 +275,6 @@
   margin-top: 0.2rem;
 }
 
-.about-stamp {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin-top: 1.6rem;
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--text-mute);
-}
-
-.about-stamp .logo__mark {
-  width: 20px;
-  height: 20px;
-  color: var(--blue-600);
-}
-
 .about-contact {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -387,8 +361,7 @@
 @media (max-width: 620px) {
   .section > .wrap,
   .page-hero > .wrap {
-    padding: 1.15rem;
-    border-radius: var(--radius-lg);
+    padding: 1.4rem 0;
   }
 
   .about-strip {

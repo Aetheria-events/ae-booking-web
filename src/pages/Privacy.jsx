@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import privacyCare from '../assets/privacy-care.webp';
+import Disclose from '../components/Disclose';
 import { ArrowRight, Lock, Mail, Shield } from '../components/Icons';
 import { brand } from '../data/site';
 import { useConsent } from '../lib/consent';
@@ -31,32 +33,46 @@ export default function Privacy() {
   return (
     <>
       <section className="page-hero legal-hero">
-        <div className="wrap">
+        <div className="wrap legal-hero__shell">
           <div className="legal-hero__inner">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link to="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            <span>Privacy notice</span>
-          </nav>
-          <p className="eyebrow">Privacy &amp; data</p>
-          <h1>
-            Your data, handled
-            <span className="italic gold"> with care.</span>
-          </h1>
-          <p className="page-hero__lede">
-            Aetheria Events collects very little, keeps it briefly, and tells you exactly what
-            happens to it. This is the plain-language notice behind that promise.
-          </p>
-          <p className="legal-updated">
-            <Shield style={{ width: 14, height: 14 }} aria-hidden="true" />
-            Version 1.0 · Last updated 30 October 2026 · Data Privacy Act of 2012 (RA 10173)
-          </p>
+            <div className="legal-hero__card">
+              <div className="legal-hero__copy">
+                <nav className="breadcrumb" aria-label="Breadcrumb">
+                  <Link to="/">Home</Link>
+                  <span aria-hidden="true">/</span>
+                  <span>Privacy notice</span>
+                </nav>
+                <p className="eyebrow">Privacy &amp; data</p>
+                <h1>
+                  Your data, handled
+                  <span className="italic gold"> with care.</span>
+                </h1>
+                <p className="page-hero__lede">
+                  Aetheria Events collects very little, keeps it briefly, and tells you exactly what
+                  happens to it. This is the plain-language notice behind that promise.
+                </p>
+                <p className="legal-updated">
+                  <Shield style={{ width: 14, height: 14 }} aria-hidden="true" />
+                  Version 1.0 · Last updated 30 October 2026 · Data Privacy Act of 2012 (RA 10173)
+                </p>
+              </div>
+            </div>
           </div>
+          <figure className="legal-hero__portrait">
+            <img
+              src={privacyCare}
+              alt="A member of the Aetheria Events guest care team wearing a headset at a desk"
+              width="1200"
+              height="703"
+              fetchPriority="high"
+              decoding="async"
+            />
+          </figure>
         </div>
       </section>
 
       <div className="theme-light leads-light">
-        <div className="wrap legal-grid">
+        <div className="wrap legal-grid" data-legal-grid>
           <nav className="legal-toc" aria-label="On this page">
             <span className="legal-toc__title">On this page</span>
             {toc.map(([id, label]) => (
@@ -93,42 +109,46 @@ export default function Privacy() {
 
               <h2 id="collect">3. Information we collect</h2>
               <p>We collect only what the service needs:</p>
-              <table>
-                <caption>Personal information collected through this site</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Who</th>
-                    <th scope="col">What we collect</th>
-                    <th scope="col">Why</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Clients (booking form)</td>
-                    <td>
-                      Full name, email address, mobile number, event type, event date, venue or city,
-                      estimated guest count and any notes you choose to add.
-                    </td>
-                    <td>To prepare a quotation, confirm capacity and deliver your event page.</td>
-                  </tr>
-                  <tr>
-                    <td>Guests (RSVP form)</td>
-                    <td>
-                      Name, email address, RSVP status, number of guests, optional message, and table
-                      assignment recorded by the host.
-                    </td>
-                    <td>To record your reply, confirm your seat and prepare the seating plan.</td>
-                  </tr>
-                  <tr>
-                    <td>Website visitors</td>
-                    <td>
-                      Your privacy preference, stored in your own browser. If you allow it,
-                      anonymous, aggregated analytics events.
-                    </td>
-                    <td>To remember your choice and improve the site.</td>
-                  </tr>
-                </tbody>
-              </table>
+              <Disclose label="Show the table of what we collect">
+              <div className="prose-table">
+                <table>
+                  <caption>Personal information collected through this site</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Who</th>
+                      <th scope="col">What we collect</th>
+                      <th scope="col">Why</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Clients (booking form)</td>
+                      <td>
+                        Full name, email address, mobile number, event type, event date, venue or city,
+                        estimated guest count and any notes you choose to add.
+                      </td>
+                      <td>To prepare a quotation, confirm capacity and deliver your event page.</td>
+                    </tr>
+                    <tr>
+                      <td>Guests (RSVP form)</td>
+                      <td>
+                        Name, email address, RSVP status, number of guests, optional message, and table
+                        assignment recorded by the host.
+                      </td>
+                      <td>To record your reply, confirm your seat and prepare the seating plan.</td>
+                    </tr>
+                    <tr>
+                      <td>Website visitors</td>
+                      <td>
+                        Your privacy preference, stored in your own browser. If you allow it,
+                        anonymous, aggregated analytics events.
+                      </td>
+                      <td>To remember your choice and improve the site.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              </Disclose>
               <div className="callout">
                 <strong>What we never ask for.</strong> We do not collect health information
                 (including dietary restrictions or allergies), government ID numbers, payment card

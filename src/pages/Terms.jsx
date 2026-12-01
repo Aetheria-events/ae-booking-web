@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import Disclose from '../components/Disclose';
 import { ArrowRight, Mail, Shield } from '../components/Icons';
 import { brand, formatPeso, guestCapacity, packages } from '../data/site';
 import { usePageMeta } from '../lib/hooks';
@@ -31,23 +32,27 @@ export default function Terms() {
   return (
     <>
       <section className="page-hero legal-hero">
-        <div className="wrap">
-          <div className="legal-hero__grid">
+        <div className="wrap legal-hero__shell">
           <div className="legal-hero__inner">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link to="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            <span>Service terms</span>
-          </nav>
-          <p className="eyebrow">Service terms</p>
-          <h1>
-            Clear terms,
-            <span className="italic gold"> no surprises.</span>
-          </h1>
-          <p className="page-hero__lede">
-            The summary of how a booking works: the dates we keep, the revisions included, and what
-            happens if plans change. The signed Service Level Agreement governs in every case.
-          </p>
+            <div className="legal-hero__card">
+              <div className="legal-hero__copy">
+                <nav className="breadcrumb" aria-label="Breadcrumb">
+                  <Link to="/">Home</Link>
+                  <span aria-hidden="true">/</span>
+                  <span>Service terms</span>
+                </nav>
+                <p className="eyebrow">Service terms</p>
+                <h1>
+                  Clear terms,
+                  <span className="italic gold"> no surprises.</span>
+                </h1>
+                <p className="page-hero__lede">
+                  The summary of how a booking works: the dates we keep, the revisions included, and
+                  what happens if plans change. The signed Service Level Agreement governs in every
+                  case.
+                </p>
+              </div>
+            </div>
           </div>
 
           <aside className="hero-panel hero-panel--doc">
@@ -81,12 +86,11 @@ export default function Terms() {
               </a>
             </div>
           </aside>
-          </div>
         </div>
       </section>
 
       <div className="theme-light leads-light">
-        <div className="wrap legal-grid">
+        <div className="wrap legal-grid" data-legal-grid>
           <nav className="legal-toc" aria-label="On this page">
             <span className="legal-toc__title">On this page</span>
             {toc.map(([id, label]) => (
@@ -337,33 +341,37 @@ export default function Terms() {
                 retention period but is not responsible for interruptions caused by these providers.
                 Email sending is subject to the email provider&rsquo;s daily sending limits.
               </p>
-              <table>
-                <caption>Summary of optional fees</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Service</th>
-                    <th scope="col">Fee</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Express Rush</td>
-                    <td>{formatPeso(350)}</td>
-                  </tr>
-                  <tr>
-                    <td>Ultra-Express Same-Day</td>
-                    <td>{formatPeso(750)}</td>
-                  </tr>
-                  <tr>
-                    <td>Re-Layout Fee</td>
-                    <td>{formatPeso(500)}</td>
-                  </tr>
-                  <tr>
-                    <td>Late Data Retrieval</td>
-                    <td>{formatPeso(500)} per retrieval</td>
-                  </tr>
-                </tbody>
-              </table>
+              <Disclose label="Show the summary of optional fees">
+              <div className="prose-table">
+                <table>
+                  <caption>Summary of optional fees</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Service</th>
+                      <th scope="col">Fee</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Express Rush</td>
+                      <td>{formatPeso(350)}</td>
+                    </tr>
+                    <tr>
+                      <td>Ultra-Express Same-Day</td>
+                      <td>{formatPeso(750)}</td>
+                    </tr>
+                    <tr>
+                      <td>Re-Layout Fee</td>
+                      <td>{formatPeso(500)}</td>
+                    </tr>
+                    <tr>
+                      <td>Late Data Retrieval</td>
+                      <td>{formatPeso(500)} per retrieval</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              </Disclose>
 
               <h2 id="liability">14. Limitation of liability</h2>
               <p>

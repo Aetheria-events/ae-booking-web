@@ -258,7 +258,12 @@
 
 .theme-light .text-link {
   color: var(--gold-600);
-  border-color: rgba(165, 129, 63, 0.4);
+  /* Round forty-nine. This was `rgba(165, 129, 63, .4)` — a leftover tan from
+     an earlier palette that has nothing to do with this brand's blues. On the
+     pale band it reads as a gold rule under "Compare every inclusion". The
+     underline keeps its job; it takes the brand's blue at the same weight the
+     dark-theme rule uses. */
+  border-color: rgba(0, 74, 173, 0.28);
 }
 
 .theme-light .text-link:hover {
@@ -617,7 +622,7 @@
 
 .plan:hover {
   transform: translateY(-5px);
-  border-color: rgba(165, 129, 63, 0.42);
+  border-color: rgba(0, 74, 173, 0.42);
   box-shadow: 0 34px 60px -42px rgba(8, 40, 75, 0.6);
 }
 
@@ -1039,7 +1044,7 @@
 }
 
 .theme-light .faq__item.is-open {
-  border-color: rgba(165, 129, 63, 0.4);
+  border-color: rgba(0, 74, 173, 0.4);
   background: rgba(255, 255, 255, 0.78);
 }
 
@@ -1625,7 +1630,7 @@
 
 .notice--light {
   background: rgba(0, 74, 173, 0.1);
-  border-color: rgba(165, 129, 63, 0.3);
+  border-color: rgba(0, 74, 173, 0.3);
   color: var(--on-light-dim);
 }
 
